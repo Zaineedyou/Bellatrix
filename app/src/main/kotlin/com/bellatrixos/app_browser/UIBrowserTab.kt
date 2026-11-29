@@ -24,6 +24,8 @@ import androidx.fragment.app.Fragment
 import com.bellatrixos.R
 import com.bellatrixos.app_browser.files.Downloader
 import com.bellatrixos.app_browser.files.Files
+import com.bellatrixos.app_browser.widgets.NewTabHome
+import com.bellatrixos.app_browser.widgets.dialogs.ImagePreviewSheet
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.target.CustomTarget
 import com.bumptech.glide.request.transition.Transition
@@ -37,6 +39,8 @@ import java.io.IOException
 class ContextHit(
     @JvmField val kind: Int,
     @JvmField val extra: String,
+    /** The target's own title or description, if the page gave one: the menu's header and a better file name. */
+    @JvmField val title: String? = null,
 )
 
 /** Satu tab pada browser, ditampilkan oleh mesin Firefox (GeckoView). */
@@ -51,6 +55,15 @@ class UIBrowserTab : Fragment() {
     @JvmField var x0: TextView? = null
     @JvmField var y0: GeckoTabView? = null
     @JvmField var z0: android.widget.ProgressBar? = null
+
+    private var home: NewTabHome? = null
+
+    /** The home covers the page on a blank address; any other address uncovers it. */
+    private fun updateHome(url: String?) {
+        val blank = url.isNullOrBlank() || url == "about:blank"
+        home?.visibility = if (blank) View.VISIBLE else View.GONE
+        if (blank) s0?.let { x0?.text = it.getString(R.string.ff_home_new_tab) }
+    }
 
     /** Whether the page is full screen (a video, say); Back and F11 leave it. */
     @JvmField var fullScreen: Boolean = false
@@ -91,6 +104,11 @@ class UIBrowserTab : Fragment() {
         val view = inflater.inflate(R.layout.app_browser_tab, container, false)
         s0 = view.context
         y0 = view.findViewById(R.id.webView)
+        // A new tab starts on the Firefox-style home; it covers the page until the tab loads something.
+        val start =
+            NewTabHome(view.context) { address -> w0?.navigate(address) ?: y0?.loadUrl(address) }
+        (view as ViewGroup).addView(start, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        home = start
         return view
     }
 
@@ -135,6 +153,7 @@ class UIBrowserTab : Fragment() {
         }
         web.onLocation = { url ->
             u0 = url
+            updateHome(url)
             if (w0?.z0 === this) w0?.C0?.setAddress(url)
         }
         web.onHistory = {
@@ -147,20 +166,21 @@ class UIBrowserTab : Fragment() {
             val context = s0
             val src = element.srcUri
             val link = element.linkUri
+            val title = element.altText?.takeIf { it.isNotBlank() } ?: element.title?.takeIf { it.isNotBlank() }
             val hit =
                 when {
-                    src != null && element.type == GeckoSession.ContentDelegate.ContextElement.TYPE_IMAGE -> ContextHit(5, src)
+                    src != null && element.type == GeckoSession.ContentDelegate.ContextElement.TYPE_IMAGE -> ContextHit(5, src, title)
                     src != null &&
                         (
                             element.type == GeckoSession.ContentDelegate.ContextElement.TYPE_VIDEO ||
                                 element.type == GeckoSession.ContentDelegate.ContextElement.TYPE_AUDIO
-                        ) -> ContextHit(9, src)
-                    link != null -> ContextHit(7, link)
+                        ) -> ContextHit(9, src, title)
+                    link != null -> ContextHit(7, link, title)
                     else -> null
                 }
             if (context != null && hit != null) {
                 D0 = hit
-                ContextMenuBR.a(context, hit.kind, x, y, Consumer<Any?> { value -> (value as? Int)?.let { a0(it, hit) } })
+                ContextMenuBR.a(context, hit.kind, x, y, hit.title, hit.extra, Consumer<Any?> { value -> (value as? Int)?.let { a0(it, hit) } })
             }
         }
         web.onFullScreen = { on ->
@@ -242,12 +262,69 @@ class UIBrowserTab : Fragment() {
                 }
             }
             6 -> {
-                // Save image / video / sound: fetched and written to Downloads, with the popup, toast and notification.
+                // Save image / video / sound / link: fetched and written to Downloads, with the card and notification.
                 val context = s0
-                if (context != null) Downloader.saveUrl(context, extra, null, null, w0?.a1, w0?.T0, viewLifecycleOwner)
+                if (context != null) Downloader.saveUrl(context, extra, null, null, w0?.a1, w0?.T0, viewLifecycleOwner, hit.title)
+            }
+            // Search the image with Google Lens, in a new tab.
+            10 -> w0?.k0("https://lens.google.com/uploadbyurl?url=" + android.net.Uri.encode(extra))
+            11 -> shareImage(extra)
+            13 -> previewImage(extra)
+            12 -> {
+                val context = s0
+                if (context != null) {
+                    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, extra)
+                    runCatching { context.startActivity(Intent.createChooser(send, null)) }
+                }
             }
             else -> Unit
         }
+    }
+
+    /** Chrome's "Preview image": a panel from the bottom with the image and a button that opens it in a tab. */
+    private fun previewImage(url: String) {
+        val context = s0 ?: return
+        ImagePreviewSheet.show(context, url) { w0?.k0(url) }
+    }
+
+    /** Shares the image itself, through the system's share sheet. */
+    private fun shareImage(url: String) {
+        val context = s0 ?: return
+        Glide.with(context).asBitmap().load(url)
+            .into(object : CustomTarget<Bitmap>() {
+                override fun onResourceReady(resource: Bitmap, transition: Transition<in Bitmap>?) {
+                    Thread {
+                        try {
+                            val dir = File(context.cacheDir, "clipboard")
+                            if (!dir.exists()) dir.mkdirs()
+                            val image = File(dir, "share_${System.currentTimeMillis()}.png")
+                            FileOutputStream(image).use { out -> resource.compress(Bitmap.CompressFormat.PNG, 100, out) }
+                            val uri = FileProvider.getUriForFile(context, "${context.packageName}.provider", image)
+                            Handler(Looper.getMainLooper()).post {
+                                try {
+                                    val send = Intent(Intent.ACTION_SEND).apply {
+                                        type = "image/png"
+                                        putExtra(Intent.EXTRA_STREAM, uri)
+                                        clipData = ClipData.newUri(context.contentResolver, "image", uri)
+                                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                    }
+                                    context.startActivity(Intent.createChooser(send, null))
+                                } catch (e: Exception) {
+                                    Log.e("ShareImage", "Could not share the image", e)
+                                }
+                            }
+                        } catch (e: Exception) {
+                            Log.e("ShareImage", "Could not prepare the image", e)
+                        }
+                    }.start()
+                }
+
+                override fun onLoadFailed(errorDrawable: Drawable?) {
+                    Log.e("ShareImage", "Could not load $url")
+                }
+
+                override fun onLoadCleared(placeholder: Drawable?) = Unit
+            })
     }
 
     private fun copyImage(url: String) {

@@ -217,11 +217,17 @@ object WindowSize {
 
     @JvmStatic
     fun d(view: View, layout: FloatingLayout?, window: Window) {
-        val rule = rules.firstOrNull { it.matches(window.tag) }
-        if (rule?.state == "maximized" || rule?.state == "fullscreen") {
-            if (window.c != 0) window.a(0)
-        } else if (rule?.state == "floating" && window.c == 0) {
-            window.a(if (window.f4869d == 0) 1 else window.f4869d)
+        // A rule's `state` says how the window opens. It used to be forced again on every call, so the resize button
+        // did nothing under a "floating" rule (a maximised window was put straight back) and a "maximized" rule could
+        // not be restored. It is applied once, when the window's tag is known, and the person's own choice stands after.
+        if (!window.ruleApplied && window.tag != null) {
+            window.ruleApplied = true
+            val rule = rules.firstOrNull { it.matches(window.tag) }
+            if (rule?.state == "maximized" || rule?.state == "fullscreen") {
+                if (window.c != 0) window.a(0)
+            } else if (rule?.state == "floating" && window.c == 0) {
+                window.a(if (window.f4869d == 0) 1 else window.f4869d)
+            }
         }
         if (window.c != 0) {
             if (f4871a != -1) {

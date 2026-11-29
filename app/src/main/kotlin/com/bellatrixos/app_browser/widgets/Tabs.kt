@@ -78,6 +78,7 @@ class Tabs(@JvmField val f4655a: android.content.Context, @JvmField val b: UIBro
         val browser = b
         if (tab == null || view == null) return
         if (!browser.isAdded || !tab.isAdded) return
+        browser.hideTray()
         val current = browser.z0
         current?.y0?.session?.let { Extensions.setTabActive(it, false) }
         tab.y0?.session?.let { Extensions.setTabActive(it, true) }

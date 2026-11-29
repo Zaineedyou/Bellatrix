@@ -9,13 +9,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
-## [3.4.5] - 2026-11-28
+## [3.4.6] - 2026-11-29
+
+### Changed
+- The Browser's download popup is now a Chrome-style card under the toolbar: "1 download complete", the size, the site it came from and an Open button that opens the file. It does not block the page and goes away on its own. The download button keeps its state and its list.
+- Press-and-hold on a page is a Chrome-style menu: a rounded card with the target's title on top, then plain rows. Images offer Open image in new tab, Preview image (a panel rising from the bottom over the dimmed page, as in Chrome: the image's name and size in pixels, its site, a button that opens it in a tab and a close button; dragging the header down closes it), Copy image, Download image, Search image with Google Lens and Share image; links offer Open in new tab, Copy link address, Download link and Share link; videos and sounds offer Open in new tab, Download, Copy address and Share.
+- A picture saved from a page whose address says nothing (Google's thumbnails are just "images") is named after its own title or description instead of "images".
+- A new tab opens on a Firefox-style home: the dark blue gradient, the Firefox name and logo and top sites as round tiles (Google and Wikipedia to begin with; the last tile adds one, press and hold removes one). The address bar stays empty there.
+- The tab list button opens a Firefox-style tab tray: a grid of cards with the open tabs, a close button on each, the selected one outlined, and a "+" button for a new tab. The private and synced-tabs buttons are drawn as in Firefox but dimmed: this browser has neither.
 
 ### Fixed
-
-- Downloads in the Browser. A file now goes into Downloads through MediaStore (no "All files access" needed), then the File API, then Android's DownloadManager, so a download no longer fails silently. It is announced by the browser's popup, a toast and a system notification, and errors are logged under "Downloader".
+- Downloads in the Browser. A file now goes into Downloads through MediaStore (no "All files access" needed), then the File API, then Android's DownloadManager, so a download no longer fails silently. It is announced by the Chrome-style card and a system notification, and errors are logged under "Downloader".
 - "Save image as" did nothing; it now saves the image. Press-and-hold on a video or a sound now offers Save as.
 - The download button disappeared after the first download started, so the popup had nothing to open under.
+- Downloads with no file extension in their address, such as an image saved from a Google search, were saved as `images.bin`. The file is now named by what it is, read from its first bytes (jpg, png, gif, webp, mp4, webm, mp3, ogg, pdf, zip...).
+- The resize (maximize) button did nothing in a Linux window. Maximising and restoring is now done by the Linux window itself: the title bar's button, a drag on the title bar and a window rule all go through the same code, which fills the window layer and later puts the window back where it was. A `look.toml` `[[window-rule]]` `state` only sets how a window opens: it used to be forced again on every press, so a `floating` rule put a maximised window straight back. Owl apps opened in a window never handed their resize listener to the window, so the button changed nothing there either.
+- The app inside a Linux window did not grow when the window was maximized: its input area and visible height kept the old size. They now follow the window whenever it is maximized, restored or resized.
 - "Open in new tab" (links, images, videos) loaded the address over the tab that was open. It now opens a new tab.
 - "Copy image" closed the app with nothing in the log. The clip it put on the clipboard contained itself, so writing it recursed until the app died. The image is now written off the main thread, the clip no longer contains itself, and a failure is logged under "CopyImage".
 

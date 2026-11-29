@@ -29,7 +29,7 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import com.bellatrixos.R
 import com.bellatrixos.app_browser.widgets.dialogs.UIDownloads
-import com.bellatrixos.widgets.UIToast
+import com.bellatrixos.app_browser.widgets.dialogs.ChromeDownloadCard
 import org.mozilla.geckoview.WebResponse
 import java.io.File
 import java.io.FileInputStream
@@ -52,6 +52,13 @@ object Downloader {
     private const val FAILED = 1
     private const val DONE = 2
     private val main = Handler(Looper.getMainLooper())
+
+    /** A file that is in Downloads: the name it ended up with, where it can be opened from (null for a plain file) and its size. */
+    private class Saved(
+        val name: String,
+        val uri: Uri?,
+        val size: Long,
+    )
 
     /** A download Firefox's engine handed over. Its [WebResponse] body is saved as it is, whatever the address. */
     @JvmStatic
@@ -76,16 +83,17 @@ object Downloader {
             if (web) enqueue(context, response.uri, mime, name, downloads, view, owner) else report(context, downloads, view, name, FAILED)
             return
         }
-        report(context, downloads, view, name, LOADING)
+        val host = hostOf(response.uri)
+        report(context, downloads, view, name, LOADING, host)
         Thread {
             var temp: File? = null
             try {
                 val file = File.createTempFile("dl", ".tmp", context.applicationContext.cacheDir)
                 temp = file
                 body.use { input -> file.outputStream().use { input.copyTo(it) } }
-                val saved = store(context.applicationContext, file, name, mime)
+                val saved = store(context.applicationContext, file, nameByContent(file, name), mime)
                 if (saved != null) {
-                    report(context, downloads, view, saved, DONE)
+                    report(context, downloads, view, saved.name, DONE, host, saved)
                 } else {
                     Log.e(TAG, "Could not store $name")
                     main.post { fallback(context, web, response.uri, mime, name, downloads, view, owner) }
@@ -112,15 +120,17 @@ object Downloader {
         downloads: UIDownloads?,
         view: View?,
         owner: LifecycleOwner,
+        suggestion: String? = null,
     ) {
         val web = url.startsWith("http://") || url.startsWith("https://")
+        val host = hostOf(url)
         val wanted = name?.takeIf { it.isNotBlank() }
             ?: try {
                 withMimeExtension(FileManager.a(context, if (url.startsWith("data:")) url else "", URLUtil.guessFileName(url, null, mime)), mime)
             } catch (_: Exception) {
                 FileManager.a(context, "", null)
             }
-        report(context, downloads, view, wanted, LOADING)
+        report(context, downloads, view, wanted, LOADING, host)
         Thread {
             var temp: File? = null
             try {
@@ -159,8 +169,9 @@ object Downloader {
                     throw IOException("Unsupported address: ${url.substringBefore(':')}")
                 }
                 if (file.length() == 0L) throw IOException("Empty response")
+                finalName = betterName(nameByContent(file, finalName), suggestion)
                 val saved = store(context.applicationContext, file, finalName, type)
-                if (saved != null) report(context, downloads, view, saved, DONE) else throw IOException("Could not store $finalName")
+                if (saved != null) report(context, downloads, view, saved.name, DONE, host, saved) else throw IOException("Could not store $finalName")
             } catch (e: Exception) {
                 Log.e(TAG, "Download of $url failed", e)
                 main.post { fallback(context, web, url, mime, wanted, downloads, view, owner) }
@@ -190,7 +201,7 @@ object Downloader {
         source: File,
         name: String,
         mime: String?,
-    ): String? {
+    ): Saved? {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             storeInMediaStore(app, source, name, mime)?.let { return it }
         }
@@ -202,7 +213,7 @@ object Downloader {
         source: File,
         name: String,
         mime: String?,
-    ): String? {
+    ): Saved? {
         val resolver = app.contentResolver
         val values = ContentValues().apply {
             put(MediaStore.Downloads.DISPLAY_NAME, name)
@@ -220,7 +231,7 @@ object Downloader {
             resolver.query(uri, arrayOf(MediaStore.Downloads.DISPLAY_NAME), null, null, null)?.use {
                 if (it.moveToFirst()) it.getString(0)?.let { value -> shown = value }
             }
-            shown
+            Saved(shown, uri, source.length())
         } catch (e: Exception) {
             Log.e(TAG, "MediaStore could not save $name", e)
             uri?.let { runCatching { resolver.delete(it, null, null) } }
@@ -232,13 +243,13 @@ object Downloader {
         app: Context,
         source: File,
         name: String,
-    ): String? {
+    ): Saved? {
         val target = freeTarget(name) ?: return null
         return try {
             target.parentFile?.mkdirs()
             FileInputStream(source).use { input -> target.outputStream().use { input.copyTo(it) } }
             runCatching { MediaScannerConnection.scanFile(app, arrayOf(target.absolutePath), null, null) }
-            target.name
+            Saved(target.name, null, target.length())
         } catch (e: Exception) {
             Log.e(TAG, "File API could not save $name", e)
             target.delete()
@@ -269,6 +280,58 @@ object Downloader {
         return byExtension ?: given ?: "application/octet-stream"
     }
 
+    /**
+     * [name] with the extension of what the file really is. A name with no extension, or the ".bin" a guess ends in
+     * when the server sent no usable type (Google's image thumbnails are called just "images"), is replaced by the
+     * extension read from the file's first bytes. A name that already has a real extension is left alone.
+     */
+    private fun nameByContent(
+        file: File,
+        name: String,
+    ): String {
+        val extension = name.substringAfterLast('.', "")
+        if (extension.isNotEmpty() && !extension.equals("bin", true)) return name
+        val real = sniffExtension(file) ?: return name
+        val stem = if (extension.isEmpty()) name else name.dropLast(extension.length + 1)
+        return "$stem.$real"
+    }
+
+    private fun sniffExtension(file: File): String? {
+        val head = ByteArray(32)
+        val read = try {
+            FileInputStream(file).use { it.read(head) }
+        } catch (_: Exception) {
+            return null
+        }
+        if (read < 4) return null
+        fun at(
+            offset: Int,
+            text: String,
+        ) = read >= offset + text.length && text.indices.all { head[offset + it] == text[it].code.toByte() }
+        fun byte(i: Int) = head[i].toInt() and 0xFF
+        return when {
+            byte(0) == 0xFF && byte(1) == 0xD8 && byte(2) == 0xFF -> "jpg"
+            byte(0) == 0x89 && at(1, "PNG") -> "png"
+            at(0, "GIF8") -> "gif"
+            at(0, "RIFF") && at(8, "WEBP") -> "webp"
+            at(0, "RIFF") && at(8, "WAVE") -> "wav"
+            at(4, "ftyp") -> when {
+                at(8, "avif") || at(8, "avis") -> "avif"
+                at(8, "heic") || at(8, "heix") || at(8, "mif1") -> "heic"
+                at(8, "M4A ") -> "m4a"
+                at(8, "qt  ") -> "mov"
+                else -> "mp4"
+            }
+            byte(0) == 0x1A && byte(1) == 0x45 && byte(2) == 0xDF && byte(3) == 0xA3 -> "webm"
+            at(0, "OggS") -> "ogg"
+            at(0, "fLaC") -> "flac"
+            at(0, "ID3") || (byte(0) == 0xFF && (byte(1) and 0xE0) == 0xE0) -> "mp3"
+            at(0, "%PDF") -> "pdf"
+            at(0, "PK") && byte(2) == 0x03 && byte(3) == 0x04 -> "zip"
+            else -> null
+        }
+    }
+
     /** [name] with the extension of [mime] when it ends in .bin, which a name guessed with no type to go by gets. */
     private fun withMimeExtension(
         name: String,
@@ -280,26 +343,97 @@ object Downloader {
         return name.dropLast(3) + extension
     }
 
-    /** Tells the person how [name] is doing: the browser's popup, and for a result also a toast and a notification. */
+    /**
+     * Tells the person how [name] is doing: the Chrome-style card under the toolbar, the download button's state and,
+     * for a result, a system notification. [saved] says where a finished file is, so the card can open it.
+     */
     private fun report(
         context: Context,
         downloads: UIDownloads?,
         view: View?,
         name: String,
         state: Int,
+        host: String? = null,
+        saved: Saved? = null,
     ) {
         main.post {
-            if (view != null && view.isAttachedToWindow) {
-                runCatching { downloads?.b(view, name, state) }.onFailure { Log.e(TAG, "Popup failed", it) }
+            downloads?.let { popup ->
+                runCatching {
+                    popup.c.text = name
+                    popup.f4666d.text = context.getString(
+                        when (state) {
+                            LOADING -> R.string.downloader_file_downloading_wait
+                            DONE -> R.string.downloader_file_download_success
+                            else -> R.string.downloader_file_download_error
+                        },
+                    )
+                    popup.f4667e.visibility = if (state == LOADING) View.VISIBLE else View.GONE
+                    popup.f4665a?.b(state)
+                }.onFailure { Log.e(TAG, "Download button failed", it) }
             }
-            if (state != LOADING) {
-                val text = context.getString(if (state == DONE) R.string.downloader_file_download_success else R.string.downloader_file_download_error)
-                runCatching { UIToast.a(context, "$text: $name", R.drawable.ui_browser_ic_downloaded, 2500) }
-                    .onFailure { Log.e(TAG, "Toast failed", it) }
-                notifyResult(context.applicationContext, name, state == DONE)
-            }
+            runCatching {
+                ChromeDownloadCard.show(
+                    context,
+                    view,
+                    state,
+                    name,
+                    saved?.size ?: -1L,
+                    host,
+                    if (state == DONE) ({ openSaved(context, saved) }) else null,
+                )
+            }.onFailure { Log.e(TAG, "Download card failed", it) }
+            if (state != LOADING) notifyResult(context.applicationContext, name, state == DONE)
         }
     }
+
+    /** Opens a finished download with whatever app handles its type; the system's Downloads list when there is no address. */
+    private fun openSaved(
+        context: Context,
+        saved: Saved?,
+    ) {
+        val list = Intent(DownloadManager.ACTION_VIEW_DOWNLOADS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        try {
+            if (saved?.uri != null) {
+                val view = Intent(Intent.ACTION_VIEW)
+                    .setDataAndType(saved.uri, mimeFor(saved.name, null))
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+                context.startActivity(view)
+            } else {
+                context.startActivity(list)
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Could not open ${saved?.name}", e)
+            runCatching { context.startActivity(list) }
+        }
+    }
+
+    private fun hostOf(url: String): String? =
+        try {
+            Uri.parse(url).host?.removePrefix("www.")
+        } catch (_: Exception) {
+            null
+        }
+
+    /**
+     * A name that says nothing ("images", "download", a number) is replaced by [suggestion], the image's own title or
+     * description, so a picture saved from a search is not called just "images".
+     */
+    private fun betterName(
+        name: String,
+        suggestion: String?,
+    ): String {
+        val text = suggestion?.trim().orEmpty()
+        if (text.isEmpty()) return name
+        val stem = name.substringBeforeLast('.', name).lowercase()
+        val generic = stem in GENERIC_STEMS || stem.all { it.isDigit() } || stem.length < 3
+        if (!generic) return name
+        val clean = text.replace(Regex("[\\\\/:*?\"<>|\\p{Cntrl}]"), "_").replace(Regex("\\s+"), " ").trim().take(60).trim('.', ' ', '_')
+        if (clean.isEmpty()) return name
+        val extension = name.substringAfterLast('.', "")
+        return if (extension.isEmpty()) clean else "$clean.$extension"
+    }
+
+    private val GENERIC_STEMS = setOf("images", "image", "img", "download", "downloadfile", "file", "photo", "picture", "pic", "thumb", "thumbnail", "media", "index", "get", "unnamed", "untitled")
 
     private fun notifyResult(
         app: Context,

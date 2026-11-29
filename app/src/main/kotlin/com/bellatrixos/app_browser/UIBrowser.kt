@@ -101,7 +101,7 @@ class UIBrowser : UIFragment(), BackPressHandler {
     @JvmField val d1: Window = Window(0)
 
     companion object {
-        private const val DEFAULT_URL = "https://www.google.com/webhp"
+        private const val DEFAULT_URL = "about:blank"
         private fun suggestionUri(path: String): Uri =
             Uri.parse("content://${MySuggestionProvider.AUTHORITY}/$path")
     }
@@ -500,21 +500,26 @@ class UIBrowser : UIFragment(), BackPressHandler {
         contentView?.bringToFront()
     }
 
-    /** Firefox's "List all tabs": a menu of the open tabs, to jump to one. */
+    private var tray: com.bellatrixos.app_browser.widgets.FirefoxTabTray? = null
+
+    /** Firefox's tab tray over the page area: a grid of the open tabs, to jump to one, close one or open a new one. */
     private fun showTabList() {
-        val anchor = listTabsButton ?: return
+        val host = contentView?.findViewById<ViewGroup>(R.id.tabContainer) ?: return
         val context = u0 ?: return
-        val open = c1.filterIsInstance<UIBrowserTab>()
-        val menu = PopupMenu(context, anchor)
-        open.forEachIndexed { index, tab ->
-            val title = tab.x0?.text?.toString().orEmpty()
-            menu.menu.add(0, index, index, title.ifBlank { context.getString(R.string.browser_tab_new) })
+        if (tray?.parent != null) {
+            hideTray()
+            return
         }
-        menu.setOnMenuItemClickListener { item ->
-            open.getOrNull(item.itemId)?.let { w0?.b(it, it.t0) }
-            true
-        }
-        menu.show()
+        val opened = com.bellatrixos.app_browser.widgets.FirefoxTabTray(context, this)
+        tray = opened
+        host.addView(opened, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+    }
+
+    /** Takes the tab tray away, as a tab is picked or the tray's button is pressed again. */
+    fun hideTray() {
+        val shown = tray ?: return
+        (shown.parent as? ViewGroup)?.removeView(shown)
+        tray = null
     }
 
     override fun m0(z: Boolean) {

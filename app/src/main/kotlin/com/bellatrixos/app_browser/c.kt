@@ -38,7 +38,7 @@ class c(@JvmField val u: UIBrowser) :
             return
         }
         when (i2) {
-            4 -> browser.w0?.a("https://www.google.com/webhp")
+            4 -> browser.w0?.a("about:blank")
             5 -> showAbout(browser)
             6 -> browser.p0()
             7 -> browser.w0?.a("https://translate.google.com/")

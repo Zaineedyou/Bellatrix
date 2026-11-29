@@ -90,7 +90,7 @@ class UIOwlAppWindow : UIFragment() {
         title.setCloseBtnListener { close() }
         title.setResizeBtnListener { WindowSize.c(state) }
 
-        frame.setOnFocusListener(
+        val focusResize =
             object : FloatingLayout.OnAppFocusListener, Window.OnResizeStateChangeListener {
                 override fun a() {
                     view.bringToFront()
@@ -104,8 +104,10 @@ class UIOwlAppWindow : UIFragment() {
                     WindowSize.f(frame, title, i2)
                     WindowSize.g(i2, TAG, installed)
                 }
-            },
-        )
+            }
+        // Without this the resize button changed the state but nothing listened, so the window never maximised.
+        state.f4870e = focusResize
+        frame.setOnFocusListener(focusResize)
 
         val compose = view.findViewById<ComposeView>(R.id.owl_app_compose_host)
         compose.setViewTreeLifecycleOwner(viewLifecycleOwner)

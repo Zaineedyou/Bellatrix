@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cr_download_done">1 download selesai</string>
+    <string name="cr_download_loading">Mengunduh…</string>
+    <string name="cr_download_failed">Download gagal</string>
+    <string name="cr_open">Buka</string>
+    <string name="cr_open_link_new_tab">Buka di tab baru</string>
+    <string name="cr_copy_link_address">Salin alamat link</string>
+    <string name="cr_download_link">Download link</string>
+    <string name="cr_share_link">Bagikan link</string>
+    <string name="cr_open_image_new_tab">Buka gambar di tab baru</string>
+    <string name="cr_copy_image">Salin gambar</string>
+    <string name="cr_download_image">Download gambar</string>
+    <string name="cr_search_image_lens">Telusuri gambar dengan Google Lens</string>
+    <string name="cr_share_image">Bagikan gambar</string>
+    <string name="cr_download_media">Download</string>
+    <string name="cr_copy_media_address">Salin alamat</string>
+    <string name="cr_share_media">Bagikan</string>
+    <string name="ff_home_add_shortcut">Tambahkan pintasan</string>
+    <string name="ff_home_add_title">Tambahkan pintasan</string>
+    <string name="ff_home_add_hint">Alamat, misalnya example.com</string>
+    <string name="ff_home_add_ok">Tambah</string>
+    <string name="ff_home_cancel">Batal</string>
+    <string name="ff_home_remove">Hapus</string>
+    <string name="ff_home_new_tab">Tab baru</string>
+    <string name="ff_tray_empty">Buat tab baru untuk mulai mencari</string>
+    <string name="cr_preview_image">Lihat pratinjau gambar</string>
+</resources>

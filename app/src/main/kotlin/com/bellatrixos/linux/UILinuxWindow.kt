@@ -160,8 +160,7 @@ class UILinuxWindow : UIFragment() {
                 }
 
                 override fun b(i2: Int) {
-                    WindowSize.d(view, f, state)
-                    WindowSize.f(f, t, i2)
+                    applyMaximized(i2 == 0)
                     WindowSize.g(i2, TAG, installed)
                 }
             }
@@ -174,11 +173,17 @@ class UILinuxWindow : UIFragment() {
             }
         }
 
-        t?.setResizeBtnListener { WindowSize.c(state) }
+        t?.setResizeBtnListener { state.a(if (state.c == 0) 1 else 0) }
         t?.setMinimizeBtnListener { activityIn?.A(tag ?: TAG) }
         t?.setCloseBtnListener { closeWindow() }
 
         installLinuxViews(w)
+
+        // Maximize, restore and resize change the content's size. The input view and the surface's visible height
+        // were only set when the keyboard moved, so they kept the old height and the app stayed its old size.
+        content.addOnLayoutChangeListener { _, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom ->
+            if (right - left != oldRight - oldLeft || bottom - top != oldBottom - oldTop) relayout()
+        }
 
         view.isFocusableInTouchMode = true
         view.setOnKeyListener { _, _, event -> handleKey(event) }
@@ -300,6 +305,53 @@ class UILinuxWindow : UIFragment() {
             KeyBarView.KeyboardBridgeHolder.bridge = null
         }
         bridgeSetByMe = false
+    }
+
+    /** Where the window was before it was maximised: x, y, width, height. */
+    private var restoreBounds: FloatArray? = null
+
+    /**
+     * Maximises the window to the whole window layer, or restores it to where it was. The title bar's button, a drag
+     * on the title bar and the window rules all end up here, so the frame is changed in one place that does not
+     * depend on any other window's code.
+     */
+    private fun applyMaximized(maximize: Boolean) {
+        val view = contentView ?: return
+        val f = floating ?: return
+        val params = view.layoutParams ?: return
+        if (maximize) {
+            if (params.width > 0 && params.height > 0) {
+                restoreBounds = floatArrayOf(view.x, view.y, params.width.toFloat(), params.height.toFloat())
+            }
+            params.width = MATCH_PARENT
+            params.height = MATCH_PARENT
+            view.layoutParams = params
+            view.x = 0f
+            view.y = 0f
+            f.y = 0f
+            f.z = 0f
+            f.invalidate()
+            WindowSize.f(f, titleBar, 0)
+        } else {
+            val saved = restoreBounds
+            val parent = view.parent as? ViewGroup
+            if (saved != null && parent != null && parent.width > 0 && parent.height > 0) {
+                params.width = saved[2].toInt().coerceIn(1, parent.width)
+                params.height = saved[3].toInt().coerceIn(1, parent.height)
+                view.layoutParams = params
+                view.x = saved[0].coerceIn(0f, (parent.width - params.width).coerceAtLeast(0).toFloat())
+                view.y = saved[1].coerceIn(0f, (parent.height - params.height).coerceAtLeast(0).toFloat())
+                f.y = view.x
+                f.z = view.y
+                f.invalidate()
+                WindowSize.f(f, titleBar, state.c)
+            } else {
+                WindowSize.d(view, f, state)
+                WindowSize.f(f, titleBar, state.c)
+            }
+        }
+        com.bellatrixos.windows.WindowManager.a(view, !maximize)
+        relayout()
     }
 
     private fun relayout() = view?.post {
