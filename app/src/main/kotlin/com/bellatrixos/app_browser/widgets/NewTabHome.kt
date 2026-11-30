@@ -18,6 +18,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import com.bellatrixos.R
+import com.bellatrixos.app_browser.files.TrackerStats
 
 /**
  * The page a new tab starts on, in the manner of Firefox for Android's home: a dark blue gradient, the Firefox name
@@ -35,6 +36,7 @@ class NewTabHome(
 
     private val prefs = context.getSharedPreferences("browser_home", Context.MODE_PRIVATE)
     private val tiles = GridLayout(context)
+    private val blocked = TextView(context)
 
     private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
 
@@ -42,7 +44,7 @@ class NewTabHome(
         background =
             GradientDrawable(
                 GradientDrawable.Orientation.TOP_BOTTOM,
-                intArrayOf(Color.parseColor("#0C1A3F"), Color.parseColor("#2A3560")),
+                intArrayOf(context.getColor(R.color.ff_tray_home_top), context.getColor(R.color.ff_tray_home_bottom)),
             )
         isClickable = true
         val column =
@@ -63,7 +65,7 @@ class NewTabHome(
         brand.addView(
             TextView(context).apply {
                 text = "Firefox"
-                setTextColor(Color.WHITE)
+                setTextColor(context.getColor(R.color.ff_tray_text))
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 26f)
                 setTypeface(typeface, Typeface.BOLD)
             },
@@ -74,8 +76,41 @@ class NewTabHome(
             tiles,
             LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(36) },
         )
+        blocked.apply {
+            setTextColor(context.getColor(R.color.ff_tray_text))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+            gravity = Gravity.CENTER_VERTICAL
+            compoundDrawablePadding = dp(8)
+            setPadding(dp(12), dp(8), dp(16), dp(8))
+            setCompoundDrawablesWithIntrinsicBounds(R.drawable.ff_ic_shield, 0, 0, 0)
+            background =
+                GradientDrawable().apply {
+                    setColor(context.getColor(R.color.ff_tray_header))
+                    cornerRadius = dp(20).toFloat()
+                }
+        }
+        column.addView(
+            blocked,
+            LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(28) },
+        )
         addView(ScrollView(context).apply { addView(column, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)) })
         rebuild()
+        updateBlocked()
+    }
+
+    /** The count of blocked trackers is read each time the home comes into view. */
+    override fun onVisibilityChanged(
+        changedView: View,
+        visibility: Int,
+    ) {
+        super.onVisibilityChanged(changedView, visibility)
+        if (visibility == VISIBLE) updateBlocked()
+    }
+
+    private fun updateBlocked() {
+        val total = TrackerStats.total()
+        blocked.visibility = if (total > 0) VISIBLE else GONE
+        blocked.text = context.getString(R.string.ff_trackers_blocked, total.toInt())
     }
 
     private fun sites(): MutableList<Site> {
@@ -136,7 +171,7 @@ class NewTabHome(
                 background =
                     GradientDrawable().apply {
                         shape = GradientDrawable.OVAL
-                        setColor(Color.parseColor(if (google) "#FFFFFF" else "#2B2A33"))
+                        setColor(if (google) Color.WHITE else context.getColor(R.color.ff_tray_header))
                     }
             }
         if (google) {
@@ -148,7 +183,7 @@ class NewTabHome(
             circle.addView(
                 TextView(context).apply {
                     text = if (plus) "+" else label.take(1).uppercase()
-                    setTextColor(Color.WHITE)
+                    setTextColor(context.getColor(R.color.ff_tray_text))
                     setTextSize(TypedValue.COMPLEX_UNIT_SP, if (plus) 26f else 22f)
                     gravity = Gravity.CENTER
                 },
@@ -159,7 +194,7 @@ class NewTabHome(
         box.addView(
             TextView(context).apply {
                 text = label
-                setTextColor(Color.WHITE)
+                setTextColor(context.getColor(R.color.ff_tray_text))
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
                 gravity = Gravity.CENTER
                 maxLines = 2

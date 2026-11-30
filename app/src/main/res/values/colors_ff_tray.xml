@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Browser's new-tab home and tab tray, in Firefox for Android's light theme. -->
+    <color name="ff_tray_page">#fbfbfe</color>
+    <color name="ff_tray_header">#f0f0f4</color>
+    <color name="ff_tray_border">#cfcfd8</color>
+    <color name="ff_tray_text">#15141a</color>
+    <color name="ff_tray_text_secondary">#5b5b66</color>
+    <color name="ff_tray_accent">#592acb</color>
+    <color name="ff_tray_fab">#592acb</color>
+    <color name="ff_tray_home_top">#f9f9fb</color>
+    <color name="ff_tray_home_bottom">#e4e4f2</color>
+</resources>

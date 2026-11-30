@@ -25,4 +25,10 @@
     <string name="ff_home_new_tab">New tab</string>
     <string name="ff_tray_empty">Create a new tab to start browsing</string>
     <string name="cr_preview_image">Preview image</string>
+    <string name="ff_trackers_blocked">%1$d trackers blocked</string>
+    <string name="ff_tray_search_hint">Search tabs</string>
+    <string name="ff_tray_close_all">Close all tabs</string>
+    <string name="licenses_use_geckoview">Firefox\'s engine behind the Browser</string>
+    <string name="licenses_use_fenix">Layout reference for the Browser\'s home and tab tray</string>
+    <string name="licenses_use_glide">Image loading</string>
 </resources>

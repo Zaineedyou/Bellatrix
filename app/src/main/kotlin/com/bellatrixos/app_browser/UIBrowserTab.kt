@@ -24,6 +24,7 @@ import androidx.fragment.app.Fragment
 import com.bellatrixos.R
 import com.bellatrixos.app_browser.files.Downloader
 import com.bellatrixos.app_browser.files.Files
+import com.bellatrixos.app_browser.files.TrackerStats
 import com.bellatrixos.app_browser.widgets.NewTabHome
 import com.bellatrixos.app_browser.widgets.dialogs.ImagePreviewSheet
 import com.bumptech.glide.Glide
@@ -57,6 +58,29 @@ class UIBrowserTab : Fragment() {
     @JvmField var z0: android.widget.ProgressBar? = null
 
     private var home: NewTabHome? = null
+
+    /** A small picture of the page as it last looked, for the tab tray; null until one was taken. */
+    @JvmField var thumbnail: Bitmap? = null
+
+    /** Takes the picture of the page, if it is showing, and runs [then] either way. */
+    fun captureThumbnail(then: (() -> Unit)? = null) {
+        val tab = y0
+        if (tab == null || home?.visibility == View.VISIBLE) {
+            then?.invoke()
+            return
+        }
+        tab.captureThumbnail { bitmap ->
+            if (bitmap != null && bitmap.width > 0 && bitmap.height > 0) {
+                thumbnail =
+                    if (bitmap.width > 480) {
+                        Bitmap.createScaledBitmap(bitmap, 480, (bitmap.height * 480f / bitmap.width).toInt().coerceAtLeast(1), true)
+                    } else {
+                        bitmap
+                    }
+            }
+            then?.invoke()
+        }
+    }
 
     /** The home covers the page on a blank address; any other address uncovers it. */
     private fun updateHome(url: String?) {
@@ -103,6 +127,7 @@ class UIBrowserTab : Fragment() {
     ): View {
         val view = inflater.inflate(R.layout.app_browser_tab, container, false)
         s0 = view.context
+        TrackerStats.init(view.context)
         y0 = view.findViewById(R.id.webView)
         // A new tab starts on the Firefox-style home; it covers the page until the tab loads something.
         val start =
@@ -150,6 +175,8 @@ class UIBrowserTab : Fragment() {
             B0 = false
             u0 = web.url ?: u0
             w0?.s0(this, false)
+            // Like Firefox, a picture of the page is kept for the tab tray once it has loaded.
+            view?.postDelayed({ if (isAdded && w0?.z0 === this) captureThumbnail() }, 700L)
         }
         web.onLocation = { url ->
             u0 = url

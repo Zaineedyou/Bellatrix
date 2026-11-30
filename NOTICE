@@ -1,0 +1,49 @@
+Bellatrix
+Copyright (C) Bellatrix contributors
+
+Bellatrix is free software: you can redistribute it and/or modify it under the terms of the GNU
+General Public License as published by the Free Software Foundation, version 3. See LICENSE.
+
+This product includes software from third parties. Each keeps its own license; the full list, with
+versions, sources and license names, is in THIRD_PARTY.md, and in the app under Settings -> Licenses.
+
+Mozilla
+-------
+The Browser renders pages with GeckoView, Firefox's engine
+(org.mozilla.geckoview:geckoview-arm64-v8a 150.0.20260511200624).
+  Copyright Mozilla Foundation and contributors.
+  Licensed under the Mozilla Public License, version 2.0: https://www.mozilla.org/MPL/2.0/
+  Used unmodified. Source: https://ftp.mozilla.org/pub/firefox/releases/150.0/source/
+
+The Browser's new-tab home and tab tray follow the layout, sizes and colors of Firefox for Android
+(Fenix), Copyright Mozilla Foundation and contributors, MPL 2.0. No Fenix source file is included.
+  https://searchfox.org/mozilla-central/source/mobile/android/fenix
+
+Mozilla, Firefox and the Firefox logo are trademarks of the Mozilla Foundation. Bellatrix is not
+affiliated with, endorsed by or sponsored by Mozilla, and its Browser is not Mozilla Firefox.
+
+Linux subsystem
+---------------
+PRoot            GPL-2.0-or-later   Copyright (C) 2015 STMicroelectronics
+talloc           LGPL-3.0-or-later  Copyright (C) Andrew Tridgell, Stefan Metzmacher
+libandroid-shmem BSD-3-Clause       Copyright (c) Sergii Pylypenko, Fredrik Fornwall
+Mesa (zink)      MIT                Copyright (C) 1999-2007 Brian Paul and the Mesa contributors
+wayland-protocols MIT               Copyright Kristian Hogsberg, Intel, Collabora, Red Hat and others
+
+Libraries
+---------
+Kotlin, kotlinx.coroutines, AndroidX, Media3, Material Components, Compose Multiplatform,
+Gson, SubsamplingScaleImageView, AndroidSVG, Apache Commons Compress   Apache-2.0
+LuaJ                                                                   MIT
+Glide                                                                  BSD-2-Clause (parts MIT, Apache-2.0)
+XZ for Java, JSON-java                                                 Public domain
+Google Mobile Ads SDK, User Messaging Platform, Play In-App Updates    Google's terms (proprietary)
+
+Fonts and icons
+---------------
+Nerd Fonts Symbols (MIT), Noto Sans Symbols (SIL OFL 1.1), Roboto (Apache-2.0),
+Weather Icons (SIL OFL 1.1), Material Design Icons (Apache-2.0).
+
+Apache-2.0 attribution
+----------------------
+This product includes software developed at The Apache Software Foundation (https://www.apache.org/).

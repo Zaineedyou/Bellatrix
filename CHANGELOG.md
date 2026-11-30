@@ -9,6 +9,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.7] - 2026-11-30
+
+### Changed
+- The tab tray is laid out as Firefox for Android's own (Fenix's `TabGridItem`): 202dp cards with a 1dp outline and 8dp corners; a header with the site's icon, the title fading out at its end and a close button; a divider; and the picture of the page under it. The selected tab has a 4dp violet outline at 12dp. The tab row on top has its own darker bar.
+- The cards show a picture of the page, taken like Firefox's once a page has loaded and when the tray opens. Only the tab on screen can be pictured, so a tab that was never shown shows its site's name until it is.
+- The cards show the site's icon, fetched from the site's own `/favicon.ico`.
+- "N trackers blocked" is shown under the cards and on the new-tab home, counted from the engine's own blocking events and kept across restarts. It is hidden until something has been blocked.
+- The tray has Firefox's pill at the bottom left: a search that narrows the cards to the tabs whose title or address has the text, and a menu with New tab and Close all tabs.
+- The new-tab home and the tab tray follow the theme: Firefox for Android's dark palette, or its light one when the system is light (they were dark only).
+
+### Added
+- `THIRD_PARTY.md` lists every third-party component with its version, source and license (GeckoView and Firefox for Android under the MPL 2.0, the Linux subsystem, libraries, fonts, icons, what is downloaded at run time and the Google SDKs), and `NOTICE` carries the attributions, including Mozilla's trademark notice.
+- Settings -> Licenses gains GeckoView, Firefox for Android and Glide.
+
+### Documentation
+- The README's "Important" box is removed. The rule that releases come only from GitHub Actions stays under "Release process", and the license section links `THIRD_PARTY.md` and `NOTICE`.
+
 ## [3.4.6] - 2026-11-29
 
 ### Changed

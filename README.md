@@ -9,11 +9,6 @@ taskbar, a start menu, an action center, and a full suite of built-in utilities.
 the whole shell. Guest apps, terminals, files, and coding agents all open inside Bellatrix windows
 using Bellatrix UI — there is no second home screen or parallel desktop to switch to.
 
-> [!IMPORTANT]
-> Signed release APKs are published **only** by GitHub Actions from `v*` tags. Do not distribute
-> locally assembled builds. Every release body is generated from [`CHANGELOG.md`](CHANGELOG.md)
-> and includes What's New, install steps, SHA-256, and a full changelog link.
-
 ---
 
 ## Status
@@ -40,7 +35,7 @@ using Bellatrix UI — there is no second home screen or parallel desktop to swi
 ### Workspace apps
 
 - **File Explorer** — browse, edit, share, and open files in guest apps
-- **Browser** — Firefox-style tabs, downloads, finder, address-bar search, and Firefox add-ons from addons.mozilla.org
+- **Browser** — GeckoView with Firefox's new-tab home and tab tray, Chrome-style download card and press-and-hold menu, finder, address-bar search, and Firefox add-ons from addons.mozilla.org
 - **Notepad**, **music**, **video**, and **image viewer**
 - **Installer** for Android packages
 - **Terminal** with one taskbar window and reuse-on-tap behavior
@@ -120,8 +115,9 @@ replacement renderer: the views being changed are Bellatrix's own.
 - Primary ABI: **arm64-v8a** — bundled guest binaries are arm64 only
 - Application ID: `com.bellatrixos`
 
-Third-party libraries (AndroidX, Media3, Glide, Gson, AdMob, and others) are consumed as Gradle
-dependencies. Third-party components keep their own license terms.
+Third-party libraries (GeckoView, AndroidX, Media3, Glide, Gson, AdMob, and others) are consumed as
+Gradle dependencies. Third-party components keep their own license terms; see
+[`THIRD_PARTY.md`](THIRD_PARTY.md).
 
 ## Install a release
 
@@ -191,6 +187,9 @@ The keystore is never committed to this repository.
 
 ## Release process
 
+Signed release APKs are published only by GitHub Actions from `v*` tags; do not distribute locally
+assembled builds.
+
 1. Add the version section to [`CHANGELOG.md`](CHANGELOG.md).
 2. Bump `versionCode` and `versionName` in `app/build.gradle.kts`.
 3. Push `master` and wait for **Build Release APK** to succeed.
@@ -215,6 +214,8 @@ tools/                                 Legacy APK signing utility (no keys store
 .github/workflows/                     GitHub Actions build and release workflow
 CHANGELOG.md                           Source of truth for release notes
 LICENSE                                GNU GPL v3
+NOTICE                                 Attributions for bundled and linked third-party software
+THIRD_PARTY.md                         Third-party components, versions and licenses
 ```
 
 ## Troubleshooting
@@ -238,6 +239,9 @@ All Bellatrix features, including OWL widgets, the taskbar, themes, and Coding A
 ## License
 
 Bellatrix is free software licensed under the **GNU General Public License, version 3**.
-See [`LICENSE`](LICENSE) for the full text.
+See [`LICENSE`](LICENSE) for the full text. Third-party components are under their own licenses:
+see [`THIRD_PARTY.md`](THIRD_PARTY.md) and [`NOTICE`](NOTICE). GeckoView is under the Mozilla Public
+License 2.0.
 
-This project is not affiliated with Microsoft and is not Microsoft Windows or Windows 365.
+This project is not affiliated with Microsoft and is not Microsoft Windows or Windows 365. It is not
+affiliated with Mozilla, and its Browser is not Mozilla Firefox.

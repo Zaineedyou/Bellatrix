@@ -25,4 +25,10 @@
     <string name="ff_home_new_tab">Tab baru</string>
     <string name="ff_tray_empty">Buat tab baru untuk mulai mencari</string>
     <string name="cr_preview_image">Lihat pratinjau gambar</string>
+    <string name="ff_trackers_blocked">%1$d pelacak diblokir</string>
+    <string name="ff_tray_search_hint">Cari tab</string>
+    <string name="ff_tray_close_all">Tutup semua tab</string>
+    <string name="licenses_use_geckoview">Mesin Firefox di balik Browser</string>
+    <string name="licenses_use_fenix">Acuan tata letak beranda dan tab tray Browser</string>
+    <string name="licenses_use_glide">Pemuat gambar</string>
 </resources>

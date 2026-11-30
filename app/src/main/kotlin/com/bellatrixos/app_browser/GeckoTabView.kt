@@ -1,10 +1,13 @@
 package com.bellatrixos.app_browser
 
 import android.content.Context
+import android.graphics.Bitmap
 import android.util.AttributeSet
 import android.view.KeyEvent
 import android.widget.FrameLayout
+import com.bellatrixos.app_browser.files.TrackerStats
 import com.bellatrixos.windows.Windows
+import org.mozilla.geckoview.ContentBlocking
 import org.mozilla.geckoview.GeckoResult
 import org.mozilla.geckoview.GeckoRuntime
 import org.mozilla.geckoview.GeckoRuntimeSettings
@@ -141,6 +144,16 @@ class GeckoTabView
             )
 
         private fun attach(s: GeckoSession) {
+            // Counts what the engine blocks, for "N trackers blocked".
+            s.contentBlockingDelegate =
+                object : ContentBlocking.Delegate {
+                    override fun onContentBlocked(
+                        session: GeckoSession,
+                        event: ContentBlocking.BlockEvent,
+                    ) {
+                        TrackerStats.add()
+                    }
+                }
             s.progressDelegate =
                 object : GeckoSession.ProgressDelegate {
                     override fun onPageStart(
@@ -253,6 +266,27 @@ class GeckoTabView
 
         fun loadUrl(link: String) {
             session.load(GeckoSession.Loader().uri(link).flags(cacheFlags()))
+        }
+
+        /**
+         * A picture of what the page shows now, for the tab tray's cards, or null when the engine cannot give one (the
+         * page is not drawn yet, or the tab is not on screen). Like Firefox's own, it is taken while the tab is showing.
+         */
+        fun captureThumbnail(onDone: (Bitmap?) -> Unit) {
+            try {
+                geckoView.capturePixels().then(
+                    GeckoResult.OnValueListener<Bitmap, Void> { bitmap ->
+                        onDone(bitmap)
+                        null
+                    },
+                    GeckoResult.OnExceptionListener<Void> { _ ->
+                        onDone(null)
+                        null
+                    },
+                )
+            } catch (_: Exception) {
+                onDone(null)
+            }
         }
 
         fun canGoBack(): Boolean = backAvailable

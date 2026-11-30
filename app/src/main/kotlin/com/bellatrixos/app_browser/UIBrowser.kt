@@ -512,6 +512,8 @@ class UIBrowser : UIFragment(), BackPressHandler {
         }
         val opened = com.bellatrixos.app_browser.widgets.FirefoxTabTray(context, this)
         tray = opened
+        // The picture of the tab on screen is taken before the tray covers it, and the card is redrawn once it arrives.
+        (z0 as? UIBrowserTab)?.captureThumbnail { opened.refresh() }
         host.addView(opened, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
     }
 
