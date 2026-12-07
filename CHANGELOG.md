@@ -9,18 +9,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.8] - 2026-12-07
+
+### Fixed
+- The app ended with "row indices (start + span) mustn't exceed the row count" when the native UI look (`look.toml`) was applied to a window that has a `GridLayout`. The look set every view's layout parameters again, even when it had changed nothing, and a `GridLayout` checks the cell of each child when that happens. It now only asks for a new layout, also when it puts a view back as it was.
+
 ## [3.4.7] - 2026-11-30
 
 ### Changed
-- The tab tray is laid out as Firefox for Android's own (Fenix's `TabGridItem`): 202dp cards with a 1dp outline and 8dp corners; a header with the site's icon, the title fading out at its end and a close button; a divider; and the picture of the page under it. The selected tab has a 4dp violet outline at 12dp. The tab row on top has its own darker bar.
-- The cards show a picture of the page, taken like Firefox's once a page has loaded and when the tray opens. Only the tab on screen can be pictured, so a tab that was never shown shows its site's name until it is.
-- The cards show the site's icon, fetched from the site's own `/favicon.ico`.
-- "N trackers blocked" is shown under the cards and on the new-tab home, counted from the engine's own blocking events and kept across restarts. It is hidden until something has been blocked.
-- The tray has Firefox's pill at the bottom left: a search that narrows the cards to the tabs whose title or address has the text, and a menu with New tab and Close all tabs.
-- The new-tab home and the tab tray follow the theme: Firefox for Android's dark palette, or its light one when the system is light (they were dark only).
+- The Browser (UiFirefox) is now Firefox for Android itself, Mozilla's own code (Fenix and android-components, version 163.0a1), running in a normal Bellatrix window: it can be dragged, resized, maximised, minimised, closed and is in the taskbar like the other apps. Its home, tabs, tab tray, menus, settings, downloads, add-ons and search are Mozilla's. The code is in `firefox/`, built as a library of the app, with GeckoView, application-services and Glean from Maven (`firefox/BELLATRIX.md` lists every change made to Mozilla's files). Firefox's telemetry and crash reporting are off in every build type.
+- `MainActivity` is built on Fenix's `HomeActivity` so that Fenix's screens find the activity they expect. Fenix does not start until its window is opened, and its keys, touches and Back button go to it only while its window has the focus.
+- The Web Apps use the same Gecko runtime as Firefox: there can only be one in a process, and Firefox creates it.
+- The build moves to Android Gradle Plugin 9.5.1, Gradle 9.9.2 and compileSdk 37, as Mozilla's modules need.
+
+### Removed
+- The Browser that was written for Bellatrix: its tabs and tab strip, toolbar and address bar, tab tray, new-tab home, press-and-hold menu, image preview, add-on screens and the dialogs of those. What the Web Apps use (the Gecko view and its prompts, popups, permissions, downloads and finder) stays.
 
 ### Added
-- `THIRD_PARTY.md` lists every third-party component with its version, source and license (GeckoView and Firefox for Android under the MPL 2.0, the Linux subsystem, libraries, fonts, icons, what is downloaded at run time and the Google SDKs), and `NOTICE` carries the attributions, including Mozilla's trademark notice.
+- `firefox/`: the Firefox for Android sources as they are in mozilla-central, with a build of their own that needs no mach. `.github/workflows/build-firefox.yml` builds it alone and uploads the AAR.
+- `THIRD_PARTY.md` lists every third-party component with its version, source and license, and `NOTICE` carries the attributions, including Mozilla's trademark notice.
 - Settings -> Licenses gains GeckoView, Firefox for Android and Glide.
 
 ### Documentation

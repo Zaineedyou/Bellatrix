@@ -11,9 +11,10 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        // GeckoView (the Firefox engine of the Browser app) is published only here.
+        // Firefox's engine (GeckoView), application-services and Glean, which Firefox for Android (the Browser) uses,
+        // are published only here.
         maven("https://maven.mozilla.org/maven2/") {
-            content { includeGroup("org.mozilla.geckoview") }
+            content { includeGroupAndSubgroups("org.mozilla") }
         }
     }
 }
@@ -21,3 +22,11 @@ dependencyResolutionManagement {
 rootProject.name = "Bellatrix-Kotlin"
 include(":app")
 include(":owl")
+
+// Firefox for Android (Fenix) and android-components, Mozilla's code, built here as a library of the app. Its own
+// settings are Mozilla's; the app gets it as "org.mozilla.fenix:fenix-app".
+includeBuild("firefox/mobile/android/fenix") {
+    dependencySubstitution {
+        substitute(module("org.mozilla.fenix:fenix-app")).using(project(":app"))
+    }
+}

@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Allows for storing and retrieving screenshots -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- This is needed because the android.permission.CAMERA above automatically
+    adds a requirements for camera hardware and we don't want add those restrictions -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
+
+    <uses-feature
+        android:name="android.hardware.type.automotive"
+        android:required="false"/>
+
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+
+    <!-- Needed to prompt the user to give permission to install a downloaded apk -->
+    <uses-permission-sdk-23 android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- Needed to interact with all apps installed on a device -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+
+    <!-- Needed to post notifications on devices with Android 13 and later-->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Needed for uploading media files on devices with Android 13 and later. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+
+    <!-- Needed to support Credential Manager with Android 14 and later. -->
+    <uses-permission android:name="android.permission.CREDENTIAL_MANAGER_SET_ORIGIN" />
+    <uses-permission android:name="android.permission.CREDENTIAL_MANAGER_QUERY_CANDIDATE_CREDENTIALS" />
+
+    <!-- Needed to get distribution information from partners.
+    This is NOT required for the adjust plugin. -->
+    <uses-permission android:name="com.adjust.preinstall.READ_PERMISSION"/>
+
+    <uses-permission android:name="${applicationId}.permission.PROFILER_INTERNAL" />
+
+    <!-- Needed to prompt the user directly for app uninstallation as part of an
+    'uninstall survey' experiment. This is ONLY used to uninstall the Firefox application -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" tools:node="replace" />
+
+    <permission
+        android:name="${applicationId}.permission.PROFILER_INTERNAL"
+        android:protectionLevel="signature" />
+
+    <application tools:ignore="UnusedAttribute">
+
+        <!--
+          We inherited this entry (${applicationId}.App) from Fennec. We need to keep this as our
+          main launcher to avoid launcher icons on the home screen disappearing for all our users.
+
+          Note that `fennec*` build types override the targetActivity property in the Manifest
+          inside their source set.
+        -->
+
+        <!--
+            Activity-alias entries used by the app icon selection feature.
+            Only one is enabled at a time to switch the launcher icon dynamically.
+        -->
+        <!-- Solid color icons -->
+        <!-- Alternative icons with different solid background colors. -->
+
+        <!-- Gradient icons -->
+        <!-- Alternative icons with gradient-style background colors. -->
+
+        <!-- Themed/alternative icons -->
+        <!-- Icons with unique designs or special themes (e.g. retro, pixelated, Pride). -->
+
+        <!--
+          Fennec declared entry for homescreen pinned shortcuts.
+        -->
+
+        <!-- Activity alias from Fennec used by PWA launchers on the home screen -->
+
+        <activity
+            android:name=".startupCrash.StartupCrashActivity"
+            android:exported="false"
+            android:process=":StartupCrashActivityProcess"
+            >
+        </activity>
+
+        <activity
+            android:name=".HomeActivity"
+            android:theme="@style/SplashScreenThemeBase"
+            android:exported="true"
+            android:configChanges="keyboard|keyboardHidden|mcc|mnc|orientation|screenSize|layoutDirection|smallestScreenSize|screenLayout"
+            android:launchMode="singleTask"
+            android:resizeableActivity="true"
+            android:supportsPictureInPicture="true"
+            android:windowSoftInputMode="adjustResize">
+        </activity>
+
+        <activity
+            android:name=".customtabs.ExternalAppBrowserActivity"
+            android:autoRemoveFromRecents="false"
+            android:configChanges="keyboard|keyboardHidden|mcc|mnc|orientation|screenSize|layoutDirection|smallestScreenSize|screenLayout"
+            android:exported="false"
+            android:persistableMode="persistNever"
+            android:taskAffinity=""
+            android:resizeableActivity="true"
+            android:supportsPictureInPicture="true"
+            android:windowSoftInputMode="adjustResize|stateAlwaysHidden" />
+
+        <activity
+            android:name=".pictureinpicture.PictureInPictureActivity"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|uiMode|density"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:resizeableActivity="true"
+            android:supportsPictureInPicture="true"
+            android:taskAffinity="" />
+
+        <activity
+            android:name=".IntentReceiverActivity"
+            android:theme="@style/Theme.Transparent"
+            android:relinquishTaskIdentity="true"
+            android:taskAffinity=""
+            android:exported="true"
+            android:excludeFromRecents="true" >
+
+            <!--
+              Respond to `Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_BROWSER)`
+            -->
+
+            <!--
+              Verified App Links for Firefox Accounts pairing. The /pair QR code encodes an https URL
+              so the native camera app can hand off to Firefox without an Activity chooser. The host
+              serves /.well-known/assetlinks.json with the release, beta and nightly signing fingerprints.
+              This filter must stay above the scheme-only http/https filter: Android keeps only the
+              first matching filter per activity, and a scheme-only match marks the app as a generic
+              browser that is excluded from App Links resolution.
+            -->
+
+            <!--Exposed specific deep links for third-party apps to open wallpaper settings.-->
+            <meta-data android:name="android.app.searchable"
+                android:resource="@xml/searchable"/>
+
+            <meta-data
+                android:name="com.android.systemui.action_assist_icon"
+                android:resource="@mipmap/ic_launcher" />
+
+        </activity>
+
+        <activity android:name=".widget.VoiceSearchActivity"
+            android:theme="@style/Theme.AppCompat.Translucent"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            />
+
+        <activity android:name=".widget.LensSearchActivity"
+            android:theme="@style/Theme.LensCamera"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:exported="false"
+            />
+
+        <activity android:name="mozilla.components.feature.qr.QrScanActivity"
+            android:theme="@style/Theme.AppCompat.Translucent"
+            android:exported="false"
+            android:taskAffinity=""
+            />
+
+        <activity android:name=".components.lens.LensCameraActivity"
+            android:theme="@style/Theme.LensCamera"
+            android:exported="false"
+            android:taskAffinity=""
+            />
+
+        <activity
+            android:name=".settings.account.AuthCustomTabActivity"
+            android:autoRemoveFromRecents="false"
+            android:configChanges="keyboard|keyboardHidden|mcc|mnc|orientation|screenSize|layoutDirection|smallestScreenSize|screenLayout"
+            android:exported="false"
+            android:taskAffinity=""
+            android:windowSoftInputMode="adjustResize|stateAlwaysHidden" />
+
+        <activity android:name=".settings.account.AuthIntentReceiverActivity"
+            android:exported="false" />
+
+        <activity android:name=".autofill.AutofillUnlockActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.Translucent" />
+
+        <activity android:name=".autofill.AutofillConfirmActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AppCompat.Translucent" />
+
+        <activity android:name=".autofill.AutofillSearchActivity"
+            android:exported="false"
+            android:theme="@style/DialogActivityTheme" />
+
+        <activity
+            android:name=".messaging.NotificationClickedReceiverActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".perf.StopProfilerActivity"
+            android:theme="@style/StopProfilerTransparentTheme"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask" />
+
+        <service android:name=".autofill.AutofillService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_AUTOFILL_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.autofill.AutofillService"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.autofill"
+                android:resource="@xml/autofill_configuration" />
+        </service>
+
+        <service android:name=".media.MediaSessionService"
+            android:foregroundServiceType="mediaPlayback"
+            android:exported="false" />
+
+        <service
+            android:name=".customtabs.CustomTabsService"
+            android:exported="true"
+            tools:ignore="ExportedService">
+            <intent-filter>
+                <action android:name="android.support.customtabs.action.CustomTabsService" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".downloads.DownloadService"
+            android:foregroundServiceType="dataSync"
+            android:exported="false" />
+
+        <receiver
+            android:name="org.mozilla.gecko.search.SearchWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/search_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.glance.SearchBarWidgetReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/search_bar_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.glance.SearchBarWithLensWidgetReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/search_bar_with_lens_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.glance.CompactSearchBarWidgetReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/compact_search_bar_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".privacyreport.PrivacyReportNotificationReceiver"
+            android:exported="false" />
+
+        <service
+            android:name=".session.PrivateNotificationService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="This foreground service allows users to easily remove private tabs from the notification" />
+        </service>
+
+        <service
+            android:name=".messaging.NotificationDismissedService"
+            android:exported="false" />
+
+        <service
+            android:name=".push.FirebasePushService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".perf.ProfilerService"
+            android:foregroundServiceType="specialUse"
+            android:exported="false">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Developer tool: Shows notification during performance profiling" />
+        </service>
+
+        <provider
+            android:name=".components.LensFileProvider"
+            android:authorities="${applicationId}.lens.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_provider_paths" />
+        </provider>
+
+        <provider
+            android:name=".perf.ProfilerProvider"
+            android:authorities="${applicationId}.profiler"
+            android:exported="false"
+            android:enabled="false"
+            android:readPermission="android.permission.DUMP"
+            android:grantUriPermissions="false" />
+
+        <meta-data
+            android:name="firebase_messaging_auto_init_enabled"
+            android:value="true" />
+        <meta-data
+            android:name="firebase_analytics_collection_enabled"
+            android:value="false" />
+        <meta-data
+            android:name="firebase_analytics_collection_deactivated"
+            android:value="true" />
+        <!-- Removes the default Workmanager  initialization so that we can use on-demand initializer. -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge" >
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+        </provider>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <!-- Disables automatic initialization of EmojiCompat -->
+            <meta-data
+                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+                tools:node="remove" />
+        </provider>
+
+        <!-- For adjust pre-installs -->
+        <!-- https://dev.adjust.com/en/sdk/android/setup/preinstalled#system-installer-receiver-->
+        <receiver
+            android:name="com.adjust.sdk.AdjustPreinstallReferrerReceiver"
+            android:exported="true"
+            tools:ignore="ExportedReceiver">
+            <intent-filter>
+                <action android:name="com.attribution.SYSTEM_INSTALLER_REFERRER" />
+            </intent-filter>
+        </receiver>
+
+        <receiver android:name="org.mozilla.fenix.components.share.SaveToPdfReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="org.mozilla.fenix.ACTION_SAVE_TO_PDF" />
+            </intent-filter>
+        </receiver>
+
+        <receiver android:name="org.mozilla.fenix.components.share.PrintReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="org.mozilla.fenix.ACTION_PRINT" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+          android:name="org.mozilla.fenix.messaging.QAMessageNotificationWorkerReceiver"
+          android:exported="true"
+          android:enabled="true"
+          android:permission="android.permission.DUMP">
+          <intent-filter>
+            <action android:name="org.mozilla.fenix.TRIGGER_MESSAGE_WORKER" />
+          </intent-filter>
+        </receiver>
+
+        <receiver
+          android:name="org.mozilla.fenix.experiments.QANimbusToolingReceiver"
+          android:exported="true"
+          android:enabled="true"
+          android:permission="android.permission.DUMP">
+          <intent-filter>
+            <action android:name="org.mozilla.fenix.NIMBUS_TOOLING" />
+          </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>

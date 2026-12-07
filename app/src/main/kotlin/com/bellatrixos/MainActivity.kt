@@ -49,6 +49,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import org.mozilla.fenix.HomeActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -159,7 +160,13 @@ import java.util.ArrayList
 import java.util.Locale
 import java.util.Objects
 
-class MainActivity : AppCompatActivity(), MainActivityIn, OnVolumeChangeListener {
+class MainActivity : HomeActivity(), MainActivityIn, OnVolumeChangeListener {
+    init {
+        // Firefox (Fenix) is this activity's base class but is not running: it is started when its window is opened.
+        fenixStarted = false
+        fenixActive = false
+    }
+
     private val asks = WidgetAsks(this)
     @JvmField var A0: LinearLayout? = null
     @JvmField var B0: LinearLayout? = null

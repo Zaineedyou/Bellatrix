@@ -1,0 +1,73 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+// Bellatrix: this replaces Mozilla's mozconfig.gradle, which asks `./mach environment` for the build configuration
+// and reads `config.status.json` from an object directory made by `./mach configure`. There is no mach here, only
+// the Android sources, so the same values are written down below and everything is taken from Maven: GeckoView
+// (Mozilla's nightly build), application-services and Glean are not built from source.
+//
+// Modified from mobile/android/gradle/mozconfig.gradle of mozilla-central (MPL 2.0, Copyright Mozilla Foundation).
+
+if (!ext.hasProperty("topsrcdir")) {
+    ext.topsrcdir = file(buildscript.getSourceFile()).getParentFile().getParentFile().getParentFile().getParentFile().absolutePath
+}
+
+def topobjdir = new File(topsrcdir, ".objdir")
+topobjdir.mkdirs()
+
+// getBuildId() reads the first line of buildid.h unless MOZ_BUILD_DATE (14 digits) is set.
+def buildIdFile = new File(topobjdir, "buildid.h")
+if (!buildIdFile.exists()) {
+    def stamp = System.getenv("MOZ_BUILD_DATE") ?: new Date().format("yyyyMMddHHmmss", TimeZone.getTimeZone("UTC"))
+    buildIdFile.text = "#define MOZ_BUILDID ${stamp}\n"
+}
+
+def appVersion = new File(topsrcdir, "mobile/android/version.txt").text.trim()
+
+gradle.ext.mozconfig = [
+    topsrcdir: topsrcdir,
+    topobjdir: topobjdir.absolutePath,
+    source_repo: [:],
+    substs: [
+        MOZ_BUILD_APP: 'mobile/android',
+        MOZ_APP_VERSION: appVersion,
+        MOZ_UPDATE_CHANNEL: 'nightly',
+        MOZILLA_OFFICIAL: false,
+        MOZ_AUTOMATION: false,
+        MOZ_ARTIFACT_BUILDS: false,
+        MOZ_CRASHREPORTER: false,
+        MOZ_INCLUDE_SOURCE_INFO: false,
+        MOZ_APPSERVICES_IN_TREE: false,
+        MOZ_ANDROID_FAT_AAR_ARCHITECTURES: '',
+        MOZ_ANDROID_GECKOVIEW_LITE: false,
+        MOZ_ANDROID_DEBUGGABLE: true,
+        DOWNLOAD_ALL_GRADLE_DEPENDENCIES: false,
+        ENABLE_MOZSEARCH_PLUGIN: false,
+        COMPILE_ENVIRONMENT: false,
+        ANDROID_CPU_ARCH: 'arm64-v8a',
+        ANDROID_NDK_MAJOR_VERSION: '27',
+        ANDROID_NDK_MINOR_VERSION: '0',
+        ALLOW_INSECURE_GRADLE_REPOSITORIES: false,
+        GRADLE_MAVEN_REPOSITORIES: [
+            'https://maven.google.com/',
+            'https://repo.maven.apache.org/maven2/',
+            'https://maven.mozilla.org/maven2/',
+            'https://plugins.gradle.org/m2/',
+        ],
+    ],
+]
+
+gradle.ext.configureMavenRepositories = { handler ->
+    gradle.mozconfig.substs.GRADLE_MAVEN_REPOSITORIES.each { repository ->
+        handler.maven {
+            url = repository
+            if (repository =~ /maven\.mozilla\.org/) {
+                content {
+                    includeGroupAndSubgroups("org.mozilla")
+                    includeGroupAndSubgroups("com.github.mozsearch")
+                }
+            }
+        }
+    }
+}

@@ -35,7 +35,7 @@ using Bellatrix UI — there is no second home screen or parallel desktop to swi
 ### Workspace apps
 
 - **File Explorer** — browse, edit, share, and open files in guest apps
-- **Browser** — GeckoView with Firefox's new-tab home and tab tray, Chrome-style download card and press-and-hold menu, finder, address-bar search, and Firefox add-ons from addons.mozilla.org
+- **Browser** — Firefox for Android (Mozilla's own code) in a Bellatrix window: its home, tabs, menus, settings, downloads, add-ons and search
 - **Notepad**, **music**, **video**, and **image viewer**
 - **Installer** for Android packages
 - **Terminal** with one taskbar window and reuse-on-tap behavior
@@ -214,6 +214,7 @@ tools/                                 Legacy APK signing utility (no keys store
 .github/workflows/                     GitHub Actions build and release workflow
 CHANGELOG.md                           Source of truth for release notes
 LICENSE                                GNU GPL v3
+firefox/                               Firefox for Android sources (MPL 2.0) and their standalone build, see firefox/BELLATRIX.md
 NOTICE                                 Attributions for bundled and linked third-party software
 THIRD_PARTY.md                         Third-party components, versions and licenses
 ```

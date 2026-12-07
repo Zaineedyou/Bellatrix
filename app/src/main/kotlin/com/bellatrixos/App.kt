@@ -1,12 +1,12 @@
 package com.bellatrixos
 
-import android.app.Application
 import android.content.Context
 import android.content.res.Configuration
 import android.content.res.Resources
 import com.bellatrixos.system.AppLanguage
+import org.mozilla.fenix.FenixApplication
 
-open class App : Application() {
+open class App : FenixApplication() {
     val runtime by lazy { Runtime(this) }
 
     override fun attachBaseContext(base: Context) {

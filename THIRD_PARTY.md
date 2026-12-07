@@ -16,30 +16,28 @@ written; check them before redistributing a modified build.
 
 | | |
 |---|---|
-| Artifact | `org.mozilla.geckoview:geckoview-arm64-v8a:150.0.20260511200624` |
+| Artifact | `org.mozilla.geckoview:geckoview-nightly-omni`, the nightly of the version in `firefox/mobile/android/version.txt` |
 | License | [Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/) (the engine also contains code under other licenses, listed in Firefox's `about:license`) |
 | Copyright | Mozilla Foundation and contributors |
 | Website | <https://mozilla.github.io/geckoview/> |
-| Source | <https://ftp.mozilla.org/pub/firefox/releases/150.0/source/> (the Firefox 150.0 release) |
+| Source | Mozilla's mozilla-central, <https://searchfox.org/mozilla-central/source/> |
 
-The Browser renders pages with GeckoView. It is used **unmodified**, as built and published by Mozilla
+The Browser (Firefox for Android) renders pages with GeckoView. It is used **unmodified**, as built and published by Mozilla
 on <https://maven.mozilla.org/>; Bellatrix contains no changes to Mozilla's source files. Under MPL 2.0
 section 3, the source of the engine is available from Mozilla at the address above, and the license
 text at <https://www.mozilla.org/MPL/2.0/>. Bellatrix's own files are not covered by the MPL: they are
 a separate work under the GPL 3.0, which the MPL 2.0 allows (sections 3.3 and 1.12).
 
-### Firefox for Android (Fenix) — design reference
+### Firefox for Android sources in `firefox/`
 
 | | |
 |---|---|
 | License | [Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/) |
 | Copyright | Mozilla Foundation and contributors |
-| Source | <https://searchfox.org/mozilla-central/source/mobile/android/fenix> |
+| What | Fenix, android-components and their Gradle plugins, `mobile/android/` of mozilla-central at 163.0a1, with the changes listed in [`firefox/BELLATRIX.md`](firefox/BELLATRIX.md) |
+| Source | <https://searchfox.org/mozilla-central/source/mobile/android> |
 
-The Browser's new-tab home and tab tray follow the layout, sizes and colors of Firefox for Android:
-the tab card of Fenix's `TabGridItem` (202 dp cards, 1 dp outline, 8 dp corners, a 4 dp violet outline
-for the selected tab, 16 dp icon, 24 dp close button) and its dark and light palettes. **No Fenix source
-file is included**: Bellatrix's implementation is its own code written with Android's view classes.
+These files keep their MPL headers, and are the Browser of Bellatrix. The Source Code Form is the `firefox/` directory itself. Firefox's telemetry and crash reporting are off in every build type of this copy.
 
 ### Trademarks
 

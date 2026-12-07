@@ -1,0 +1,62 @@
+name: Build Firefox (Fenix)
+
+# Builds the Firefox for Android sources in firefox/ on their own, with GeckoView, application-services and Glean taken
+# from Maven. The AAR is uploaded as an artifact. Not a release: releases come from build-release.yml.
+
+on:
+  workflow_dispatch:
+    inputs:
+      geckoview_version:
+        description: 'Pin a GeckoView nightly build, e.g. 163.0.20261201000000 (empty: newest of the source version)'
+        required: false
+        default: ''
+  push:
+    paths:
+      - 'firefox/**'
+      - '.github/workflows/build-firefox.yml'
+
+concurrency:
+  group: build-firefox-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: firefox/mobile/android/fenix
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Accept Android SDK licenses
+        working-directory: .
+        run: |
+          export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Build debug AAR
+        env:
+          MOZ_BUILD_DATE: ''
+        run: |
+          export MOZ_BUILD_DATE="$(date -u +%Y%m%d%H%M%S)"
+          EXTRA=""
+          if [ -n "${{ github.event.inputs.geckoview_version }}" ]; then EXTRA="-PgeckoviewVersion=${{ github.event.inputs.geckoview_version }}"; fi
+          chmod +x gradlew
+          ./gradlew --no-daemon --no-configuration-cache --stacktrace $EXTRA :app:assembleDebug 2>&1 | tee ../../../../build.log
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: firefox-build
+          path: |
+            firefox/mobile/android/fenix/app/build/outputs/aar/*.aar
+            build.log
+          if-no-files-found: warn

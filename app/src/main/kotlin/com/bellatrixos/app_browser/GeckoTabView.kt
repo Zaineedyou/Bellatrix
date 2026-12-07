@@ -1,41 +1,31 @@
 package com.bellatrixos.app_browser
 
 import android.content.Context
+import mozilla.components.browser.engine.gecko.GeckoEngine as FirefoxEngine
+import org.mozilla.fenix.ext.components
 import android.graphics.Bitmap
 import android.util.AttributeSet
 import android.view.KeyEvent
 import android.widget.FrameLayout
-import com.bellatrixos.app_browser.files.TrackerStats
 import com.bellatrixos.windows.Windows
-import org.mozilla.geckoview.ContentBlocking
 import org.mozilla.geckoview.GeckoResult
 import org.mozilla.geckoview.GeckoRuntime
-import org.mozilla.geckoview.GeckoRuntimeSettings
 import org.mozilla.geckoview.GeckoSession
 import org.mozilla.geckoview.GeckoSessionSettings
 import org.mozilla.geckoview.GeckoView
 import org.mozilla.geckoview.WebRequestError
 import org.mozilla.geckoview.WebResponse
 
-/** The one Gecko runtime (the Firefox engine) every Browser tab shares; it can only be created once per process. */
+/**
+ * The one Gecko runtime of the process. It can only be created once, and Firefox (Fenix) creates it, so the Web Apps
+ * and Firefox share it: this takes it from Firefox's engine.
+ */
 object GeckoEngine {
     private var runtime: GeckoRuntime? = null
 
     /** Main thread only. */
     fun runtime(context: Context): GeckoRuntime =
-        runtime ?: createRuntime(context.applicationContext).also { runtime = it }
-
-    private fun createRuntime(app: Context): GeckoRuntime {
-        // addons.mozilla.org's "Add to Firefox" button reaches the engine through mozAddonManager, which is off unless asked for.
-        // Extensions run in a process of their own, as in Firefox for Android.
-        val settings =
-            GeckoRuntimeSettings
-                .Builder()
-                .extensionsWebAPIEnabled(true)
-                .extensionsProcessEnabled(true)
-                .build()
-        return GeckoRuntime.create(app, settings).also { Extensions.attach(it) }
-    }
+        runtime ?: (context.applicationContext.components.core.engine as FirefoxEngine).runtime.also { runtime = it }
 
     /** The pages' text size in percent. Gecko has one for the whole engine, so every tab follows the last one set. */
     fun zoom(
@@ -144,16 +134,6 @@ class GeckoTabView
             )
 
         private fun attach(s: GeckoSession) {
-            // Counts what the engine blocks, for "N trackers blocked".
-            s.contentBlockingDelegate =
-                object : ContentBlocking.Delegate {
-                    override fun onContentBlocked(
-                        session: GeckoSession,
-                        event: ContentBlocking.BlockEvent,
-                    ) {
-                        TrackerStats.add()
-                    }
-                }
             s.progressDelegate =
                 object : GeckoSession.ProgressDelegate {
                     override fun onPageStart(

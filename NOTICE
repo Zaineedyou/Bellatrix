@@ -10,14 +10,14 @@ versions, sources and license names, is in THIRD_PARTY.md, and in the app under 
 Mozilla
 -------
 The Browser renders pages with GeckoView, Firefox's engine
-(org.mozilla.geckoview:geckoview-arm64-v8a 150.0.20260511200624).
+(org.mozilla.geckoview:geckoview-nightly-omni, the nightly of the version in firefox/mobile/android/version.txt).
   Copyright Mozilla Foundation and contributors.
   Licensed under the Mozilla Public License, version 2.0: https://www.mozilla.org/MPL/2.0/
-  Used unmodified. Source: https://ftp.mozilla.org/pub/firefox/releases/150.0/source/
+  Used unmodified. Source: https://searchfox.org/mozilla-central/source/
 
-The Browser's new-tab home and tab tray follow the layout, sizes and colors of Firefox for Android
-(Fenix), Copyright Mozilla Foundation and contributors, MPL 2.0. No Fenix source file is included.
-  https://searchfox.org/mozilla-central/source/mobile/android/fenix
+The firefox/ directory contains the Firefox for Android sources (Fenix, android-components), mobile/android of
+mozilla-central at 163.0a1, under the Mozilla Public License 2.0, Copyright Mozilla Foundation and contributors.
+Some files were changed; they are listed in firefox/BELLATRIX.md.
 
 Mozilla, Firefox and the Firefox logo are trademarks of the Mozilla Foundation. Bellatrix is not
 affiliated with, endorsed by or sponsored by Mozilla, and its Browser is not Mozilla Firefox.

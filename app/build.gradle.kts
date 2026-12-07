@@ -45,8 +45,7 @@ val hasReleaseKeystore = signingStoreFile?.exists() == true
 
 android {
     namespace = "com.bellatrixos"
-    compileSdk = 36
-    buildToolsVersion = "36.0.0"
+    compileSdk = 37
     // Omalauncher builds its patched proot libraries against this exact NDK.
     ndkVersion = "30.0.16248370"
 
@@ -55,8 +54,8 @@ android {
         // GeckoView 145 and newer need Android 8.
         minSdk = 26
         targetSdk = 36
-        versionCode = 107
-        versionName = "3.4.7"
+        versionCode = 108
+        versionName = "3.4.8"
         multiDexEnabled = true
         vectorDrawables.useSupportLibrary = true
 
@@ -227,15 +226,16 @@ dependencies {
     implementation("dev.rikka.shizuku:provider:12.2.0")
 
     // OWL's Compose renderer and the UI composables it shares with the launcher.
-    // Compose 1.12.x pulls androidx.compose 1.12.1, which needs AGP 9.1 and
-    // compileSdk 37; this project is intentionally still on AGP 8.9.2/SDK 36.
+    // Compose stays on 1.11.1: Firefox's modules (firefox/) bring their own androidx.compose and the highest wins.
+    // The build is on AGP 9.5.1 and compileSdk 37 because those modules are.
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("org.jetbrains.compose.runtime:runtime:1.11.1")
     implementation("org.jetbrains.compose.foundation:foundation:1.11.1")
     implementation("org.jetbrains.compose.ui:ui:1.11.1")
     implementation("com.caverock:androidsvg-aar:1.4")
     // The Browser app's engine: Firefox's Gecko. The app is arm64-only, so only that build is pulled in.
-    implementation("org.mozilla.geckoview:geckoview-arm64-v8a:150.0.20260511200624")
+    // Firefox for Android (the Browser): its code is built from firefox/ and brings GeckoView with it.
+    implementation("org.mozilla.fenix:fenix-app")
     testImplementation("junit:junit:4.13.2")
     // android.jar only has stubs of org.json.
     testImplementation("org.json:json:20260814")

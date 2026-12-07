@@ -508,7 +508,10 @@ object NativeUiLook {
                 }
             }
             if (lp is LinearLayout.LayoutParams) props["weight"]?.asFloat()?.let { lp.weight = it }
-            view.layoutParams = lp
+            // The same object was changed in place, so asking for a layout is enough. Setting it again made a GridLayout
+            // check the row and column of every child once more, and a child whose cell lies beyond the row count ended the
+            // app ("row indices (start + span) mustn't exceed the row count").
+            view.requestLayout()
         }
 
         props["min-width"]?.let { dim(it, view, axis = true)?.let(view::setMinimumWidth) }
@@ -555,10 +558,11 @@ object NativeUiLook {
             props["icon-size"]?.let { value ->
                 NativeUiSpec.Dim.of(value)?.let { d ->
                     val px = dimOf(d, view)
-                    val params = view.layoutParams ?: ViewGroup.LayoutParams(px, px)
+                    val existing = view.layoutParams
+                    val params = existing ?: ViewGroup.LayoutParams(px, px)
                     params.width = px
                     params.height = px
-                    view.layoutParams = params
+                    if (existing == null) view.layoutParams = params else view.requestLayout()
                 }
             }
         }
@@ -650,7 +654,7 @@ object NativeUiLook {
                 lp is FrameLayout.LayoutParams && original.gravity != null -> lp.gravity = original.gravity
             }
             if (lp is LinearLayout.LayoutParams && original.weight != null) lp.weight = original.weight
-            view.layoutParams = lp
+            view.requestLayout() // not setLayoutParams: a GridLayout would check the cell of the child again
         }
         view.minimumWidth = original.minWidth
         view.minimumHeight = original.minHeight
