@@ -19,10 +19,6 @@ private const val WHEEL_STEP = 15f
  * press = right click, drag = scroll; clients with wl_touch (foot, GTK) get
  * real touch. A tap on the text-cursor row (a terminal's prompt) also calls
  * [onCursorTap], after the program gets the event.
- *
- * Fingers are tracked each on their own: a game touch overlay needs several
- * at once (the stick held down while a second finger jumps, or while a third
- * turns the camera), and wl_touch clients identify them by pointer id.
  */
 class LinuxWindowInputView(
     context: Context,
@@ -35,30 +31,23 @@ class LinuxWindowInputView(
     private val longPressMs = ViewConfiguration.getLongPressTimeout().toLong()
     private val handler = Handler(Looper.getMainLooper())
     private var mouseButtons = 0
+    private var activeId = -1
+    private var startX = 0f
+    private var startY = 0f
+    private var lastX = 0f
+    private var lastY = 0f
+    private var hit: SurfaceHit? = null
+    private var touchClient = false
+    private var scrolling = false
+    private var longPressed = false
+    private var moved = false
+    private var downAt = 0L
 
-    /** One finger down: where it started, what it hit, and how it has moved. */
-    private inner class PointerState(
-        val id: Int,
-        val hit: SurfaceHit,
-        val touchClient: Boolean,
-        var startX: Float,
-        var startY: Float,
-        var lastX: Float,
-        var lastY: Float,
-        val downAt: Long,
-    ) {
-        var scrolling = false
-        var longPressed = false
-        var moved = false
-
-        val longPress =
-            Runnable {
-                longPressed = true
-                wm.click(hit, BTN_RIGHT)
-            }
-    }
-
-    private val pointers = mutableMapOf<Int, PointerState>()
+    private val longPress =
+        Runnable {
+            longPressed = true
+            hit?.let { wm.click(it, BTN_RIGHT) }
+        }
 
     init {
         isClickable = true
@@ -69,28 +58,78 @@ class LinuxWindowInputView(
         if (event.isFromSource(InputDevice.SOURCE_MOUSE)) return mouse(event)
 
         when (event.actionMasked) {
-            MotionEvent.ACTION_DOWN, MotionEvent.ACTION_POINTER_DOWN -> {
-                startPointer(event, event.actionIndex)
-                return true
-            }
-
-            MotionEvent.ACTION_MOVE -> {
-                if (pointers.isEmpty()) return false
-                for (index in 0 until event.pointerCount) {
-                    val state = pointers[event.getPointerId(index)] ?: continue
-                    movePointer(state, event.getX(index), event.getY(index))
+            MotionEvent.ACTION_DOWN -> {
+                val index = event.actionIndex
+                if (activeId != -1) return true
+                activeId = event.getPointerId(index)
+                startX = event.getX(index)
+                startY = event.getY(index)
+                lastX = startX
+                lastY = startY
+                downAt = event.eventTime
+                val h = window.renderer?.hitTest(startX, startY)
+                hit = h
+                if (h == null || !wm.onPress(window, h)) {
+                    reset()
+                    return true
+                }
+                touchClient = wm.wantsTouch(h.surface)
+                scrolling = false
+                longPressed = false
+                moved = false
+                if (touchClient) {
+                    wm.touchDown(h, activeId)
+                } else {
+                    handler.postDelayed(longPress, longPressMs)
                 }
                 return true
             }
 
-            MotionEvent.ACTION_POINTER_UP, MotionEvent.ACTION_UP -> {
-                finishPointer(event, event.actionIndex, cancelled = false)
+            MotionEvent.ACTION_MOVE -> {
+                if (activeId == -1) return false
+                val index = event.findPointerIndex(activeId).takeIf { it >= 0 } ?: return true
+                val x = event.getX(index)
+                val y = event.getY(index)
+                val h = hit ?: return true
+                if (touchClient) {
+                    if (hypot(x - startX, y - startY) > touchSlop) moved = true
+                    wm.touchMotion(activeId, h.x + (x - startX) / h.scale, h.y + (y - startY) / h.scale)
+                } else {
+                    if (!scrolling && !longPressed && hypot(x - startX, y - startY) > touchSlop) {
+                        scrolling = true
+                        handler.removeCallbacks(longPress)
+                        wm.pointerMove(h)
+                    }
+                    if (scrolling) wm.scroll(-(x - lastX) / h.scale, -(y - lastY) / h.scale, AXIS_SOURCE_FINGER, 0)
+                }
+                lastX = x
+                lastY = y
                 return true
             }
 
-            MotionEvent.ACTION_CANCEL -> {
-                pointers.values.toList().forEach { finishState(it, event, cancelled = true) }
-                pointers.clear()
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                if (activeId == -1) return false
+                val index = event.findPointerIndex(activeId).takeIf { it >= 0 }
+                val x = index?.let(event::getX) ?: lastX
+                val y = index?.let(event::getY) ?: lastY
+                val cancelled = event.actionMasked == MotionEvent.ACTION_CANCEL
+                handler.removeCallbacks(longPress)
+                val h = hit
+                if (touchClient) {
+                    wm.touchUp(activeId)
+                    if (!cancelled && !moved && event.eventTime - downAt < longPressMs && h != null && wm.onTextCursorRow(h)) onCursorTap()
+                } else {
+                    if (scrolling) {
+                        wm.scrollStop()
+                    } else if (!cancelled && !longPressed && h != null) {
+                        wm.click(h, BTN_LEFT)
+                        if (wm.onTextCursorRow(h)) onCursorTap()
+                    }
+                }
+                // Keep the last coordinates so the lifted pointer is where it was dragged to.
+                lastX = x
+                lastY = y
+                reset()
                 return true
             }
 
@@ -98,84 +137,13 @@ class LinuxWindowInputView(
         }
     }
 
-    private fun startPointer(
-        event: MotionEvent,
-        index: Int,
-    ) {
-        val id = event.getPointerId(index)
-        if (id in pointers) return
-        val x = event.getX(index)
-        val y = event.getY(index)
-        val h = window.renderer?.hitTest(x, y) ?: return
-        if (!wm.onPress(window, h)) return
-        val state =
-            PointerState(
-                id = id,
-                hit = h,
-                touchClient = wm.wantsTouch(h.surface),
-                startX = x,
-                startY = y,
-                lastX = x,
-                lastY = y,
-                downAt = event.eventTime,
-            )
-        pointers[id] = state
-        if (state.touchClient) {
-            wm.touchDown(h, id)
-        } else {
-            handler.postDelayed(state.longPress, longPressMs)
-        }
-    }
-
-    private fun movePointer(
-        state: PointerState,
-        x: Float,
-        y: Float,
-    ) {
-        val h = state.hit
-        if (state.touchClient) {
-            if (hypot(x - state.startX, y - state.startY) > touchSlop) state.moved = true
-            wm.touchMotion(state.id, h.x + (x - state.startX) / h.scale, h.y + (y - state.startY) / h.scale)
-        } else {
-            if (!state.scrolling && !state.longPressed && hypot(x - state.startX, y - state.startY) > touchSlop) {
-                state.scrolling = true
-                handler.removeCallbacks(state.longPress)
-                wm.pointerMove(h)
-            }
-            if (state.scrolling) wm.scroll(-(x - state.lastX) / h.scale, -(y - state.lastY) / h.scale, AXIS_SOURCE_FINGER, 0)
-        }
-        state.lastX = x
-        state.lastY = y
-    }
-
-    private fun finishPointer(
-        event: MotionEvent,
-        index: Int,
-        cancelled: Boolean,
-    ) {
-        val state = pointers[event.getPointerId(index)] ?: return
-        finishState(state, event, cancelled)
-        pointers.remove(state.id)
-    }
-
-    private fun finishState(
-        state: PointerState,
-        event: MotionEvent,
-        cancelled: Boolean,
-    ) {
-        handler.removeCallbacks(state.longPress)
-        val h = state.hit
-        if (state.touchClient) {
-            wm.touchUp(state.id)
-            if (!cancelled && !state.moved && event.eventTime - state.downAt < longPressMs && wm.onTextCursorRow(h)) onCursorTap()
-        } else {
-            if (state.scrolling) {
-                wm.scrollStop()
-            } else if (!cancelled && !state.longPressed) {
-                wm.click(h, BTN_LEFT)
-                if (wm.onTextCursorRow(h)) onCursorTap()
-            }
-        }
+    private fun reset() {
+        activeId = -1
+        hit = null
+        touchClient = false
+        scrolling = false
+        longPressed = false
+        moved = false
     }
 
     private fun mouse(event: MotionEvent): Boolean {
