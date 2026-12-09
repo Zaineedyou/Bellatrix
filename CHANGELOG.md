@@ -9,6 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.8] - 2026-12-09
+
+### Fixed
+- A Linux window took only one finger: `LinuxWindowInputView` kept a single active pointer and swallowed every later one, so a game touch overlay could not hold its stick while a second finger jumped or turned the camera, and `wl_touch` clients never saw more than one touch at a time. Each pointer id now carries its own press, move and release state (its hit surface, touch-vs-click routing, long-press timer and tap detection) and fingers are tracked in parallel; mouse input is unchanged.
+
 ## [3.4.7] - 2026-11-30
 
 ### Changed
