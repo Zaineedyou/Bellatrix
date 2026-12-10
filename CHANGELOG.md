@@ -9,6 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.10] - 2026-12-10
+
+### Fixed
+- A guest in a voice call went silent as soon as another app was opened: Android silences microphone capture for apps with no visible activity, and Bellatrix's foreground service only carried the `specialUse` type. `LinuxService` now also declares and, when the microphone permission is granted, starts with the `microphone` foreground service type (falling back to `specialUse` alone when the typed call is rejected), and the audio bridge adds that type when guest recording starts — so the microphone keeps delivering while Bellatrix is in the background.
+
 ## [3.4.9] - 2026-12-10
 
 ### Fixed
