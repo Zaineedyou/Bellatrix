@@ -9,6 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.9] - 2026-12-10
+
+### Fixed
+- The action center popup (wifi, volume and battery in the taskbar corner) could get stuck open: pressing its button again while the closing animation was still running lost the animation's completion callback, the popup's dismissing flag stayed set, and every later attempt to close it did nothing while the popup kept focus and swallowed touches meant for everything else. Showing the popup again now supersedes a dismiss still in flight, and a missing exit animation runs the close immediately instead of pending it forever.
+
 ## [3.4.8] - 2026-12-09
 
 ### Fixed
