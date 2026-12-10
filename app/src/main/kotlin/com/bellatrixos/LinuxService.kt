@@ -1,15 +1,18 @@
 package com.bellatrixos
 
+import android.Manifest
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.content.res.Resources
 import android.os.Build
 import android.os.IBinder
+import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import com.bellatrixos.linux.LinuxState
@@ -27,6 +30,14 @@ class LinuxService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var watch: Job? = null
 
+    /** Whether the running foreground service already carries the microphone type. */
+    private var micType = false
+
+    override fun onCreate() {
+        super.onCreate()
+        instance = this
+    }
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun getResources(): Resources = application?.resources ?: super.getResources()
@@ -43,14 +54,7 @@ class LinuxService : Service() {
             )
         }
         val state = (application as App).runtime.bootstrap.state
-        val notification = notification(state.value)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            startForeground(1, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
-        } else {
-            // Bellatrix's minSdk is older than Bellatrix's; use the two-argument call there.
-            @Suppress("DEPRECATION")
-            startForeground(1, notification)
-        }
+        micType = foreground(microphoneGranted())
         pending = (pending - 1).coerceAtLeast(0)
         if (!wanted) {
             if (pending == 0) stopSelf()
@@ -66,8 +70,44 @@ class LinuxService : Service() {
     }
 
     override fun onDestroy() {
+        if (instance === this) instance = null
         scope.cancel()
         super.onDestroy()
+    }
+
+    private fun microphoneGranted() =
+        checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+
+    /**
+     * Goes (or stays) foreground, with the microphone type when asked and allowed.
+     * Returns whether the microphone type is in effect. The type is what lets
+     * Android keep delivering microphone audio while no Bellatrix activity is
+     * visible (a guest in a voice call, the user in another app).
+     */
+    private fun foreground(withMicrophone: Boolean): Boolean {
+        val notification = notification((application as App).runtime.bootstrap.state.value)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            val special = ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+            val types = if (withMicrophone) special or ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE else special
+            return try {
+                startForeground(1, notification, types)
+                withMicrophone
+            } catch (e: Exception) {
+                Log.w(TAG, "foreground with types $types failed, retrying without microphone: $e")
+                startForeground(1, notification, special)
+                false
+            }
+        }
+        // Bellatrix's minSdk is older than the typed call; use the two-argument one there.
+        @Suppress("DEPRECATION")
+        startForeground(1, notification)
+        return false
+    }
+
+    /** Adds the microphone type to the running service (called when the guest starts recording). */
+    fun ensureMicrophoneType() {
+        if (micType || !microphoneGranted()) return
+        micType = foreground(true)
     }
 
     private fun notification(state: LinuxState) = build(text(state))
@@ -93,7 +133,12 @@ class LinuxService : Service() {
             .build()
 
     companion object {
+        private const val TAG = "linux-service"
         private const val CHANNEL = "session"
+
+        /** The running service, for adding the microphone type to it mid-session. */
+        @Volatile
+        var instance: LinuxService? = null
 
         // Main thread only, like onStartCommand.
         private var wanted = false
