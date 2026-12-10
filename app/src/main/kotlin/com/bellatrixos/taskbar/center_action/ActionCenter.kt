@@ -163,6 +163,11 @@ class ActionCenter(@JvmField val f4808f: Context) : PopupWindow() {
             z: Boolean
         ): ActionCenter {
             val actionCenter = existing ?: ActionCenter(context)
+            // Showing again supersedes a dismiss still animating out: its
+            // completion runnable (the only place p is reset) is replaced by
+            // afterAnimation below and would never run, leaving p set and
+            // every later dismiss() a no-op with the popup stuck open.
+            actionCenter.p = false
             r = i2
             if (actionCenter.o != InsetManager.c) {
                 actionCenter.f4806d.setPadding(

@@ -33,9 +33,16 @@ object Dialogs {
             runnable.run()
             return
         }
-        f4894e = runnable
         val animation = if (i2 == 0) closing else f4893d
-        animation?.setAnimationListener(f4895f)
-        animation?.let { view.startAnimation(it) }
+        if (animation == null) {
+            // No animation will ever call back: the caller is waiting on this
+            // runnable to finish (ActionCenter's dismiss resets its flag and
+            // closes there), so run it now instead of leaving it pending.
+            runnable.run()
+            return
+        }
+        f4894e = runnable
+        animation.setAnimationListener(f4895f)
+        view.startAnimation(animation)
     }
 }
