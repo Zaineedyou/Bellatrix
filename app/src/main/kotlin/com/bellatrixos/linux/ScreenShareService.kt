@@ -196,14 +196,14 @@ class ScreenShareService : Service() {
                                     val n = value.trim().toLongOrNull() ?: continue
                                     if (n != lastKey) {
                                         lastKey = n
-                                        encoder.setParameters(Bundle().apply { putInt(MediaFormat.PARAMETER_KEY_REQUEST_SYNC_FRAME, 0) })
+                                        encoder.setParameters(Bundle().apply { putInt(MediaCodec.PARAMETER_KEY_REQUEST_SYNC_FRAME, 0) })
                                     }
                                 }
                                 "bitrate" -> {
                                     val b = value.trim().toIntOrNull() ?: continue
                                     if (b in 250_000..20_000_000 && kotlin.math.abs(b - lastBitrate) > lastBitrate / 10) {
                                         lastBitrate = b
-                                        encoder.setParameters(Bundle().apply { putInt(MediaFormat.KEY_VIDEO_BITRATE, b) })
+                                        encoder.setParameters(Bundle().apply { putInt("video-bitrate", b) })
                                     }
                                 }
                             }
