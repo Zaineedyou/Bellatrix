@@ -157,11 +157,25 @@ class ScreenShareService : Service() {
         val ctrlFile = File(filesDir, "xdg/screen-ctrl.txt")
         var bitrate = 2_500_000
         var fps = 30
+        var cpuMode = false
+        var reqW = 0
+        var reqH = 0
         try {
             val parts = requestFile.readText().trim().split("@")
             parts.getOrNull(0)?.toIntOrNull()?.let { if (it in 250_000..20_000_000) bitrate = it }
             parts.getOrNull(1)?.toIntOrNull()?.let { if (it in 1..240) fps = it }
+            cpuMode = parts.getOrNull(2)?.trim() == "cpu"
+            parts.getOrNull(3)?.trim()?.split("x")?.let { dims ->
+                if (dims.size == 2) {
+                    reqW = dims[0].trim().toIntOrNull() ?: 0
+                    reqH = dims[1].trim().toIntOrNull() ?: 0
+                }
+            }
         } catch (_: Exception) {
+        }
+        if (cpuMode) {
+            captureRaw(projection, reqW, reqH)
+            return
         }
         var codec: MediaCodec? = null
         var surface: android.view.Surface? = null
@@ -286,6 +300,121 @@ class ScreenShareService : Service() {
             codec = null
             surface?.release()
             surface = null
+            status(failure?.let { "failed: $it" } ?: "idle")
+            stopSelf()
+        }
+    }
+
+    /**
+     * The CPU-encode variant of [capture]: mirrors into an ImageReader and
+     * writes packed RGBA packets (the same 20-byte header, scaled to the
+     * guest's requested size) for the guest to encode itself. Used when the
+     * guest asks for the CPU encoder in its request ("<bitrate>@<fps>@cpu@<w>x<h>").
+     */
+    private fun captureRaw(projection: MediaProjection, reqW: Int, reqH: Int) {
+        val metrics = resources.displayMetrics
+        val width = metrics.widthPixels
+        val height = metrics.heightPixels
+        val fifo = File(filesDir, "xdg/screen.fifo")
+        val requestFile = File(filesDir, "xdg/screen-share.request")
+        var failure: String? = null
+        try {
+            val scale = minOf(1f, 1920f / width, 1080f / height)
+            val wantW = if (reqW in 2..4096) reqW else (width * scale).toInt() and 1.inv()
+            val wantH = if (reqH in 2..4096) reqH else (height * scale).toInt() and 1.inv()
+            val r = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 2)
+            reader = r
+            display =
+                projection.createVirtualDisplay(
+                    "bellatrix-screen-share-raw",
+                    width,
+                    height,
+                    metrics.densityDpi,
+                    DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
+                    r.surface,
+                    null,
+                    null,
+                )
+            ensureFifo(fifo)
+            FileOutputStream(fifo).use { out ->
+                val header = ByteBuffer.allocate(20).order(ByteOrder.LITTLE_ENDIAN)
+                var seq = 0L
+                var lastWrite = 0L
+                var source: Bitmap? = null
+                var scaled: Bitmap? = null
+                while (capturing) {
+                    if (!requestFile.exists()) break
+                    val image = r.acquireLatestImage()
+                    if (image == null) {
+                        Thread.sleep(5)
+                        continue
+                    }
+                    try {
+                        val now = System.currentTimeMillis()
+                        if (now - lastWrite < 8) continue
+                        lastWrite = now
+                        val plane = image.planes[0]
+                        val buffer: ByteBuffer = plane.buffer
+                        val rowStride = plane.rowStride
+                        val pixelStride = plane.pixelStride
+                        val rowBytes = width * pixelStride
+                        val packedFull = ByteArray(rowBytes * height)
+                        val clone = buffer.duplicate()
+                        for (y in 0 until height) {
+                            clone.position(y * rowStride)
+                            clone.get(packedFull, y * rowBytes, rowBytes)
+                        }
+                        val outW: Int
+                        val outH: Int
+                        val outBytes: ByteArray
+                        if (wantW != width || wantH != height) {
+                            var src = source
+                            if (src == null || src.width != width || src.height != height) {
+                                src?.recycle()
+                                src = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+                                source = src
+                            }
+                            src.copyPixelsFromBuffer(ByteBuffer.wrap(packedFull))
+                            val next =
+                                if (scaled == null || scaled.width != wantW || scaled.height != wantH) {
+                                    Bitmap.createScaledBitmap(src, wantW, wantH, true)
+                                } else {
+                                    scaled
+                                }
+                            if (next !== scaled) {
+                                scaled?.recycle()
+                                scaled = next
+                            }
+                            outBytes = ByteArray(wantW * wantH * 4)
+                            next.copyPixelsToBuffer(ByteBuffer.wrap(outBytes))
+                            outW = wantW
+                            outH = wantH
+                        } else {
+                            outW = width
+                            outH = height
+                            outBytes = packedFull
+                        }
+                        header.clear()
+                        header.putInt(outW)
+                        header.putInt(outH)
+                        header.putLong(++seq)
+                        header.putInt(outBytes.size)
+                        out.write(header.array())
+                        out.write(outBytes)
+                        out.flush()
+                    } finally {
+                        image.close()
+                    }
+                }
+                scaled?.recycle()
+                source?.recycle()
+            }
+        } catch (e: Exception) {
+            Log.w(TAG, "raw screen capture failed", e)
+            failure = e.message
+        } finally {
+            display?.release()
+            display = null
             status(failure?.let { "failed: $it" } ?: "idle")
             stopSelf()
         }
