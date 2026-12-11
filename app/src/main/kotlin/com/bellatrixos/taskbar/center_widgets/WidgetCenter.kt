@@ -123,7 +123,10 @@ class WidgetCenter(
         f4819a.setOnClickListener { dismiss() }
         isFocusable = true
         isOutsideTouchable = true
-        setAnimationStyle(R.style.AnimationWidgets)
+        // The enter animation runs on the content in showAtLocation (like the
+        // Action Center popup), not as a window animation: the window style
+        // left this panel popping in all at once.
+        setAnimationStyle(0)
     }
 
     private fun dp(dip: Int): Int =
@@ -170,6 +173,14 @@ class WidgetCenter(
     ) {
         refreshAgents()
         super.showAtLocation(parent, gravity, x, y)
+        // Slide/fade the panel in on its content, the same way the Action
+        // Center popup enters (its frame animates in ActionCenter.b), so
+        // reopening the cached popup animates every time instead of the
+        // panel simply appearing.
+        contentView?.let { content ->
+            content.clearAnimation()
+            content.startAnimation(android.view.animation.AnimationUtils.loadAnimation(b, R.anim.center_widgets_open))
+        }
     }
 
     private inner class AgentAdapter : RecyclerView.Adapter<AgentAdapter.Holder>() {
