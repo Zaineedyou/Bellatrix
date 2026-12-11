@@ -97,6 +97,33 @@ and `examples/` holds active taskbar and Settings scripts. `README.md` in that d
 property and API reference. This is not a theme picker, a second home, a second Activity or a
 replacement renderer: the views being changed are Bellatrix's own.
 
+## Privacy: microphone, screen and audio capture for guest apps
+
+Linux guest apps get the phone's microphone and screen only through
+Bellatrix, and only while a guest is actively using them:
+
+- **Microphone.** AudioBridge opens the microphone only while something in
+  Linux is recording (a voice call, a recorder). Samples go to the guest
+  through a local FIFO in Bellatrix's private runtime directory; nothing is
+  stored or sent anywhere by Bellatrix. The Linux session service carries
+  the microphone foreground-service type (with your recording permission)
+  so Android keeps delivering audio while Bellatrix is in the background
+  during a call.
+- **Screen sharing.** A guest (Altair's Go Live full-screen source) asks by
+  writing `screen-share.request` in the runtime dir. Bellatrix then shows
+  Android's own recording prompt; nothing is captured unless you approve
+  it. On approval, `ScreenShareService` mirrors the screen into a hardware
+  H.264 encoder and writes the finished packets to a local FIFO
+  (`screen.fifo`) for that guest only — Bellatrix does not save the video
+  or upload it anywhere. Capture stops as soon as the guest removes its
+  request, when you stop the projection (system UI or the service
+  notification's Stop action), or when the guest closes the share. The
+  ongoing notification is there whenever this runs.
+- **System audio with a share.** Only with the microphone permission
+  granted, the same approved projection also captures what the phone plays
+  (games, video players) into `screen-audio.fifo` for the guest's share
+  audio track, with the same local-only, stoppable behaviour.
+
 ## Requirements
 
 | Component | Version |

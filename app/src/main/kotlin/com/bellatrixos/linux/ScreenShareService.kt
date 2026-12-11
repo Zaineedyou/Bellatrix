@@ -40,12 +40,23 @@ import kotlin.concurrent.thread
 
 /**
  * Holds the MediaProjection the user agreed to and mirrors the phone's screen
- * into a FIFO in the guest's runtime dir (`screen.fifo`), one packet per
- * frame: a 20-byte little-endian header (width, height, sequence, byte
- * count) then packed RGBA8888 rows. A guest (Altair's Go Live) reads it as
- * its screen capture source. Started by [ScreenPermissionActivity] once the
- * user says yes; stopped when the guest removes `screen-share.request`
+ * through a hardware H.264 encoder (MediaCodec) into a FIFO in the guest's
+ * runtime dir (`screen.fifo`), one packet per output buffer: a 20-byte
+ * little-endian header (width, height, sequence, byte count), then the
+ * Annex B bytes. A guest (Altair's Go Live) reads it as its screen capture
+ * source and sends its bitrate/keyframe requests back through
+ * `screen-ctrl.txt`. Started by [ScreenPermissionActivity] once the user
+ * says yes; stopped when the guest removes `screen-share.request`
  * (the bridge in AudioBridge watches for that) or from the notification.
+ *
+ * Privacy, stated plainly because screen capture rightly worries people:
+ * capture exists only between the user's grant of Android's recording
+ * prompt and the guest withdrawing its request (or the user stopping the
+ * projection from the system UI or the notification's Stop action);
+ * packets go only to that requesting guest through the local FIFO;
+ * Bellatrix itself stores nothing and sends nothing anywhere. System
+ * audio (with the microphone permission) travels the same way in
+ * `screen-audio.fifo`.
  */
 class ScreenShareService : Service() {
     private var projection: MediaProjection? = null
