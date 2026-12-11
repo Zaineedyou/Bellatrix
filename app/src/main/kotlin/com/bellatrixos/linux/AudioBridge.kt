@@ -2,6 +2,7 @@ package com.bellatrixos.linux
 
 import android.Manifest
 import android.content.Context
+import android.content.Intent
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioRecord
@@ -60,6 +61,7 @@ class AudioBridge(
 ) {
     private val fifo = File(proot.runtimeDir, "audio.fifo")
     private val micFifo = File(proot.runtimeDir, "mic.fifo")
+    private val screenRequest = File(proot.runtimeDir, "screen-share.request")
     private val runtimeDir = Proot.GUEST_RUNTIME_DIR
 
     /** PulseAudio config: only the socket clients use and the pipe sink we read. */
@@ -117,6 +119,35 @@ class AudioBridge(
         thread(name = "audio-bridge", isDaemon = true) { pump() }
         thread(name = "audio-idle", isDaemon = true) { pauseWhenIdle() }
         thread(name = "audio-mic", isDaemon = true) { mic() }
+        thread(name = "screen-share-bridge", isDaemon = true) { screenBridge() }
+    }
+
+    /**
+     * Watches for a guest asking to share the screen (`screen-share.request`
+     * in the runtime dir, written by Altair's Go Live full-screen source):
+     * asks for the system's recording prompt, and stops the capture service
+     * when the request goes away. The frames themselves are written by
+     * [ScreenShareService] into `screen.fifo`.
+     */
+    private fun screenBridge() {
+        var askedAt = 0L
+        while (true) {
+            if (!running || !screenRequest.exists()) {
+                ScreenShareService.instance?.stopSelf()
+                Thread.sleep(500)
+                continue
+            }
+            if (ScreenShareService.instance == null && System.currentTimeMillis() - askedAt > 10_000) {
+                askedAt = System.currentTimeMillis()
+                runCatching {
+                    context.startActivity(
+                        Intent(context, ScreenPermissionActivity::class.java)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                    )
+                }.onFailure { Log.w("screen-share", "couldn't ask to record the screen: $it") }
+            }
+            Thread.sleep(500)
+        }
     }
 
     /** Stops restarting PulseAudio; the caller ends the running one along with the other guest processes. */
