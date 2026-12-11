@@ -28,6 +28,8 @@ import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.system.Os
+import android.system.OsConstants
 import android.util.Log
 import com.bellatrixos.R
 import java.io.File
@@ -179,6 +181,7 @@ class ScreenShareService : Service() {
                     null,
                     null,
                 )
+            ensureFifo(fifo)
             // Opening the FIFO blocks until the guest starts reading.
             FileOutputStream(fifo).use { out ->
                 val header = ByteBuffer.allocate(20).order(ByteOrder.LITTLE_ENDIAN)
@@ -260,8 +263,10 @@ class ScreenShareService : Service() {
         val rec = openAudio(projection) ?: return
         recorder = rec
         try {
+            val audioFifo = File(filesDir, "xdg/screen-audio.fifo")
+            ensureFifo(audioFifo)
             // Opening the FIFO blocks until the guest starts reading.
-            FileOutputStream(File(filesDir, "xdg/screen-audio.fifo")).use { out ->
+            FileOutputStream(audioFifo).use { out ->
                 rec.startRecording()
                 val shorts = ShortArray(1920)
                 val bytes = ByteArray(3840)
@@ -314,6 +319,24 @@ class ScreenShareService : Service() {
         if (rec.state == AudioRecord.STATE_INITIALIZED) return rec
         rec.release()
         return null
+    }
+
+    /**
+     * Makes sure [file] is a FIFO: FileOutputStream on a missing path creates
+     * a regular file, which the guest reader sees as instant EOF. A stale
+     * regular file from an older run is replaced.
+     */
+    private fun ensureFifo(file: File) {
+        try {
+            if (file.exists()) {
+                val mode = Os.stat(file.path).st_mode
+                if (mode and OsConstants.S_IFMT == OsConstants.S_IFIFO) return
+                file.delete()
+            }
+            Os.mkfifo(file.path, 0o666)
+        } catch (e: Exception) {
+            Log.w(TAG, "couldn't create ${file.name}: $e")
+        }
     }
 
     private fun status(text: String) {
