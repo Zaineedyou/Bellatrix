@@ -38,7 +38,8 @@ file only this phone runs, `owl: 12` is fine; for the store, a lower level reach
 - **17**: `onPull`, `pin:` on `http`, `post` and `ws`, `ws`, `send` and `on … each`
 - **18**: `Input`'s `lines`, a widget's or a face's `lock:`, `Browser`, `web`, and the page's `onNavigate`, `onTitle` and `onProgress`, `android.location` and `location`, `android.airpods` and `airpods`, and `android.calendar` and `calendar`
 - **19**: `fps:` on a widget, face, app or panel
-- **20**: `dot` on the apps of `android.drawer`
+- **20**: `dot` on the apps of `android.drawer` (the field arrived at 20 but is not level-gated in `SINCE`;
+  an older-declared file that reads it gets null on launchers predating 20)
 - **21**: `android.motion` and `every frame`
 - **22**: `onTouch`; 3D: Canvas `scene` and `model`, `cube`, `sphere`, `cylinder`, `cone`, `plane`, `terrain`, `mesh`, `parseObj`,
   `project`, `turn`, `dot`, `cross`, `norm` and `dist`; Shader image uniforms (`uniform shader`) and array uniforms

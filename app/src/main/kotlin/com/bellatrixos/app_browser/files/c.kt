@@ -4,7 +4,7 @@ import android.view.View
 import com.bellatrixos.ads.AdManager
 import com.bellatrixos.startmenu.StartMenuRecommend
 
-/** Runnable kecil untuk mengubah status View pada browser. */
+/** Runnable kecil untuk mengubah status View (browser, dan binding iklan native Start Menu pada kasus 3). */
 class c(@JvmField val u: Int, @JvmField val v: View) : Runnable {
     override fun run() {
         when (u) {

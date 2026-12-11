@@ -5,7 +5,8 @@ Bellatrix is free software: you can redistribute it and/or modify it under the t
 General Public License as published by the Free Software Foundation, version 3. See LICENSE.
 
 This product includes software from third parties. Each keeps its own license; the full list, with
-versions, sources and license names, is in THIRD_PARTY.md, and in the app under Settings -> Licenses.
+versions, sources and license names, is in THIRD_PARTY.md. The main components are also shown,
+with their license texts, in the app under Settings -> Licenses.
 
 Mozilla
 -------

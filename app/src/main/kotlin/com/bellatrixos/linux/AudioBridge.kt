@@ -64,7 +64,7 @@ class AudioBridge(
     private val screenRequest = File(proot.runtimeDir, "screen-share.request")
     private val runtimeDir = Proot.GUEST_RUNTIME_DIR
 
-    /** PulseAudio config: only the socket clients use and the pipe sink we read. */
+    /** PulseAudio config: the socket clients use, the pipe sink we read for playback, and the pipe source the microphone feeds. */
     private val config =
         """
         load-module module-native-protocol-unix auth-anonymous=1 socket=$runtimeDir/pulse/native
@@ -137,9 +137,11 @@ class AudioBridge(
                 Thread.sleep(500)
                 continue
             }
-            // A just-failed capture (status file) must not re-ask at once: the
-            // prompt popping every few seconds while recording is impossible
-            // is worse than waiting for the next share attempt.
+            // A just-failed capture (a "failed" status file) suppresses re-asking
+            // for a minute. A refusal writes "denied", which does not match that
+            // check, so while the request file stays the prompt can return at
+            // most once a minute (the askedAt gate below) until the guest
+            // withdraws its request — the user can always ignore or refuse it.
             val statusFile = File(proot.runtimeDir, "screen-status.txt")
             val recentlyFailed =
                 runCatching {

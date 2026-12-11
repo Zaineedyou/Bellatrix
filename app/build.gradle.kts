@@ -22,6 +22,8 @@ plugins {
 //
 // When no keystore is configured, release builds fall back to the standard
 // Android debug keystore so that CI can still produce an installable APK.
+// That fallback is for local builds and fork-PR CI only: the release workflow
+// fails before building on any run that can publish when a secret is missing.
 
 val localProperties = Properties().apply {
     val file = rootProject.file("local.properties")

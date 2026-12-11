@@ -159,7 +159,7 @@ jobs:
             echo
             echo "## Install"
             echo
-            echo "- Android 6.0+ (API 23), arm64 device."
+            echo "- Android 8.0+ (API 26), arm64 device. Full-screen guest screen sharing needs Android 9+ (API 29)."
             echo "- Download \`$APK_NAME\` from this release and open it to install."
             echo "- Or open this release in Chrome and tap the APK asset."
             echo "- **PC Update → Check for updates** inside the launcher also reads this release."

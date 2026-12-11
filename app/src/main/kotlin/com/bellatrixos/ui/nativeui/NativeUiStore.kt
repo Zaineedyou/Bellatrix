@@ -14,10 +14,11 @@ import kotlinx.coroutines.launch
 import java.io.File
 
 /**
- * Reads the two guest-editable native UI files from the launcher data Linux
- * sees as ~/.config/bellatrix/native-ui. Agents and the user own them: the
+ * Reads the three guest-editable native UI files (look.toml, ui.lua and
+ * keys.toml) from the launcher data Linux sees as
+ * ~/.config/bellatrix/native-ui. Agents and the user own them: the
  * launcher only writes first copies, and never saves over a file it could not
- * read. Both files report into the one errors.txt beside them. Main thread.
+ * read. All three report into the one errors.txt beside them. Main thread.
  */
 class NativeUiStore(
     private val context: Context,

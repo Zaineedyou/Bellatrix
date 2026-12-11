@@ -3,8 +3,10 @@
 Bellatrix is licensed under the **GNU General Public License, version 3** (see [`LICENSE`](LICENSE)).
 It builds on, bundles, or downloads the third-party software listed here. Each component keeps its
 own license; nothing in Bellatrix's license changes that. The short form of this list is in
-[`NOTICE`](NOTICE), and the same components are shown, with their license texts, in the app under
-**Settings → Licenses**.
+[`NOTICE`](NOTICE). The app's own **Settings → Licenses** screen shows the main components
+(bundled native code, engines, fonts and the larger libraries) with their license texts; this
+file is the complete list, including the Google SDKs and the smaller Gradle dependencies the
+in-app screen does not enumerate.
 
 Licenses are those the upstream projects declare for the pinned versions below. Entries marked
 *(confirm upstream)* were not re-checked against the upstream repository when this file was
@@ -63,7 +65,8 @@ follow Mozilla's trademark policy: <https://www.mozilla.org/foundation/trademark
 
 | Library | Version | License |
 |---|---|---|
-| [Kotlin](https://kotlinlang.org) standard library and [kotlinx.coroutines](https://github.com/Kotlin/kotlinx.coroutines) | 1.9.0 | Apache-2.0 |
+| [Kotlin](https://kotlinlang.org) standard library (from the Kotlin Gradle plugin) | 2.4.21 | Apache-2.0 |
+| [kotlinx.coroutines](https://github.com/Kotlin/kotlinx.coroutines) (`kotlinx-coroutines-android`) | 1.9.0 | Apache-2.0 |
 | [LuaJ](https://github.com/luaj/luaj) (`luaj-jse`) | 3.0.1 | MIT |
 | [Shizuku API and provider](https://github.com/RikkaApps/Shizuku-API) | 12.2.0 | see upstream *(confirm upstream)* |
 | [Compose Multiplatform](https://github.com/JetBrains/compose-multiplatform) (runtime, foundation, ui) | 1.11.1 | Apache-2.0 |
@@ -93,12 +96,12 @@ licence that covers Bellatrix's own code.
 
 | Component | License | Where |
 |---|---|---|
-| [Nerd Fonts](https://www.nerdfonts.com) Symbols Only | MIT. Copyright (c) 2014 Ryan L McIntyre; its glyph sets keep their own licenses | `assets/nerd_symbols.ttf` |
-| [Noto Sans Symbols](https://fonts.google.com/noto) | SIL OFL 1.1 | `assets/noto_symbols.ttf` |
-| [Roboto](https://fonts.google.com/specimen/Roboto) (numbers subset) | Apache-2.0 | `assets/roboto_medium_numbers.ttf` |
+| [Nerd Fonts](https://www.nerdfonts.com) Symbols Only | MIT. Copyright (c) 2014 Ryan L McIntyre; its glyph sets keep their own licenses | `res/font/nerd_symbols.ttf` |
+| [Noto Sans Symbols](https://fonts.google.com/noto) | SIL OFL 1.1 | `res/font/noto_symbols.ttf` |
+| [Roboto](https://fonts.google.com/specimen/Roboto) (numbers subset) | Apache-2.0 | `res/font/roboto_medium_numbers.ttf` |
 | [Weather Icons](https://erikflowers.github.io/weather-icons/) | SIL OFL 1.1. Copyright (c) Erik Flowers | weather glyphs |
 | [Material Design Icons](https://pictogrammers.com/library/mdi/) | Apache-2.0. Copyright (c) Pictogrammers | icons |
-| [uber-apk-signer](https://github.com/patrickfav/uber-apk-signer) | Apache-2.0 *(confirm upstream)* | `tools/uber-apk-signer.jar`, used by CI only |
+| [uber-apk-signer](https://github.com/patrickfav/uber-apk-signer) | Apache-2.0 *(confirm upstream)* | `tools/uber-apk-signer.jar` — a legacy local signing utility kept in the repo; CI does not invoke it (release signing is Gradle's, from repository secrets) |
 
 Full texts of Apache-2.0, BSD-2-Clause, BSD-3-Clause, GPL-2.0, GPL-3.0, LGPL-3.0, MIT and OFL-1.1 are in
 `app/src/main/assets/licenses/`.

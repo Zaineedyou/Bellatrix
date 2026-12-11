@@ -1031,7 +1031,8 @@ class MainActivity : AppCompatActivity(), MainActivityIn, OnVolumeChangeListener
             editText.requestFocus()
         }
         StartMenu.f4779d = i2
-        // The App Drawer no longer has a Recommended section.
+        // The Start Menu's recommended slot (the native-ad container) starts hidden;
+        // if an ad was already loaded and consent allows, bind it here.
         startMenuViews.g?.let { view ->
             val context = view.context
             if (StartMenuRecommend.c) {

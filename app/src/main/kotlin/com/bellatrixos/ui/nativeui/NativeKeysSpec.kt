@@ -3,7 +3,7 @@ package com.bellatrixos.ui.nativeui
 import com.bellatrixos.theme.Toml
 
 /**
- * The guest-editable global keybindings, read from ~/.config/bellatrix/keys.toml.
+ * The guest-editable global keybindings, read from ~/.config/bellatrix/native-ui/keys.toml.
  *
  * These are Bellatrix keys on the home screen and in its windows, not an
  * Android accessibility service: a key outside Bellatrix stays with that app.

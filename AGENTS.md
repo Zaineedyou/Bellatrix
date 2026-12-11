@@ -1,9 +1,9 @@
 # Working on Bellatrix
 
 This file is for coding agents (and people) changing this repository. Read
-[README.md](README.md) for what the app is, then
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), which also lists where to change
-common things.
+[README.md](README.md) for what the app is and where things live; for how a
+piece works, the code (and the comments in it) is the reference — there is no
+separate architecture doc in this repo.
 
 ## Two kinds of agent
 
@@ -23,18 +23,24 @@ file.
 
 ## Build and test
 
-**Do not run Gradle or other local build commands in this checkout.** All
-builds, tests and linting run in GitHub Actions when changes are pushed. Local
-work is source edits plus static checks (grep, file inspection); report compile
-risks instead of trying to resolve them with a local build.
+**Do not run Gradle or other local build commands in this checkout** (the
+agent/phone-class device this rule is written for). All builds, tests and
+linting run in GitHub Actions when changes are pushed. Local work is source
+edits plus static checks (grep, file inspection); report compile risks
+instead of trying to resolve them with a local build. A human contributor on
+their own machine may follow the "Build from source" section of the README —
+published releases still come only from GitHub Actions.
 
 Releases are GitHub Releases tagged `v*`. There is no Play release track in this
 repository; ignore any inherited Play/Foss flavour or workflow names.
 
 - Tests live in `owl/src/test` (the language) and `app/src/test` (plain JVM
   tests). Add a test where the code allows one; CI runs them.
-- `app/src/main/jniLibs/` (proot) and `local.properties` are gitignored. They are
-  prepared in the build environment, not committed.
+- The proot libraries in `app/src/main/jniLibs/arm64-v8a/` (`libproot.so`,
+  `libproot-loader.so`, `libtalloc.so`, `libandroid-shmem.so`) **are committed**;
+  `libfastpath.so` in the same folder is built by CI from
+  `patches/proot/fastpath/fastpath.c` and is not committed. `local.properties`
+  is gitignored.
 - On a device, `owl-check <file>` compiles a widget and renders a preview PNG;
   `owl-send <file> set <state> <value>` and `refresh` drive a running widget.
 
@@ -58,7 +64,7 @@ repository; ignore any inherited Play/Foss flavour or workflow names.
   nested under Linux settings, never a separate Omalauncher-style screen.
 - **Existing installs must keep working.** A change to saved data, the rootfs
   setup or files the launcher writes goes
-  through one of the four update mechanisms in ARCHITECTURE.md "Updates": a new
+  through the update mechanisms the code already uses: a new
   rootfs step id, a `Versioned` migration, or a `ManagedFiles` policy. Never
   delete an old reader.
 - **OWL language level.** `Compiler.LEVEL` (owl module) is the language
@@ -70,12 +76,13 @@ repository; ignore any inherited Play/Foss flavour or workflow names.
 - **The widget docs are part of the feature.** A language change updates the
   matching page in `app/src/main/assets/widgets/docs/`. Agents on the phone
   only know what's written there.
-- **No `inline` functions in owl that the app calls.** owl builds for JVM 17,
-  the app for JVM 11, so an inline owl function fails the app build
-  (`INLINE_FROM_HIGHER_PLATFORM`). Write a plain method instead.
+- **No `inline` functions in owl that the app calls.** Both modules target
+  JVM 17 today, so there is no bytecode-level split to hide behind; keep owl
+  call sites plain methods anyway — an `inline` function bakes owl internals
+  into app call sites and breaks the standalone `owlJar` CLI contract.
 - **UI text goes in `res/values/strings_<area>.xml`**, with a translation in
-  every `values-*` folder (de, es, in, pt, zh). `HardcodedTextTest` fails on
-  literal text in UI calls. German is lower case wherever the English is, and
+  every `values-*` folder (de, es, in, pt, zh), and no literal text in UI
+  calls (review-enforced; there is no automated hardcoded-text test). German is lower case wherever the English is, and
   casual (du). Agent prompts, owl errors, logs and the stock `.owl` files stay
   English.
 - **Don't enable `generateLocaleConfig`.** With a locale config, changing the
@@ -91,7 +98,10 @@ creating the matching GitHub Release.
 
 ## Docs
 
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): the compositor, rendering,
-  GPU, updates, and where to change what
-- [docs/plans/](docs/plans/): design plans for features that have landed.
-  They are history: where a plan and the code disagree, the code is right
+- [README.md](README.md): what the app is, features, privacy, build/release
+- [CHANGELOG.md](CHANGELOG.md): what changed in each release; where a
+  changelog entry and the code disagree, the code is right
+- [app/src/main/assets/widgets/README.md](app/src/main/assets/widgets/README.md)
+  and its `docs/`: the OWL widget language agents on the phone read
+- [app/src/main/assets/native-ui/README.md](app/src/main/assets/native-ui/README.md):
+  native UI scripting (`look.toml`, `ui.lua`, `keys.toml`)

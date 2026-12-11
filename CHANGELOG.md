@@ -9,6 +9,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+### Documentation
+- README's Privacy section rewritten to match the code: Altair named with its repository
+  (`Zaineedyou/RustCord-arm64`, upstream `VRonGitHub/RustCord`), guest screen sharing stated as
+  Android 9+ with its real consent/re-ask behaviour and FIFO limits, the Google Mobile Ads slot
+  and advertising-ID permissions disclosed, and every manifest permission explained. Stale
+  claims fixed across the README (Kotlin 2.4.21, PC Update button states and Shizuku-only shell,
+  signing-secret fallback on fork PRs), `THIRD_PARTY.md`/`NOTICE` (Kotlin vs coroutines versions,
+  font paths, uber-apk-signer not used by CI, in-app Licenses screen scope), `AGENTS.md`
+  (no `docs/` tree, jniLibs committed, both modules JVM 17, no hardcoded-text test), the release
+  workflow's Android version (API 26), widget docs (launcher OWL level 25, dictation recognizer
+  fallback, `android.sim` permission wording, drawer `dot` not level-gated), native-ui docs
+  (three files, `keys.toml` path) and the Kotlin comments that contradicted their code
+  (screen-share privacy header, AudioBridge prompt/PulseAudio notes, Start Menu ad binding).
+
 ## [3.4.15] - 2026-12-12
 
 ### Fixed
