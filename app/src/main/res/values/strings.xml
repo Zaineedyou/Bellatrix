@@ -461,8 +461,22 @@ We will share more once you're back online."</string>
     <string name="settings_about_device_specs">Device specifications</string>
     <string name="settings_about_edition">Edition</string>
     <string name="settings_about_storage_summary">%1$s GB (%2$s GB usable)</string>
+    <string name="settings_privacy_capture_title">Screen &amp; microphone capture</string>
+    <string name="settings_privacy_capture_subtitle">Guest screen sharing, microphone and share audio — consent prompts, local FIFOs and how to stop them</string>
     <string name="settings_about_system_specs">PC specifications</string>
+
     <string name="settings_about_version">Version</string>
+    <string name="settings_about_device_name">Device name</string>
+    <string name="settings_about_processor">Processor</string>
+    <string name="settings_about_device_id">Device ID</string>
+    <string name="settings_about_system_type">System type</string>
+    <string name="settings_about_system_type_64">64-bit OS, %1$s-based processor</string>
+    <string name="settings_about_system_type_32">32-bit OS, %1$s-based processor</string>
+    <string name="settings_about_pen_touch">Pen and touch</string>
+    <string name="settings_about_pen_touch_yes">Pen and touch support</string>
+    <string name="settings_about_pen_touch_no">No pen or touch input is available for this display</string>
+    <string name="settings_about_bellatrix_specs">Bellatrix specifications</string>
+    <string name="settings_about_build">OS build</string>
     <string name="settings_accounts_account_privilege">Administrator</string>
     <string name="settings_accounts_account_type">Local Account</string>
     <string name="settings_accounts_choose_img">Choose an image</string>
@@ -677,8 +691,8 @@ We will share more once you're back online."</string>
     <string name="settings_update_get_latest_title">Get updates as soon as they’re available</string>
     <string name="settings_update_more_options">More Options</string>
     <string name="settings_update_pending_updates">Pending…</string>
-    <string name="settings_update_rate_us">Beri Star ke Repo</string>
-    <string name="settings_update_rate_us_subtitle">Dukung Bellatrix dengan memberi Star di GitHub</string>
+    <string name="settings_update_rate_us">Give the Repo a Star</string>
+    <string name="settings_update_rate_us_subtitle">Support Bellatrix by starring it on GitHub</string>
     <string name="settings_update_share_app">Share this app</string>
     <string name="settings_update_share_app_subtitle">Share with friends to get it from GitHub</string>
     <string name="settings_update_title">Update center</string>

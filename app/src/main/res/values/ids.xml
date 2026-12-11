@@ -16,6 +16,13 @@
     <id name="TOP_END" />
     <id name="TOP_START" />
     <id name="about_brand" />
+    <id name="about_build" />
+    <id name="about_device_name" />
+    <id name="about_pen_touch" />
+    <id name="about_processor" />
+    <id name="about_product_id" />
+    <id name="about_system_type" />
+    <id name="about_version" />
     <id name="about_ext" />
     <id name="about_id" />
     <id name="about_installed_date" />
