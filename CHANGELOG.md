@@ -9,6 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.17] - 2026-12-12
+
+### Added
+- Screen sharing gains a CPU mode: a guest request can now carry `cpu@<width>x<height>` instead of the GPU encoder, in which case the mirror writes packed RGBA frames at that size for the guest to encode itself. Same consent prompt, FIFOs and stop behaviour; the choice exists so the two encoders can be compared on the same device.
+
 ## [3.4.16] - 2026-12-12
 
 ### Added
