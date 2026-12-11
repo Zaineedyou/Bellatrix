@@ -100,7 +100,11 @@ replacement renderer: the views being changed are Bellatrix's own.
 ## Privacy: microphone, screen and audio capture for guest apps
 
 Linux guest apps get the phone's microphone and screen only through
-Bellatrix, and only while a guest is actively using them:
+Bellatrix, and only while a guest is actively using them. The guest this
+is built for is **Altair** — the Discord client that ships for Bellatrix
+phones: its login, voice calls, Go Live screen sharing (own window or the
+full phone screen, with system audio), voice changer and always‑online
+presence all run through the paths below, which is why they exist.
 
 - **Microphone.** AudioBridge opens the microphone only while something in
   Linux is recording (a voice call, a recorder). Samples go to the guest
