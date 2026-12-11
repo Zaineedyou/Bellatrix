@@ -9,6 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.14] - 2026-12-12
+
+### Fixed
+- Guest screen sharing stopped a second in: `screen.fifo` and `screen-audio.fifo` were never created as FIFOs, so the writers created plain files and the guest reader saw instant EOF. Both are now `mkfifo`'d (a stale plain file is replaced) before being opened.
+
 ## [3.4.13] - 2026-12-12
 
 ### Changed
