@@ -18,6 +18,10 @@ import android.media.AudioFormat
 import android.media.AudioPlaybackCaptureConfiguration
 import android.media.AudioRecord
 import android.media.ImageReader
+import android.media.MediaCodec
+import android.media.MediaCodecInfo
+import android.media.MediaFormat
+import android.os.Bundle
 import android.media.projection.MediaProjection
 import android.media.projection.MediaProjectionManager
 import android.os.Build
@@ -116,14 +120,54 @@ class ScreenShareService : Service() {
         return START_NOT_STICKY
     }
 
+    /**
+     * Mirrors the screen into a hardware H.264 encoder (MediaCodec) and
+     * writes its Annex B packets to `screen.fifo`, one packet per header:
+     * the same 20-byte little-endian header as the raw frames had (the
+     * encoder's width/height now), then the compressed bytes. The guest
+     * forwards them as its Go Live video; bitrate changes and keyframe
+     * requests come back through `screen-ctrl.txt` ("bitrate=<bps>" /
+     * "keyframe=<seq>" lines), polled here between output buffers.
+     * The request file's content is "<bitrate>@<fps>" from the guest.
+     */
     private fun capture(projection: MediaProjection) {
         val metrics = resources.displayMetrics
         val width = metrics.widthPixels
         val height = metrics.heightPixels
         val fifo = File(filesDir, "xdg/screen.fifo")
+        val requestFile = File(filesDir, "xdg/screen-share.request")
+        val ctrlFile = File(filesDir, "xdg/screen-ctrl.txt")
+        var bitrate = 2_500_000
+        var fps = 30
         try {
-            val r = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 2)
-            reader = r
+            val parts = requestFile.readText().trim().split("@")
+            parts.getOrNull(0)?.toIntOrNull()?.let { if (it in 250_000..20_000_000) bitrate = it }
+            parts.getOrNull(1)?.toIntOrNull()?.let { if (it in 1..240) fps = it }
+        } catch (_: Exception) {
+        }
+        var codec: MediaCodec? = null
+        var surface: android.view.Surface? = null
+        try {
+            val format =
+                MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, width, height).apply {
+                    setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface)
+                    setInteger(MediaFormat.KEY_BIT_RATE, bitrate)
+                    setInteger(MediaFormat.KEY_FRAME_RATE, fps)
+                    setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 5)
+                    setInteger(MediaFormat.KEY_PROFILE, MediaCodecInfo.CodecProfileLevel.AVCProfileHigh)
+                    setInteger(MediaFormat.KEY_LEVEL, MediaCodecInfo.CodecProfileLevel.AVCLevel5)
+                }
+            val encoder = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
+            codec = encoder
+            try {
+                encoder.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
+            } catch (_: Exception) {
+                format.setInteger(MediaFormat.KEY_PROFILE, MediaCodecInfo.CodecProfileLevel.AVCProfileBaseline)
+                encoder.reset()
+                encoder.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
+            }
+            surface = encoder.createInputSurface()
+            encoder.start()
             display =
                 projection.createVirtualDisplay(
                     "bellatrix-screen-share",
@@ -131,94 +175,75 @@ class ScreenShareService : Service() {
                     height,
                     metrics.densityDpi,
                     DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
-                    r.surface,
+                    surface,
                     null,
                     null,
                 )
             // Opening the FIFO blocks until the guest starts reading.
             FileOutputStream(fifo).use { out ->
                 val header = ByteBuffer.allocate(20).order(ByteOrder.LITTLE_ENDIAN)
+                val info = MediaCodec.BufferInfo()
                 var seq = 0L
-                var lastWrite = 0L
-                var source: Bitmap? = null
-                var scaled: Bitmap? = null
+                var lastKey = -1L
+                var lastBitrate = bitrate
                 while (capturing) {
-                    if (!File(filesDir, "xdg/screen-share.request").exists()) break
-                    val image = r.acquireLatestImage()
-                    if (image == null) {
-                        Thread.sleep(5)
+                    if (!requestFile.exists()) break
+                    try {
+                        for (line in ctrlFile.readText().lines()) {
+                            val (key, value) = line.split("=", limit = 2)
+                            when (key.trim()) {
+                                "keyframe" -> {
+                                    val n = value.trim().toLongOrNull() ?: continue
+                                    if (n != lastKey) {
+                                        lastKey = n
+                                        encoder.setParameters(Bundle().apply { putInt(MediaFormat.PARAMETER_KEY_REQUEST_SYNC_FRAME, 0) })
+                                    }
+                                }
+                                "bitrate" -> {
+                                    val b = value.trim().toIntOrNull() ?: continue
+                                    if (b in 250_000..20_000_000 && kotlin.math.abs(b - lastBitrate) > lastBitrate / 10) {
+                                        lastBitrate = b
+                                        encoder.setParameters(Bundle().apply { putInt(MediaFormat.KEY_VIDEO_BITRATE, b) })
+                                    }
+                                }
+                            }
+                        }
+                    } catch (_: Exception) {
+                    }
+                    val index = encoder.dequeueOutputBuffer(info, 10_000)
+                    if (index < 0) continue
+                    val buffer = encoder.getOutputBuffer(index)
+                    if (buffer == null) {
+                        encoder.releaseOutputBuffer(index, false)
                         continue
                     }
                     try {
-                        val now = System.currentTimeMillis()
-                        // At most 125 fps into the FIFO (the display's own refresh usually caps it first).
-                        if (now - lastWrite < 8) continue
-                        lastWrite = now
-                        val plane = image.planes[0]
-                        val buffer: ByteBuffer = plane.buffer
-                        val rowStride = plane.rowStride
-                        val pixelStride = plane.pixelStride
-                        val rowBytes = width * pixelStride
-                        val packedFull = ByteArray(rowBytes * height)
-                        val clone = buffer.duplicate()
-                        for (y in 0 until height) {
-                            clone.position(y * rowStride)
-                            clone.get(packedFull, y * rowBytes, rowBytes)
-                        }
-                        // A full-size screen at refresh rate is several hundred MB/s
-                        // through a FIFO; scale to at most 1080p tall / 1920 wide first
-                        // (the guest encodes to its chosen quality anyway).
-                        val scale = minOf(1f, 1920f / width, 1080f / height)
-                        val outW: Int
-                        val outH: Int
-                        val outBytes: ByteArray
-                        if (scale < 1f) {
-                            val tw = (width * scale).toInt().coerceAtLeast(2)
-                            val th = (height * scale).toInt().coerceAtLeast(2)
-                            var src = source
-                            if (src == null || src.width != width || src.height != height) {
-                                src?.recycle()
-                                src = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-                                source = src
-                            }
-                            src.copyPixelsFromBuffer(ByteBuffer.wrap(packedFull))
-                            val next =
-                                if (scaled == null || scaled.width != tw || scaled.height != th) {
-                                    Bitmap.createScaledBitmap(src, tw, th, true)
-                                } else {
-                                    scaled
-                                }
-                            if (next !== scaled) {
-                                scaled?.recycle()
-                                scaled = next
-                            }
-                            outBytes = ByteArray(tw * th * 4)
-                            next.copyPixelsToBuffer(ByteBuffer.wrap(outBytes))
-                            outW = tw
-                            outH = th
-                        } else {
-                            outW = width
-                            outH = height
-                            outBytes = packedFull
-                        }
+                        val bytes = ByteArray(info.size)
+                        buffer.position(info.offset)
+                        buffer.get(bytes)
                         header.clear()
-                        header.putInt(outW)
-                        header.putInt(outH)
+                        header.putInt(width)
+                        header.putInt(height)
                         header.putLong(++seq)
-                        header.putInt(outBytes.size)
+                        header.putInt(bytes.size)
                         out.write(header.array())
-                        out.write(outBytes)
+                        out.write(bytes)
                         out.flush()
                     } finally {
-                        image.close()
+                        encoder.releaseOutputBuffer(index, false)
                     }
                 }
-                scaled?.recycle()
-                source?.recycle()
             }
         } catch (e: Exception) {
             Log.w(TAG, "screen capture failed", e)
         } finally {
+            display?.release()
+            display = null
+            runCatching { codec?.stop() }
+            codec?.release()
+            codec = null
+            surface?.release()
+            surface = null
             status("idle")
             stopSelf()
         }
