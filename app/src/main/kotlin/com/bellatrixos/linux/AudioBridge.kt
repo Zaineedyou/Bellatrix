@@ -137,7 +137,17 @@ class AudioBridge(
                 Thread.sleep(500)
                 continue
             }
-            if (ScreenShareService.instance == null && System.currentTimeMillis() - askedAt > 10_000) {
+            // A just-failed capture (status file) must not re-ask at once: the
+            // prompt popping every few seconds while recording is impossible
+            // is worse than waiting for the next share attempt.
+            val statusFile = File(proot.runtimeDir, "screen-status.txt")
+            val recentlyFailed =
+                runCatching {
+                    statusFile.exists() &&
+                        System.currentTimeMillis() - statusFile.lastModified() < 60_000 &&
+                        statusFile.readText().contains("failed")
+                }.getOrDefault(false)
+            if (!recentlyFailed && ScreenShareService.instance == null && System.currentTimeMillis() - askedAt > 60_000) {
                 askedAt = System.currentTimeMillis()
                 runCatching {
                     context.startActivity(

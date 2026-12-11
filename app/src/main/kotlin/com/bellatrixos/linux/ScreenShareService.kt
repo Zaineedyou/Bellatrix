@@ -149,32 +149,54 @@ class ScreenShareService : Service() {
         }
         var codec: MediaCodec? = null
         var surface: android.view.Surface? = null
+        var failure: String? = null
         try {
-            val format =
-                MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, width, height).apply {
+            // Hardware encoders commonly top out at 1080p-ish sizes (a tall
+            // phone panel at 2400 px often cannot be configured at all, which
+            // used to kill the service before a single packet was written).
+            // Encode at the display size fitted into a 1920x1080 box instead;
+            // the mirror scales into the encoder surface.
+            val scale = minOf(1f, 1920f / width, 1080f / height)
+            val encW = ((width * scale).toInt() and 1.inv()).coerceAtLeast(2)
+            val encH = ((height * scale).toInt() and 1.inv()).coerceAtLeast(2)
+            val encoder = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
+            codec = encoder
+            fun makeFormat(profile: Int?, level: Int?): MediaFormat =
+                MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, encW, encH).apply {
                     setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface)
                     setInteger(MediaFormat.KEY_BIT_RATE, bitrate)
                     setInteger(MediaFormat.KEY_FRAME_RATE, fps)
                     setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 5)
-                    setInteger(MediaFormat.KEY_PROFILE, MediaCodecInfo.CodecProfileLevel.AVCProfileHigh)
-                    setInteger(MediaFormat.KEY_LEVEL, MediaCodecInfo.CodecProfileLevel.AVCLevel5)
+                    if (profile != null) setInteger(MediaFormat.KEY_PROFILE, profile)
+                    if (level != null) setInteger(MediaFormat.KEY_LEVEL, level)
                 }
-            val encoder = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
-            codec = encoder
-            try {
-                encoder.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
-            } catch (_: Exception) {
-                format.setInteger(MediaFormat.KEY_PROFILE, MediaCodecInfo.CodecProfileLevel.AVCProfileBaseline)
-                encoder.reset()
-                encoder.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
+            val attempts =
+                listOf<Pair<Int?, Int?>>(
+                    MediaCodecInfo.CodecProfileLevel.AVCProfileHigh to MediaCodecInfo.CodecProfileLevel.AVCLevel5,
+                    MediaCodecInfo.CodecProfileLevel.AVCProfileBaseline to null,
+                    null to null,
+                )
+            var configured = false
+            var lastError: Exception? = null
+            for ((profile, level) in attempts) {
+                try {
+                    encoder.configure(makeFormat(profile, level), null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
+                    configured = true
+                    break
+                } catch (e: Exception) {
+                    lastError = e
+                    Log.w(TAG, "configure profile=$profile level=$level failed: $e")
+                    runCatching { encoder.reset() }
+                }
             }
+            if (!configured) throw lastError ?: IllegalStateException("no encoder configuration worked")
             surface = encoder.createInputSurface()
             encoder.start()
             display =
                 projection.createVirtualDisplay(
                     "bellatrix-screen-share",
-                    width,
-                    height,
+                    encW,
+                    encH,
                     metrics.densityDpi,
                     DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
                     surface,
@@ -225,8 +247,8 @@ class ScreenShareService : Service() {
                         buffer.position(info.offset)
                         buffer.get(bytes)
                         header.clear()
-                        header.putInt(width)
-                        header.putInt(height)
+                        header.putInt(encW)
+                        header.putInt(encH)
                         header.putLong(++seq)
                         header.putInt(bytes.size)
                         out.write(header.array())
@@ -239,6 +261,7 @@ class ScreenShareService : Service() {
             }
         } catch (e: Exception) {
             Log.w(TAG, "screen capture failed", e)
+            failure = e.message
         } finally {
             display?.release()
             display = null
@@ -247,7 +270,7 @@ class ScreenShareService : Service() {
             codec = null
             surface?.release()
             surface = null
-            status("idle")
+            status(failure?.let { "failed: $it" } ?: "idle")
             stopSelf()
         }
     }
