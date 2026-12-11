@@ -9,6 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.15] - 2026-12-12
+
+### Fixed
+- Guest screen sharing showed black to viewers and re-asked for the recording prompt every few seconds: the hardware encoder was configured at the panel's native size, which many encoders refuse, so the capture service died before writing a frame and the bridge kept re-prompting. The encoder now gets the size fitted into a 1080p box with profile fallbacks, failures are reported in `screen-status.txt`, and the bridge backs off after a failure instead of re-asking.
+
 ## [3.4.14] - 2026-12-12
 
 ### Fixed
