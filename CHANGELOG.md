@@ -9,11 +9,49 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.16] - 2026-12-12
+
+### Added
+- A full privacy policy in this repository (`PRIVACY_POLICY.md`). Settings → Privacy now opens
+  it (the button previously pointed at a `windows-ui/Bellatrix` fork path), and the Privacy page
+  gains a "Screen & microphone capture" card deep-linking to the capture section — guest screen
+  sharing (`screen-share.request`, Android's recording prompt, the local FIFOs and every stop
+  path), the microphone paths and their foreground-service types stay spelled out there and in
+  the README, with Altair named and linked to its repository
+  (`Zaineedyou/RustCord-arm64`, upstream `VRonGitHub/RustCord`).
+
+### Changed
+- Settings → PC Update's star section now reads in English in the default strings
+  ("Give the Repo a Star" / "Support Bellatrix by starring it on GitHub"; it was Indonesian).
+- Settings → About now follows the Windows 11 About layout: Device name, Processor, Installed
+  RAM, Device ID, Product ID, System type and Pen and touch under Device specifications, then
+  Edition, Version, Installed on and OS build under Bellatrix specifications — all read live
+  from Android the way a system monitor would (device name from Settings, the CPU model from
+  `/proc/cpuinfo` with core count and top clock, total RAM, `ANDROID_ID` as Device ID, the ROM
+  build ID as Product ID, attached touchscreen/stylus input devices, and the package's first
+  install time). The Version and Build rows show the real package version/version code instead
+  of the stale static `app_ui_version` string (3.4.7).
+
+### Fixed
+- Mouse pointer speed slider did nothing: its card wrapped a plain `ProgressBar` (not draggable)
+  and set no listener. It is now a real `SeekBar` card that writes Android's `pointer_speed`
+  setting, asking for the `WRITE_SETTINGS` grant through Android's "Modify system settings"
+  screen the first time the slider moves and applying the pending value on return.
+- The taskbar Coding Agents popup (Widget Center) popped in all at once: it relied on a window
+  animation. Its content now animates in on show (slide + fade, like the Action Center popup),
+  every time it is reopened, and the enter animation starts from alpha 0 over a longer duration.
+
+### Removed
+- Advertising is gone: the Google Mobile Ads and User Messaging Platform SDKs, the Start Menu
+  native-ad slot and its loader/consent code, and the `AD_ID` / `ACCESS_ADSERVICES_*`
+  permissions were removed. There is no advertising or analytics SDK in the app any more.
+
 ### Documentation
 - README's Privacy section rewritten to match the code: Altair named with its repository
   (`Zaineedyou/RustCord-arm64`, upstream `VRonGitHub/RustCord`), guest screen sharing stated as
-  Android 9+ with its real consent/re-ask behaviour and FIFO limits, the Google Mobile Ads slot
-  and advertising-ID permissions disclosed, and every manifest permission explained. Stale
+  Android 9+ with its real consent/re-ask behaviour and FIFO limits, and every manifest
+  permission explained (the ad slot it once disclosed has since been removed entirely — see
+  Removed above). Stale
   claims fixed across the README (Kotlin 2.4.21, PC Update button states and Shizuku-only shell,
   signing-secret fallback on fork PRs), `THIRD_PARTY.md`/`NOTICE` (Kotlin vs coroutines versions,
   font paths, uber-apk-signer not used by CI, in-app Licenses screen scope), `AGENTS.md`
