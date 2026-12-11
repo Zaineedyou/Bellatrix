@@ -9,6 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.13] - 2026-12-12
+
+### Changed
+- Guest screen sharing now encodes on the GPU: the mirror feeds a MediaCodec H.264 encoder surface directly (no frame copies through the CPU), the guest receives finished packets, and its bitrate/keyframe requests are applied live through `screen-ctrl.txt`. This pairs with full-rate mirrors on high-refresh displays.
+
 ## [3.4.12] - 2026-12-12
 
 ### Fixed
