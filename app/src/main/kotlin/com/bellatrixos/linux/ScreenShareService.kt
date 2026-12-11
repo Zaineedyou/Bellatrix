@@ -333,7 +333,7 @@ class ScreenShareService : Service() {
                 if (mode and OsConstants.S_IFMT == OsConstants.S_IFIFO) return
                 file.delete()
             }
-            Os.mkfifo(file.path, 0o666)
+            Os.mkfifo(file.path, 438) // 0666
         } catch (e: Exception) {
             Log.w(TAG, "couldn't create ${file.name}: $e")
         }
