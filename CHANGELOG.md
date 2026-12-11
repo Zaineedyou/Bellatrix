@@ -9,6 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.12] - 2026-12-12
+
+### Fixed
+- Guest screen sharing was choppy and silent: the mirror writing was throttled to 20 fps and carried no audio. Frames now go to `screen.fifo` at display rate (downscaled to at most 1080p tall / 1920 wide so the pipe keeps up), and the screen's system audio — games, video players — is written alongside into `screen-audio.fifo` (s16le stereo 48 kHz) off the same projection, for guests that ask for share audio.
+
 ## [3.4.11] - 2026-12-11
 
 ### Added
