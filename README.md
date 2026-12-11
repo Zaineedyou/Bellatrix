@@ -99,6 +99,9 @@ replacement renderer: the views being changed are Bellatrix's own.
 
 ## Privacy
 
+The full policy lives in [`PRIVACY_POLICY.md`](PRIVACY_POLICY.md) in this
+repository (Settings → Privacy → Privacy Policy opens it).
+
 Bellatrix is open source under GPL-3.0 ([`LICENSE`](LICENSE)); you do not
 need an account, and there is no Bellatrix server or telemetry. The full
 source is this repository, releases are signed and published only from
@@ -171,24 +174,18 @@ its repository above.
   recognizer but falls back to the system's regular recognizer (which may
   use a network service) when no on-device model is available; only the
   recognized text reaches the widget.
-- **Advertising (Google Mobile Ads).** The Start Menu has one native-ad
-  slot served by Google Mobile Ads (`play-services-ads`, listed in
-  [`THIRD_PARTY.md`](THIRD_PARTY.md)). Before ads load, Google's User
-  Messaging Platform consent form is shown where required
-  (`ConsentManager`); the app declares the advertising-ID permissions
-  (`AD_ID`, `ACCESS_ADSERVICES_*`), so Google can use your advertising ID
-  and device information to serve and measure ads under
-  [Google's ad policy](https://policies.google.com/technologies/ads).
-  That is the one Google SDK in Bellatrix that talks to Google on its
-  own initiative — there is no Firebase/analytics SDK in the APK. The
-  Browser, Linux guest apps and widgets have their own network traffic
-  (sites you visit, `addons.mozilla.org`, Void package repos, widget
-  URLs), and the update check talks to this repository's GitHub
-  releases; none of that goes to a Bellatrix server, because there isn't
-  one. Crash reports are also local only: on an uncaught exception the
-  report goes to your clipboard and to `Download/Bellatrix-crash.txt`
-  (plus a timestamped copy under `Download/Bellatrix/`); it is never sent
-  anywhere unless you share it yourself.
+- **No advertising or analytics.** Bellatrix contains no ad SDK and no
+  analytics/telemetry SDK: the Start Menu's former native-ad slot and the
+  Google Mobile Ads / User Messaging Platform libraries were removed, along
+  with the advertising-ID permissions. (Google's Play In-App Updates
+  library remains linked for the update check; PC Update itself reads this
+  repository's GitHub releases.) The Browser, Linux guest apps and widgets
+  have their own network traffic (sites you visit, `addons.mozilla.org`,
+  Void package repos, widget URLs). Crash reports are local only: on an
+  uncaught exception the report goes to your clipboard and to
+  `Download/Bellatrix-crash.txt` (plus a timestamped copy under
+  `Download/Bellatrix/`); it is never sent anywhere unless you share it
+  yourself.
 
 ### Permissions, and why each is there
 
@@ -211,7 +208,9 @@ Permissions, and Android keeps the final say on each one. In the manifest:
 | `REQUEST_INSTALL_PACKAGES` / `REQUEST_DELETE_PACKAGES` | The built-in Installer and uninstall flows you start yourself. |
 | `INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE` | Browser, updates, widgets, ads and Linux networking, plus the Wi‑Fi controls in the action center. |
 | `SET_WALLPAPER` | Settings → Personalize → Background. |
-| `FOREGROUND_SERVICE*` (`SPECIAL_USE`, `MICROPHONE`, `MEDIA_PROJECTION`) | The Linux session, microphone delivery during calls, and approved screen capture/dictation-level reading — each with its ongoing notification. |
+| `WRITE_SETTINGS` | The Mouse settings pointer-speed slider writes Android's `pointer_speed` system setting; requested through Android's "Modify system settings" screen only when you move the slider. |
+| `FOREGROUND_SERVICE_MEDIA_PROJECTION` | Guest `screen-share.request` full-screen sharing and widget audio levels — only after Android's own recording prompt, with its ongoing notification while running. |
+| `FOREGROUND_SERVICE*` (`SPECIAL_USE`, `MICROPHONE`) | The Linux session service and microphone delivery during calls — the microphone foreground-service *type* is present while the session runs if you granted recording; the recorder itself opens only while a guest records. |
 | Notification-listener access (special access, not a permission) | Only if you grant it in Android Settings: widgets read notification dots, what's playing and Do Not Disturb state. Nothing is read before you grant it; revoke it there any time. |
 | Shizuku/Sui (not a permission) | Only if you set one up: a shell for "Install with shell" in PC Update. Root is recognised as UID 0 *through* the Shizuku/Sui binder — there is no direct `su` path. |
 
@@ -224,10 +223,10 @@ secrets into cleartext pages.
 
 In short: Bellatrix is a launcher you can read end to end. Capture needs
 your tap on Android's own prompts, the captured media stays on the phone
-in local FIFOs for the guest app you chose to run, the only third-party
-phoning-home is Google's ad slot (consented, and named above), and
-everything else network-shaped is a website, package repo or update
-check you can watch in the app that makes it.
+in local FIFOs for the guest app you chose to run, there are no ads and
+no analytics anywhere in the app, and everything else network-shaped is a
+website, package repo or update check you can watch in the app that makes
+it.
 
 ## Requirements
 
@@ -247,7 +246,7 @@ check you can watch in the app that makes it.
 - Primary ABI: **arm64-v8a** — bundled guest binaries are arm64 only
 - Application ID: `com.bellatrixos`
 
-Third-party libraries (GeckoView, AndroidX, Media3, Glide, Gson, AdMob, and others) are consumed as
+Third-party libraries (GeckoView, AndroidX, Media3, Glide, Gson, and others) are consumed as
 Gradle dependencies. Third-party components keep their own license terms; see
 [`THIRD_PARTY.md`](THIRD_PARTY.md).
 

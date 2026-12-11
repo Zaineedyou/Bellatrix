@@ -38,7 +38,7 @@ Gson, SubsamplingScaleImageView, AndroidSVG, Apache Commons Compress   Apache-2.
 LuaJ                                                                   MIT
 Glide                                                                  BSD-2-Clause (parts MIT, Apache-2.0)
 XZ for Java, JSON-java                                                 Public domain
-Google Mobile Ads SDK, User Messaging Platform, Play In-App Updates    Google's terms (proprietary)
+Play In-App Updates                                                    Google's terms (proprietary)
 
 Fonts and icons
 ---------------

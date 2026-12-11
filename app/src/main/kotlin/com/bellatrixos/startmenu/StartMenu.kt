@@ -5,7 +5,6 @@ import android.animation.ValueAnimator
 import android.graphics.drawable.InsetDrawable
 import android.view.View
 import android.widget.RelativeLayout
-import com.bellatrixos.AppExecutors
 import com.bellatrixos.f
 import com.bellatrixos.startmenu.listeners.StartMenuBG
 import com.bellatrixos.widgets.TaskbarBtn
@@ -54,21 +53,15 @@ object StartMenu {
         override fun onStateChanged(bottomSheet: View, newState: Int) {
             if (newState == BottomSheetBehavior.STATE_EXPANDED) {
                 fVar?.run()
-                StartMenuRecommend.f4789e = true
                 return
             }
             if (newState != BottomSheetBehavior.STATE_HIDDEN) return
-            StartMenuRecommend.f4789e = false
             taskbarBtn.isActivated = false
             view.visibility = View.GONE
             startMenuViews.f4793f.setText("")
             startMenuViews.f4793f.clearFocus()
             val root: RelativeLayout = startMenuViews.f4790a
             if (root.visibility == View.INVISIBLE) root.visibility = View.VISIBLE
-            val recommended = startMenuViews.g
-            if (recommended != null && StartMenuRecommend.b && StartMenuRecommend.c) {
-                AppExecutors.c().post { recommended.visibility = View.GONE }
-            }
         }
 
         override fun onSlide(bottomSheet: View, slideOffset: Float) {

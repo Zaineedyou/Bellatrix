@@ -87,7 +87,6 @@ import com.bellatrixos.searchapp.SearchItem
 import com.bellatrixos.startmenu.StartMenu
 import com.bellatrixos.startmenu.StartMenuAdapter
 import com.bellatrixos.startmenu.StartMenuItem
-import com.bellatrixos.startmenu.StartMenuRecommend
 import com.bellatrixos.system.registerNotExported
 import com.bellatrixos.startmenu.StartMenuViews
 import com.bellatrixos.startmenu.listeners.StartMenuTextWatcher
@@ -146,7 +145,6 @@ import com.bellatrixos.windows.installed_apps.models.AppDataDBItem
 import com.bellatrixos.windows.installed_apps.models.InstalledApp
 import com.bellatrixos.windows.navigation.Navigation
 import com.bellatrixos.windows.switcher.UIInstanceSwitcher
-import com.google.android.gms.ads.nativead.NativeAd
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
@@ -1031,28 +1029,7 @@ class MainActivity : AppCompatActivity(), MainActivityIn, OnVolumeChangeListener
             editText.requestFocus()
         }
         StartMenu.f4779d = i2
-        // The Start Menu's recommended slot (the native-ad container) starts hidden;
-        // if an ad was already loaded and consent allows, bind it here.
-        startMenuViews.g?.let { view ->
-            val context = view.context
-            if (StartMenuRecommend.c) {
-                if (StartMenuRecommend.b && StartMenuRecommend.f4787a != null) {
-                    try {
-                        val cls = Class.forName("com.bellatrixos.app_browser.files.c")
-                        val ctor = cls.constructors.firstOrNull { it.parameterCount == 2 }
-                        val r = ctor?.newInstance(view, 3) as? Runnable
-                        if (r != null) AppExecutors.c().post(r)
-                    } catch (_: Throwable) {}
-                } else if (NetworkMonitor.f4907d) {
-                    try {
-                        val cls = Class.forName("androidx.media3.common.util.f")
-                        val ctor = cls.constructors.firstOrNull { it.parameterCount == 4 }
-                        val r = ctor?.newInstance(context, view, this, 4) as? Runnable
-                        if (r != null) AppExecutors.c().postDelayed(r, 1000L)
-                    } catch (_: Throwable) {}
-                }
-            }
-        }
+        // No advertising slot in the Start Menu any more.
     }
 
     override fun onCreate(bundle: Bundle?) {
@@ -1367,15 +1344,6 @@ class MainActivity : AppCompatActivity(), MainActivityIn, OnVolumeChangeListener
                 uIInstanceSwitcher.dismiss()
             }
             UIInstanceSwitcher.c = null
-        }
-        try {
-            val nativeAd = StartMenuRecommend.f4787a
-            if (nativeAd != null) {
-                nativeAd.destroy()
-                StartMenuRecommend.f4787a = null
-            }
-            StartMenuRecommend.b = false
-        } catch (_: Exception) {
         }
         val widgetCenter = this.f1
         if (widgetCenter != null) {

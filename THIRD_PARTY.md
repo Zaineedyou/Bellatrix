@@ -85,9 +85,10 @@ follow Mozilla's trademark policy: <https://www.mozilla.org/foundation/trademark
 
 | Library | Version | Terms |
 |---|---|---|
-| Google Mobile Ads SDK (`play-services-ads`) | 25.3.0 | Google's terms, not open source |
-| User Messaging Platform (`user-messaging-platform`) | 4.0.0 | Google's terms, not open source |
 | Play In-App Updates (`app-update-ktx`) | 2.1.0 | Android SDK License / Play terms, not open source |
+
+Google's advertising SDKs (Mobile Ads and User Messaging Platform) are **not** linked: the former
+Start Menu ad slot was removed, and there is no advertising or analytics SDK in the app.
 
 These are consumed as binaries from Google's Maven repository and are **not** covered by the GPL
 licence that covers Bellatrix's own code.

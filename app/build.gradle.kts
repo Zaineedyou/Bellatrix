@@ -290,8 +290,6 @@ dependencies {
     implementation("com.github.bumptech.glide:glide:4.16.0")
     implementation("com.davemorrissey.labs:subsampling-scale-image-view:3.10.0")
 
-    implementation("com.google.android.gms:play-services-ads:25.3.0")
-    implementation("com.google.android.ump:user-messaging-platform:4.0.0")
     implementation("com.google.android.play:app-update-ktx:2.1.0")
 
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs_nio:2.1.5")

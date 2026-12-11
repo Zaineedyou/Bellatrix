@@ -10,6 +10,7 @@ import androidx.fragment.app.Fragment
 import com.bellatrixos.App
 import com.bellatrixos.R
 import com.bellatrixos.widgets.cards.UISettingsCard
+import com.bellatrixos.variables.AppLinks
 import com.bellatrixos.windows.config.UIPermissions
 import com.bellatrixos.windows.installed_apps.IntentSites
 
@@ -20,6 +21,7 @@ class UIPrivacy : Fragment() {
     @JvmField var u0: UISettingsCard? = null
     @JvmField var v0: UISettingsCard? = null
     @JvmField var permissions: UISettingsCard? = null
+    @JvmField var capture: UISettingsCard? = null
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         if (Build.VERSION.SDK_INT >= 30) {
@@ -32,6 +34,10 @@ class UIPrivacy : Fragment() {
         permissions?.setOnCardClickListener {
             (s0?.applicationContext as? App)?.runtime?.showPermissions()
         }
+        capture?.setOnCardClickListener {
+            val context = s0 ?: return@setOnCardClickListener
+            IntentSites.b(context, AppLinks.PRIVACY_POLICY_URL + "#microphone-screen-and-audio-capture-for-guest-apps")
+        }
     }
 
     private fun permissionClick(mode: Int) = View.OnClickListener {
@@ -39,7 +45,7 @@ class UIPrivacy : Fragment() {
         when (mode) {
             0 -> UIPermissions.b(null, context, context.packageName)
             1 -> IntentSites.a(context, context.packageName)
-            else -> IntentSites.b(context, "https://github.com/windows-ui/Bellatrix/blob/main/PrivacyPolicy/README.md")
+            else -> IntentSites.b(context, AppLinks.PRIVACY_POLICY_URL)
         }
     }
 
@@ -52,9 +58,10 @@ class UIPrivacy : Fragment() {
         s0 = view.context
         t0 = view.findViewById(R.id.btn_app_storage_permission)
         permissions = view.findViewById(R.id.privacy_permissions)
+        capture = view.findViewById(R.id.privacy_capture)
         u0 = view.findViewById(R.id.btn_device_app_info)
         v0 = view.findViewById(R.id.btn_device_privacy_policy)
-        listOf(t0, permissions, u0, v0).forEach { it?.spreadText() }
+        listOf(t0, permissions, capture, u0, v0).forEach { it?.spreadText() }
         return view
     }
 }

@@ -6,13 +6,11 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import androidx.recyclerview.widget.RecyclerView
-import com.bellatrixos.ads.ConsentManager
 import com.bellatrixos.database.SharedPrefs
 import com.bellatrixos.searchapp.b
 import com.bellatrixos.startmenu.StartMenu
 import com.bellatrixos.startmenu.StartMenuAdapter
 import com.bellatrixos.startmenu.StartMenuItem
-import com.bellatrixos.startmenu.StartMenuRecommend
 import com.bellatrixos.startmenu.StartMenuViews
 import com.bellatrixos.startmenu.listeners.StartMenuBG
 import com.bellatrixos.startmenu.listeners.StartMenuTextWatcher
@@ -99,29 +97,8 @@ class f(
                 mainActivity3.O0?.b()
                 val mainActivity4 = act3
                 val linearLayout: LinearLayout = mainActivity3.R0 ?: return
-                if (linearLayout.height < mainActivity4.resources.getDimension(R.dimen.ui_94dp).toInt()) {
-                    StartMenuRecommend.c = false
-                    linearLayout.visibility = View.GONE
-                } else {
-                    linearLayout.visibility = View.VISIBLE
-                    if (Global.f4838e * 58.0f < 32.0f) {
-                        StartMenuRecommend.c = false
-                    } else if (NetworkMonitor.f4907d) {
-                        StartMenuRecommend.c = true
-                        if (ConsentManager.c == null) {
-                            val consentManager = ConsentManager()
-                            consentManager.f4636a = false
-                            ConsentManager.c = consentManager
-                        }
-                        ConsentManager.c?.b(
-                            mainActivity3,
-                            com.bellatrixos.startmenu.m(1, act3, linearLayout)
-                        )
-                    } else {
-                        StartMenuRecommend.b = false
-                        StartMenuRecommend.c = true
-                    }
-                }
+                // No advertising slot any more: the recommended container stays hidden.
+                linearLayout.visibility = View.GONE
                 mainActivity3.U?.setOnClickListener(i(3, mainActivity3))
                 mainActivity3.M0!!.E = e(mainActivity3)
                 mainActivity3.P0?.setOnClickListener(i(4, mainActivity3))

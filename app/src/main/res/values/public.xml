@@ -4152,9 +4152,7 @@
     <public type="layout" name="settings_update_header" id="0x7f0d00b4" />
     <public type="layout" name="shutdown_layout" id="0x7f0d00b5" />
     <public type="layout" name="start_menu" id="0x7f0d00b6" />
-    <public type="layout" name="start_menu_ad" id="0x7f0d00b7" />
     <public type="layout" name="start_menu_item" id="0x7f0d00b8" />
-    <public type="layout" name="start_menu_recommended" id="0x7f0d00b9" />
     <public type="layout" name="start_menu_search" id="0x7f0d00ba" />
     <public type="layout" name="start_menu_search_filter" id="0x7f0d00bb" />
     <public type="layout" name="start_menu_search_item" id="0x7f0d00bc" />
