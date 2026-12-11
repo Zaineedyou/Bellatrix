@@ -9,6 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.11] - 2026-12-11
+
+### Added
+- Guest screen sharing: when a Linux app asks for the screen (`screen-share.request` in the runtime dir), Bellatrix now shows the system's recording prompt and, on yes, mirrors the phone screen into `screen.fifo` (packed RGBA frames, header + pixels) for the guest to capture as its Go Live source. Removing the request stops the capture; a refusal is left in `screen-status.txt` for the guest to report.
+
 ## [3.4.10] - 2026-12-10
 
 ### Fixed
