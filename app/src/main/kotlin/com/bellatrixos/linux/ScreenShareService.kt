@@ -8,9 +8,15 @@ import android.app.PendingIntent
 import android.app.Service
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.annotation.SuppressLint
+import android.graphics.Bitmap
 import android.graphics.PixelFormat
 import android.hardware.display.DisplayManager
 import android.hardware.display.VirtualDisplay
+import android.media.AudioAttributes
+import android.media.AudioFormat
+import android.media.AudioPlaybackCaptureConfiguration
+import android.media.AudioRecord
 import android.media.ImageReader
 import android.media.projection.MediaProjection
 import android.media.projection.MediaProjectionManager
@@ -40,6 +46,7 @@ class ScreenShareService : Service() {
     private var callback: MediaProjection.Callback? = null
     private var display: VirtualDisplay? = null
     private var reader: ImageReader? = null
+    @Volatile private var recorder: AudioRecord? = null
     @Volatile private var capturing = false
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -103,6 +110,9 @@ class ScreenShareService : Service() {
         capturing = true
         status("recording")
         thread(name = "screen-share", isDaemon = true) { capture(p) }
+        if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            thread(name = "screen-share-audio", isDaemon = true) { captureAudio(p) }
+        }
         return START_NOT_STICKY
     }
 
@@ -130,40 +140,81 @@ class ScreenShareService : Service() {
                 val header = ByteBuffer.allocate(20).order(ByteOrder.LITTLE_ENDIAN)
                 var seq = 0L
                 var lastWrite = 0L
+                var source: Bitmap? = null
+                var scaled: Bitmap? = null
                 while (capturing) {
                     if (!File(filesDir, "xdg/screen-share.request").exists()) break
                     val image = r.acquireLatestImage()
                     if (image == null) {
-                        Thread.sleep(10)
+                        Thread.sleep(5)
                         continue
                     }
                     try {
                         val now = System.currentTimeMillis()
-                        if (now - lastWrite < 50) continue
+                        // At most 125 fps into the FIFO (the display's own refresh usually caps it first).
+                        if (now - lastWrite < 8) continue
                         lastWrite = now
                         val plane = image.planes[0]
                         val buffer: ByteBuffer = plane.buffer
                         val rowStride = plane.rowStride
                         val pixelStride = plane.pixelStride
                         val rowBytes = width * pixelStride
-                        val packed = ByteArray(rowBytes * height)
+                        val packedFull = ByteArray(rowBytes * height)
                         val clone = buffer.duplicate()
                         for (y in 0 until height) {
                             clone.position(y * rowStride)
-                            clone.get(packed, y * rowBytes, rowBytes)
+                            clone.get(packedFull, y * rowBytes, rowBytes)
+                        }
+                        // A full-size screen at refresh rate is several hundred MB/s
+                        // through a FIFO; scale to at most 1080p tall / 1920 wide first
+                        // (the guest encodes to its chosen quality anyway).
+                        val scale = minOf(1f, 1920f / width, 1080f / height)
+                        val outW: Int
+                        val outH: Int
+                        val outBytes: ByteArray
+                        if (scale < 1f) {
+                            val tw = (width * scale).toInt().coerceAtLeast(2)
+                            val th = (height * scale).toInt().coerceAtLeast(2)
+                            var src = source
+                            if (src == null || src.width != width || src.height != height) {
+                                src?.recycle()
+                                src = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+                                source = src
+                            }
+                            src.copyPixelsFromBuffer(ByteBuffer.wrap(packedFull))
+                            val next =
+                                if (scaled == null || scaled.width != tw || scaled.height != th) {
+                                    Bitmap.createScaledBitmap(src, tw, th, true)
+                                } else {
+                                    scaled
+                                }
+                            if (next !== scaled) {
+                                scaled?.recycle()
+                                scaled = next
+                            }
+                            outBytes = ByteArray(tw * th * 4)
+                            next.copyPixelsToBuffer(ByteBuffer.wrap(outBytes))
+                            outW = tw
+                            outH = th
+                        } else {
+                            outW = width
+                            outH = height
+                            outBytes = packedFull
                         }
                         header.clear()
-                        header.putInt(width)
-                        header.putInt(height)
+                        header.putInt(outW)
+                        header.putInt(outH)
                         header.putLong(++seq)
-                        header.putInt(packed.size)
+                        header.putInt(outBytes.size)
                         out.write(header.array())
-                        out.write(packed)
+                        out.write(outBytes)
                         out.flush()
                     } finally {
                         image.close()
                     }
                 }
+                scaled?.recycle()
+                source?.recycle()
             }
         } catch (e: Exception) {
             Log.w(TAG, "screen capture failed", e)
@@ -173,12 +224,84 @@ class ScreenShareService : Service() {
         }
     }
 
+    /**
+     * The screen's system audio (games, video players) as s16le stereo 48 kHz
+     * into `screen-audio.fifo`, 20 ms a write. Playback capture off the same
+     * projection, like the widgets' spectrum capture; without the microphone
+     * permission (checked by the caller) there is no audio track at all.
+     */
+    @SuppressLint("MissingPermission")
+    private fun captureAudio(projection: MediaProjection) {
+        val rec = openAudio(projection) ?: return
+        recorder = rec
+        try {
+            // Opening the FIFO blocks until the guest starts reading.
+            FileOutputStream(File(filesDir, "xdg/screen-audio.fifo")).use { out ->
+                rec.startRecording()
+                val shorts = ShortArray(1920)
+                val bytes = ByteArray(3840)
+                while (capturing) {
+                    if (!File(filesDir, "xdg/screen-share.request").exists()) break
+                    val n = rec.read(shorts, 0, shorts.size)
+                    if (n <= 0) break
+                    val buffer = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
+                    buffer.asShortBuffer().put(shorts, 0, n)
+                    out.write(bytes, 0, n * 2)
+                    out.flush()
+                }
+            }
+        } catch (e: Exception) {
+            Log.w(TAG, "screen audio capture failed", e)
+        } finally {
+            runCatching { rec.stop() }
+            rec.release()
+            if (recorder === rec) recorder = null
+        }
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun openAudio(projection: MediaProjection): AudioRecord? {
+        val config =
+            AudioPlaybackCaptureConfiguration
+                .Builder(projection)
+                .addMatchingUsage(AudioAttributes.USAGE_MEDIA)
+                .addMatchingUsage(AudioAttributes.USAGE_GAME)
+                .addMatchingUsage(AudioAttributes.USAGE_UNKNOWN)
+                .build()
+        val rate = 48_000
+        val min = AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_STEREO, AudioFormat.ENCODING_PCM_16BIT)
+        if (min <= 0) return null
+        val rec =
+            runCatching {
+                AudioRecord
+                    .Builder()
+                    .setAudioPlaybackCaptureConfig(config)
+                    .setAudioFormat(
+                        AudioFormat
+                            .Builder()
+                            .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                            .setSampleRate(rate)
+                            .setChannelMask(AudioFormat.CHANNEL_IN_STEREO)
+                            .build(),
+                    ).setBufferSizeInBytes(maxOf(min, 16 * 1024) * 2)
+                    .build()
+            }.getOrNull() ?: return null
+        if (rec.state == AudioRecord.STATE_INITIALIZED) return rec
+        rec.release()
+        return null
+    }
+
     private fun status(text: String) {
         runCatching { File(filesDir, "xdg/screen-status.txt").writeText("screen: $text\n") }
     }
 
     private fun release() {
         capturing = false
+        recorder?.let {
+            runCatching { it.stop() }
+            it.release()
+        }
+        recorder = null
         display?.release()
         display = null
         reader?.close()
