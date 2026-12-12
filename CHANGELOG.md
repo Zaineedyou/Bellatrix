@@ -9,6 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.23] - 2026-12-12
+
+### Fixed
+- Guest screen sharing stayed black when the hardware encoder path failed and the guest retried in CPU mode: the recording-prompt gate (once a minute) was never reset between sessions, so the retry's prompt could not appear for up to a minute and the share was stopped first. A withdrawn request now resets the gate. The CPU (raw) capture also mirrors the display with `AUTO_MIRROR` now, like the encoder path, instead of capturing a private black display on Android 14+.
+
 ## [3.4.22] - 2026-12-12
 
 ### Fixed
