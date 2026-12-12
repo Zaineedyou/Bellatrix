@@ -177,6 +177,15 @@ class ScreenShareService : Service() {
             captureRaw(projection, reqW, reqH)
             return
         }
+        // The guest's bitrate was computed for its announced (scaled) size;
+        // the encoder below runs at panel size, so scale the bitrate by the
+        // pixel ratio to keep the same quality per pixel.
+        if (reqW >= 2 && reqH >= 2) {
+            val guestPixels = reqW.toDouble() * reqH.toDouble()
+            if (guestPixels > 0) {
+                bitrate = (bitrate * (width.toDouble() * height.toDouble() / guestPixels)).toInt().coerceIn(250_000, 20_000_000)
+            }
+        }
         var codec: MediaCodec? = null
         var surface: android.view.Surface? = null
         var failure: String? = null
@@ -184,17 +193,14 @@ class ScreenShareService : Service() {
             // Hardware encoders commonly top out at 1080p-ish sizes (a tall
             // phone panel at 2400 px often cannot be configured at all, which
             // used to kill the service before a single packet was written).
-            // Encode at the size the guest asked for (falling back to the
-            // display size fitted into a 1920x1080 box), and create the
-            // virtual display at exactly that size WITHOUT AUTO_MIRROR:
-            // with the flag set the system ignores the requested size and
-            // mirrors at panel size into the encoder's surface, whose
-            // buffers are the configured size -- the mismatch produced
-            // black frames. Without it the mirror is scaled to the size
-            // given, which is the encoder's own size.
-            val scale = minOf(1f, 1920f / width, 1080f / height)
-            val encW = if (reqW >= 2 && reqH >= 2) (reqW and 1.inv()).coerceAtLeast(2) else ((width * scale).toInt() and 1.inv()).coerceAtLeast(2)
-            val encH = if (reqW >= 2 && reqH >= 2) (reqH and 1.inv()).coerceAtLeast(2) else ((height * scale).toInt() and 1.inv()).coerceAtLeast(2)
+            // Encode at panel size with AUTO_MIRROR: on Android 14+ that flag
+            // is what makes the virtual display mirror the default display
+            // at all (without it the display is private and captures black),
+            // and with it the requested size is ignored in favour of the
+            // panel size -- so encoder and display must both be panel size,
+            // which is the only combination with no mismatch anywhere.
+            val encW = width
+            val encH = height
             val encoder = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
             codec = encoder
             fun makeFormat(profile: Int?, level: Int?): MediaFormat =
@@ -234,7 +240,7 @@ class ScreenShareService : Service() {
                     encW,
                     encH,
                     metrics.densityDpi,
-                    0,
+                    DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
                     surface,
                     null,
                     null,
