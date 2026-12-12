@@ -9,6 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.24] - 2026-12-12
+
+### Fixed
+- Guest screen sharing still showed black on 3.4.23: the hardware encoder ran at panel size, which fails `configure` outright on encoders that top out below a tall phone panel, so no packet was ever written. The encoder and its `AUTO_MIRROR` virtual display now run at the guest's announced scaled size (mod-16), the same combination the official Discord mobile client's screen capturer uses.
+
 ## [3.4.23] - 2026-12-12
 
 ### Fixed
