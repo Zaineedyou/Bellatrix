@@ -189,6 +189,7 @@ class ScreenShareService : Service() {
         var codec: MediaCodec? = null
         var surface: android.view.Surface? = null
         var failure: String? = null
+        status("configuring ${width}x$height@$fps")
         try {
             // Hardware encoders commonly top out at 1080p-ish sizes (a tall
             // phone panel at 2400 px often cannot be configured at all, which
@@ -245,13 +246,14 @@ class ScreenShareService : Service() {
                     null,
                     null,
                 )
-            status("recording ${encW}x${encH}@$fps")
+            status("display ok ${encW}x${encH}@$fps, opening fifo")
             ensureFifo(fifo)
             // Opening the FIFO blocks until the guest starts reading.
             FileOutputStream(fifo).use { out ->
                 val header = ByteBuffer.allocate(20).order(ByteOrder.LITTLE_ENDIAN)
                 val info = MediaCodec.BufferInfo()
                 var seq = 0L
+                var announced = false
                 var lastKey = -1L
                 var lastBitrate = bitrate
                 while (capturing) {
@@ -297,6 +299,10 @@ class ScreenShareService : Service() {
                         out.write(header.array())
                         out.write(bytes)
                         out.flush()
+                        if (!announced) {
+                            announced = true
+                            status("recording ${encW}x${encH}@$fps")
+                        }
                     } finally {
                         encoder.releaseOutputBuffer(index, false)
                     }
@@ -337,13 +343,16 @@ class ScreenShareService : Service() {
             val wantH = if (reqH in 2..4096) reqH else (height * scale).toInt() and 1.inv()
             val r = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 2)
             reader = r
+            // AUTO_MIRROR, like the encoder path: without it the virtual
+            // display is private on Android 14+ and captures black instead
+            // of mirroring the default display into the ImageReader.
             display =
                 projection.createVirtualDisplay(
                     "bellatrix-screen-share-raw",
                     width,
                     height,
                     metrics.densityDpi,
-                    0,
+                    DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
                     r.surface,
                     null,
                     null,

@@ -134,6 +134,11 @@ class AudioBridge(
         while (true) {
             if (!running || !screenRequest.exists()) {
                 ScreenShareService.instance?.stopSelf()
+                // A fresh request is a fresh session: the guest withdraws
+                // the request between encoder modes, and the new mode's
+                // prompt must not wait out the previous session's minute
+                // (a share that looks dead for that long gets stopped).
+                askedAt = 0L
                 Thread.sleep(500)
                 continue
             }
