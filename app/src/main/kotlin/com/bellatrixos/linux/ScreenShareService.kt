@@ -184,11 +184,17 @@ class ScreenShareService : Service() {
             // Hardware encoders commonly top out at 1080p-ish sizes (a tall
             // phone panel at 2400 px often cannot be configured at all, which
             // used to kill the service before a single packet was written).
-            // Encode at the display size fitted into a 1920x1080 box instead;
-            // the mirror scales into the encoder surface.
+            // Encode at the size the guest asked for (falling back to the
+            // display size fitted into a 1920x1080 box), and create the
+            // virtual display at exactly that size WITHOUT AUTO_MIRROR:
+            // with the flag set the system ignores the requested size and
+            // mirrors at panel size into the encoder's surface, whose
+            // buffers are the configured size -- the mismatch produced
+            // black frames. Without it the mirror is scaled to the size
+            // given, which is the encoder's own size.
             val scale = minOf(1f, 1920f / width, 1080f / height)
-            val encW = ((width * scale).toInt() and 1.inv()).coerceAtLeast(2)
-            val encH = ((height * scale).toInt() and 1.inv()).coerceAtLeast(2)
+            val encW = if (reqW >= 2 && reqH >= 2) (reqW and 1.inv()).coerceAtLeast(2) else ((width * scale).toInt() and 1.inv()).coerceAtLeast(2)
+            val encH = if (reqW >= 2 && reqH >= 2) (reqH and 1.inv()).coerceAtLeast(2) else ((height * scale).toInt() and 1.inv()).coerceAtLeast(2)
             val encoder = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
             codec = encoder
             fun makeFormat(profile: Int?, level: Int?): MediaFormat =
@@ -228,11 +234,12 @@ class ScreenShareService : Service() {
                     encW,
                     encH,
                     metrics.densityDpi,
-                    DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
+                    0,
                     surface,
                     null,
                     null,
                 )
+            status("recording ${encW}x${encH}@$fps")
             ensureFifo(fifo)
             // Opening the FIFO blocks until the guest starts reading.
             FileOutputStream(fifo).use { out ->
