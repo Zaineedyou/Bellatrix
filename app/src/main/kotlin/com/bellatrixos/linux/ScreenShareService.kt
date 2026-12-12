@@ -187,8 +187,10 @@ class ScreenShareService : Service() {
             // Encode at the display size fitted into a 1920x1080 box instead;
             // the mirror scales into the encoder surface.
             val scale = minOf(1f, 1920f / width, 1080f / height)
-            val encW = ((width * scale).toInt() and 1.inv()).coerceAtLeast(2)
-            val encH = ((height * scale).toInt() and 1.inv()).coerceAtLeast(2)
+            // The guest's requested size wins (it is what it tells Discord the
+            // stream is); the fit-box above is only the fallback.
+            val encW = if (reqW >= 2 && reqH >= 2) (reqW and 1.inv()).coerceAtLeast(2) else ((width * scale).toInt() and 1.inv()).coerceAtLeast(2)
+            val encH = if (reqW >= 2 && reqH >= 2) (reqH and 1.inv()).coerceAtLeast(2) else ((height * scale).toInt() and 1.inv()).coerceAtLeast(2)
             val encoder = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
             codec = encoder
             fun makeFormat(profile: Int?, level: Int?): MediaFormat =
@@ -233,6 +235,7 @@ class ScreenShareService : Service() {
                     null,
                     null,
                 )
+            status("recording ${encW}x${encH}@$fps")
             ensureFifo(fifo)
             // Opening the FIFO blocks until the guest starts reading.
             FileOutputStream(fifo).use { out ->
