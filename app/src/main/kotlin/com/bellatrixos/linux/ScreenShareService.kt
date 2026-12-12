@@ -177,31 +177,38 @@ class ScreenShareService : Service() {
             captureRaw(projection, reqW, reqH)
             return
         }
-        // The guest's bitrate was computed for its announced (scaled) size;
-        // the encoder below runs at panel size, so scale the bitrate by the
-        // pixel ratio to keep the same quality per pixel.
-        if (reqW >= 2 && reqH >= 2) {
-            val guestPixels = reqW.toDouble() * reqH.toDouble()
-            if (guestPixels > 0) {
-                bitrate = (bitrate * (width.toDouble() * height.toDouble() / guestPixels)).toInt().coerceIn(250_000, 20_000_000)
-            }
-        }
         var codec: MediaCodec? = null
         var surface: android.view.Surface? = null
         var failure: String? = null
-        status("configuring ${width}x$height@$fps")
         try {
-            // Hardware encoders commonly top out at 1080p-ish sizes (a tall
-            // phone panel at 2400 px often cannot be configured at all, which
-            // used to kill the service before a single packet was written).
-            // Encode at panel size with AUTO_MIRROR: on Android 14+ that flag
-            // is what makes the virtual display mirror the default display
-            // at all (without it the display is private and captures black),
-            // and with it the requested size is ignored in favour of the
-            // panel size -- so encoder and display must both be panel size,
-            // which is the only combination with no mismatch anywhere.
-            val encW = width
-            val encH = height
+            // Encode at the guest's announced (scaled) size with
+            // AUTO_MIRROR — the combination the official Discord mobile
+            // client uses: its ScreenCapturer scales the panel size down
+            // to the requested max dimension (mod-16) and WebRTC creates
+            // the mirrored virtual display at that scaled size. Panel-size
+            // encoding (the previous release) fails outright on encoders
+            // that top out below a tall phone panel, before a single
+            // packet is written; guest size without AUTO_MIRROR (the
+            // release before that) captures a private black display on
+            // Android 14+. The guest's bitrate was computed for this size,
+            // so it is used as-is.
+            fun closestMod16(n: Int): Int {
+                var v = n
+                val r = v % 16
+                if (r >= 8) v += 16
+                return (v - v % 16).coerceAtLeast(16)
+            }
+            val encW: Int
+            val encH: Int
+            if (reqW >= 32 && reqH >= 32) {
+                encW = closestMod16(reqW)
+                encH = closestMod16(reqH)
+            } else {
+                val scale = minOf(1f, 1920f / maxOf(width, height))
+                encW = closestMod16((width * scale).toInt())
+                encH = closestMod16((height * scale).toInt())
+            }
+            status("configuring ${encW}x${encH}@$fps")
             val encoder = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
             codec = encoder
             fun makeFormat(profile: Int?, level: Int?): MediaFormat =
