@@ -9,6 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.19] - 2026-12-12
+
+### Fixed
+- Guest screen sharing could show black to viewers: the hardware encoder was configured at a size computed on the host that could differ from the size the guest announces to Discord, and its working state was invisible from outside. The encoder and virtual display now use the width × height the guest requested, and `screen-status.txt` reports `recording <size>@<fps>` once running, so a stuck share can be diagnosed from the guest side.
+
 ## [3.4.18] - 2026-12-12
 
 ### Fixed
