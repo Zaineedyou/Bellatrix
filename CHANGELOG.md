@@ -9,6 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.22] - 2026-12-12
+
+### Fixed
+- Guest screen sharing still showed black to viewers on 3.4.21: without `AUTO_MIRROR` the virtual display no longer mirrors the default display on Android 14+, so the encoder received empty frames. The mirror and the hardware encoder now both run at panel size (the one combination that cannot mismatch), with the guest's bitrate scaled by the pixel ratio.
+
 ## [3.4.21] - 2026-12-12
 
 ### Fixed
