@@ -337,7 +337,7 @@ class ScreenShareService : Service() {
                     width,
                     height,
                     metrics.densityDpi,
-                    DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
+                    0,
                     r.surface,
                     null,
                     null,
