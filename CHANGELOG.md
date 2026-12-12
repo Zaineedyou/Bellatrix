@@ -9,6 +9,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.18] - 2026-12-12
+
 ### Fixed
 - Crash on the taskbar (`IndexOutOfBoundsException: Inconsistency detected. Invalid view holder
   adapter position` in `taskBarAppList`): editing `~/.config/bellatrix/taskbar/layout.toml`
