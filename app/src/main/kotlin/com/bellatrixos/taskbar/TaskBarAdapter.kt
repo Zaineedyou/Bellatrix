@@ -74,6 +74,30 @@ class TaskBarAdapter(@JvmField val x: Context, @JvmField val D: MutableList<Task
         d(index)
     }
 
+    /**
+     * Replaces every pin from layout.toml (edited by an agent or the user
+     * while the launcher is up). The list backs this adapter, so it must go
+     * through a notify: clearing and refilling D behind RecyclerView's back
+     * leaves its layout state holding stale positions and it crashes with
+     * "Inconsistency detected. Invalid view holder adapter position".
+     */
+    fun replaceAll(pins: List<TaskBarItemPins>) {
+        if (Looper.myLooper() != Looper.getMainLooper()) {
+            K.post { replaceAll(pins) }
+            return
+        }
+        val names = pins.map { it.a() }
+        if (names == D.map { it.a() }) {
+            TaskBarDB.c(D)
+            return
+        }
+        D.clear()
+        names.forEach { D.add(TaskBarItem(it, true)) }
+        B = D.size
+        TaskBarDB.c(D)
+        notifyDataSetChanged()
+    }
+
     fun a(str: String) {
         val exists = TaskBarDB.b.containsKey(str)
         val pins = TaskBarDB.b().toMutableList()

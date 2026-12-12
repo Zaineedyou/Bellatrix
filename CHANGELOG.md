@@ -9,6 +9,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+### Fixed
+- Crash on the taskbar (`IndexOutOfBoundsException: Inconsistency detected. Invalid view holder
+  adapter position` in `taskBarAppList`): editing `~/.config/bellatrix/taskbar/layout.toml`
+  while Bellatrix was running cleared and refilled the taskbar pins list behind the adapter's
+  back, with no notify — RecyclerView then laid out holders against positions that no longer
+  existed. Layout edits now replace the pins through the adapter (`replaceAll`, with a notify,
+  main-thread only), while the pre-attach initial load keeps refilling the list directly.
+
 ## [3.4.17] - 2026-12-12
 
 ### Added

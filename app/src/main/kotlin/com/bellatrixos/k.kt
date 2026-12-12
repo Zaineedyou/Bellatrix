@@ -56,12 +56,25 @@ class k(
                 // An agent-editable layout.toml wins over the prefs; pins made on the phone write it back.
                 val runtime = (context.applicationContext as? App)?.runtime
                 val currentPins = observableList.mapIndexed { index, item -> TaskBarItemPins(item.a(), index) }
+                // The apply callback also fires later, from the layout.toml watch on the main
+                // thread. Once the adapter exists it must replace the pins through the adapter
+                // (with a notify); mutating the backing list directly crashes RecyclerView with
+                // an inconsistent holder position. Before the adapter exists the RecyclerView
+                // is not attached yet, so refilling the list here is still safe.
+                var createdAdapter: TaskBarAdapter? = null
                 runtime?.taskbar?.loaded(currentPins) { pins ->
-                    observableList.clear()
-                    pins.forEach { observableList.add(TaskBarItem(it.a(), true)) }
-                    TaskBarDB.c(observableList)
+                    val adapter = createdAdapter
+                    if (adapter != null) {
+                        adapter.replaceAll(pins)
+                    } else {
+                        observableList.clear()
+                        pins.forEach { observableList.add(TaskBarItem(it.a(), true)) }
+                        TaskBarDB.c(observableList)
+                    }
                 }
-                mainActivity.t0 = TaskBarAdapter(context, observableList)
+                val adapter = TaskBarAdapter(context, observableList)
+                createdAdapter = adapter
+                mainActivity.t0 = adapter
                 mainActivity.runOnUiThread(l(holder, 1))
             }
         }
