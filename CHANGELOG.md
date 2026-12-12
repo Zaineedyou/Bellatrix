@@ -9,6 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.21] - 2026-12-12
+
+### Fixed
+- Guest screen sharing still showed black to viewers: the virtual display was created with `AUTO_MIRROR`, which ignores the requested size and mirrors at panel size into an encoder surface configured smaller, so the hardware encoder received mismatched frames. The display is now created at exactly the encoder's size (flag 0), so the system scales the mirror into it.
+
 ## [3.4.20] - 2026-12-12
 
 ### Fixed
