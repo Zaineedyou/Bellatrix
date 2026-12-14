@@ -65,7 +65,6 @@ class UILinuxWindow : UIFragment() {
     private lateinit var keyBar: KeyBarView
     private lateinit var keyBarContainer: FrameLayout
 
-    private var bridgeSetByMe = false
     private var keyboardHeight = 0
 
     /** `exit` destroys the Wayland toplevel without calling our close button. */
@@ -224,10 +223,8 @@ class UILinuxWindow : UIFragment() {
         if (!this::backend.isInitialized) return
         toplevel?.let(backend.wm::focus)
         backend.keyboard.picker = imagePicker
-        if (!bridgeSetByMe) {
-            KeyBarView.KeyboardBridgeHolder.bridge = backend.keyboard
-            bridgeSetByMe = true
-        }
+        // The key bar sends keys through the bridge of the window in front; see KeyBarView.KeyboardBridgeHolder.
+        KeyBarView.KeyboardBridgeHolder.attach(backend.keyboard)
         relayout()
     }
 
@@ -296,15 +293,9 @@ class UILinuxWindow : UIFragment() {
         }
     }
 
+    /** The key bar lets go of this window's bridge: the window under it, if any, takes over. */
     private fun releaseBridge() {
-        if (
-            bridgeSetByMe &&
-            this::backend.isInitialized &&
-            KeyBarView.KeyboardBridgeHolder.bridge === backend.keyboard
-        ) {
-            KeyBarView.KeyboardBridgeHolder.bridge = null
-        }
-        bridgeSetByMe = false
+        if (this::backend.isInitialized) KeyBarView.KeyboardBridgeHolder.detach(backend.keyboard)
     }
 
     /** Where the window was before it was maximised: x, y, width, height. */

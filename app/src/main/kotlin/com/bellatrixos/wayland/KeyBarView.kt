@@ -36,10 +36,29 @@ class KeyBarView(
 ) : View(context, attrs) {
     private val bridge get() = KeyboardBridgeHolder.bridge
 
-    /** Set by LinuxWindowActivity once the runtime is available. */
+    /**
+     * The bridges of the windows showing a key bar, oldest first: the last one put in is the window in
+     * front, and the one [bridge] reads. A window leaves by taking its own out, so the window under it
+     * gets its bar back; clearing the whole holder on any window's release left every other window's
+     * bar drawn but deaf, doing nothing until some window put a bridge in again. Main thread only.
+     */
     object KeyboardBridgeHolder {
-        @Volatile
-        var bridge: KeyboardViewBridge? = null
+        private val live = ArrayList<KeyboardViewBridge>()
+
+        /** The bridge the bar sends its keys to, or null while no window showing a bar is in front. */
+        val bridge: KeyboardViewBridge?
+            get() = live.lastOrNull()
+
+        /** [b]'s window is in front: keys go to it until it takes the bridge out again. */
+        fun attach(b: KeyboardViewBridge) {
+            live.remove(b)
+            live.add(b)
+        }
+
+        /** [b]'s window went away or behind another: the bridge put in before it, if any, takes over. */
+        fun detach(b: KeyboardViewBridge) {
+            live.remove(b)
+        }
     }
 
     private val rows =
@@ -214,7 +233,10 @@ class KeyBarView(
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
-        val bridge = bridge ?: return false
+        // A bar whose window took its bridge out (it went away while the bar was still drawn) has
+        // nothing to type into. The keys still light up and take the touch, so a press neither feels
+        // dead nor falls through to the window under the bar; it just sends nothing.
+        val bridge = bridge
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
                 val col = (event.x / (width.toFloat() / rows[0].size)).toInt().coerceIn(0, rows[0].size - 1)
@@ -228,11 +250,12 @@ class KeyBarView(
                 if (key.images || key.latch != null) {
                     handler.postDelayed(longPress, 400L)
                 } else if (key.repeats) {
-                    bridge.press(key.combo ?: return true)
+                    val combo = key.combo ?: return true
+                    bridge?.press(combo)
                     handler.postDelayed(repeat, 400L)
                 } else {
-                    bridge.flush()
-                    key.combo?.let(bridge::press)
+                    bridge?.flush()
+                    key.combo?.let { combo -> bridge?.press(combo) }
                 }
                 invalidate()
                 return true
@@ -246,8 +269,8 @@ class KeyBarView(
                 handler.removeCallbacks(longPress)
                 if (event.actionMasked == MotionEvent.ACTION_UP && !longPressed) {
                     when {
-                        key.images -> bridge.pickImages()
-                        key.latch != null -> bridge.latch(key.latch)
+                        key.images -> bridge?.pickImages()
+                        key.latch != null -> bridge?.latch(key.latch)
                         else -> Unit
                     }
                 }

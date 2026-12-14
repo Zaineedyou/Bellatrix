@@ -9,6 +9,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+### Fixed
+- The key bar over the soft keyboard sometimes took no presses at all, typically once another Linux window had been closed or hidden: every window's bar read one shared keyboard bridge, and a window going away cleared it for all of them, so the windows still open kept drawing keys that highlighted nothing and typed nothing until some other window put a bridge back (opening a terminal was the usual way out). Each window now puts its own bridge in and takes only that one out, so the window under it keeps its keys; a bar left with nothing behind it still lights up and takes the touch instead of letting a press click through into the window below.
+
 ## [3.4.24] - 2026-12-12
 
 ### Fixed
