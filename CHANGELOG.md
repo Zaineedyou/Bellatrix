@@ -9,6 +9,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.26] - 2026-12-19
+
+### Fixed
+- Physical keyboard letters and digits did not reach the built-in Terminal or Coding Agents (Claude Code) windows: ordinary keys went to the activity's view hierarchy, and a Linux window's key listener only receives them while its own root view holds Android's focus, which the home screen keeps. Only Ctrl+letter combos arrived, through the shortcut callback. Keys now go to the Linux window in front (or the active terminal tile on home) unless one of the launcher's own text fields has them, and Meta shortcuts, Back, volume and gamepad keys stay as they were.
+- Tapping a terminal window did not bring up the soft keyboard or its key bar: the tap only counted on the row of the client's text cursor, but the client reports where that cursor is only after it receives the keyboard focus the tap was meant to give it. A tap anywhere in a terminal now raises the keyboard (and a non-terminal client that has text input on but reports no cursor does too), and the keyboard request is asked again once if Android drops the first one made in the same frame as the tap.
+
 ## [3.4.25] - 2026-12-14
 
 ### Fixed
