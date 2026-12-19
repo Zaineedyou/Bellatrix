@@ -1377,9 +1377,56 @@ class MainActivity : AppCompatActivity(), MainActivityIn, OnVolumeChangeListener
         if (GlobalKeys.dispatch(event)) return true
         val down = event.action == KeyEvent.ACTION_DOWN
         if (down) keyPressed(window.decorView)
+        if (guestKey(event)) return true
         if (down && movesFocus(event.keyCode) && keysStartAgain(window.decorView)) return true
         if (down && event.isPrintingKey && !keysFocused(window.decorView)) keysStartAgain(window.decorView)
         return super.dispatchKeyEvent(event) || escapeAsBack(event)
+    }
+
+    /**
+     * Keys typed while a Linux window is in front go to its guest. A window's own key listener only sees them
+     * once its root view holds Android's focus, and home keeps that, so a hardware keyboard's letters and digits
+     * never reached the terminal (only Ctrl combos did, through [onKeyShortcut]). A text field of the launcher's
+     * own in front keeps its keys, and the bridge still declines Back, volume and gamepad keys.
+     *
+     * A terminal tile on home is the same case: its foot has the keyboard, but nothing there listens for Android
+     * key events.
+     */
+    private fun guestKey(event: KeyEvent): Boolean {
+        val runtime = (application as? App)?.runtime ?: return false
+        val fragment = Windows.f4882e
+        if (fragment is com.bellatrixos.linux.UILinuxWindow) {
+            if (!fragment.isVisible || !fragment.f0()) return false
+            if (otherFieldHasKeys(fragment)) return false
+            return fragment.keyToGuest(event)
+        }
+        if (fragment == null && runtime.terminals.active != null) return runtime.keyboard.handle(event)
+        return false
+    }
+
+    /**
+     * Whether something outside [fragment] has the keys and takes text: the start menu's search, a drawer's box.
+     * Compose's fields (the prompt bar, the drawer's search on home) share one Android view, so while the soft
+     * keyboard is up for one of them, the keys stay there.
+     */
+    private fun otherFieldHasKeys(fragment: com.bellatrixos.linux.UILinuxWindow): Boolean {
+        val focus = currentFocus ?: return false
+        if (insideView(fragment.view, focus)) return false
+        if (focus is EditText || focus.onCheckIsTextEditor()) return true
+        return ViewCompat.getRootWindowInsets(window.decorView)?.isVisible(WindowInsetsCompat.Type.ime()) == true
+    }
+
+    /** Whether [child] is [root] or inside it. */
+    private fun insideView(
+        root: View?,
+        child: View?,
+    ): Boolean {
+        var v: View? = child
+        while (v != null) {
+            if (v === root) return true
+            v = v.parent as? View
+        }
+        return false
     }
 
     override fun onKeyShortcut(i2: Int, keyEvent: KeyEvent): Boolean {

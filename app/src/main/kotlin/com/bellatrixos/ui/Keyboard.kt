@@ -430,10 +430,24 @@ class KeyboardSink(
         requestFocus()
         imm.restartInput(this)
         imm.showSoftInput(this, InputMethodManager.SHOW_IMPLICIT)
+        // A request made as the view takes focus, in the same frame as the tap that asked for it, is often
+        // dropped: ask again once it has had a frame, unless the keyboard came up in the meantime.
+        removeCallbacks(askAgain)
+        postDelayed(askAgain, ASK_AGAIN_MS)
     }
+
+    /** [show]'s second ask, for when Android ignored the first one. */
+    private val askAgain =
+        Runnable {
+            if (!softKeyboard || showing) return@Runnable
+            requestFocus()
+            imm().restartInput(this)
+            imm().showSoftInput(this, InputMethodManager.SHOW_IMPLICIT)
+        }
 
     fun hide() {
         if (!softKeyboard) return
+        removeCallbacks(askAgain)
         val imm = imm()
         imm.hideSoftInputFromWindow(windowToken, 0)
         softKeyboard = false
@@ -453,6 +467,9 @@ internal fun terminalInputType(plain: Boolean) =
     }
 
 private val cjkLanguages = setOf("zh", "ja", "ko")
+
+/** How long [KeyboardSink.show] waits before asking Android for the keyboard a second time. */
+private const val ASK_AGAIN_MS = 150L
 
 /** Each modifier's meta state bit with its left and right evdev codes. */
 private val impliedModifiers =

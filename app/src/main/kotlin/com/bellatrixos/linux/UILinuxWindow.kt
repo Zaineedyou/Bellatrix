@@ -268,6 +268,13 @@ class UILinuxWindow : UIFragment() {
         return backend.keyboard.handle(event)
     }
 
+    /**
+     * [event] given to the guest as a key, as this window's own key listener does. The activity routes keys here
+     * while this window is the one in front, since the listener only sees them once its root view holds Android's
+     * focus and home keeps that.
+     */
+    fun keyToGuest(event: KeyEvent): Boolean = if (this::backend.isInitialized) handleKey(event) else false
+
     private fun closeWindow() {
         if (closing) return
         closing = true

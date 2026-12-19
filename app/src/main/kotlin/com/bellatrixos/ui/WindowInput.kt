@@ -84,7 +84,7 @@ private suspend fun PointerInputScope.handlePointer(
                 wm.touchMotion(id, hit.x + d.x, hit.y + d.y)
             }
             wm.touchUp(id)
-            if (tapped && wm.onTextCursorRow(hit)) onCursorTap()
+            if (tapped && wm.showsKeyboard(hit)) onCursorTap()
             continue
         }
 
@@ -114,7 +114,7 @@ private suspend fun PointerInputScope.handlePointer(
                     wm.scrollStop()
                 } else if (!longPressed) {
                     wm.click(hit, BTN_LEFT)
-                    if (wm.onTextCursorRow(hit)) onCursorTap()
+                    if (wm.showsKeyboard(hit)) onCursorTap()
                 }
                 break
             }

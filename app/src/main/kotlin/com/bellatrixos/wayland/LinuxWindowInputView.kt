@@ -167,13 +167,13 @@ class LinuxWindowInputView(
         val h = state.hit
         if (state.touchClient) {
             wm.touchUp(state.id)
-            if (!cancelled && !state.moved && event.eventTime - state.downAt < longPressMs && wm.onTextCursorRow(h)) onCursorTap()
+            if (!cancelled && !state.moved && event.eventTime - state.downAt < longPressMs && wm.showsKeyboard(h)) onCursorTap()
         } else {
             if (state.scrolling) {
                 wm.scrollStop()
             } else if (!cancelled && !state.longPressed) {
                 wm.click(h, BTN_LEFT)
-                if (wm.onTextCursorRow(h)) onCursorTap()
+                if (wm.showsKeyboard(h)) onCursorTap()
             }
         }
     }

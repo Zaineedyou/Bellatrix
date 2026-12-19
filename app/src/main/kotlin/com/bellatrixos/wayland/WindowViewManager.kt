@@ -64,6 +64,13 @@ interface WindowViewManager {
 
     fun onTextCursorRow(hit: SurfaceHit): Boolean
 
+    /**
+     * Whether a tap at [hit] should raise the soft keyboard. [onTextCursorRow] is the strict answer; a terminal
+     * wants the keyboard on any tap in it, and a client that has text input on but hasn't said where its cursor
+     * is wants it too.
+     */
+    fun showsKeyboard(hit: SurfaceHit): Boolean = onTextCursorRow(hit)
+
     fun scrollStop()
 
     fun onPress(

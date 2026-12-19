@@ -186,6 +186,37 @@ class WindowManager : WindowManagerHooks, WindowViewManager {
             hit.y >= y && hit.y < y + height
         }
 
+    /**
+     * Whether a tap at [hit] should raise the soft keyboard.
+     *
+     * A terminal is all text, so any tap in one does: a tap on its prompt is how it gets the keys in the first
+     * place, and the client only says where its cursor is after that, which made the cursor-row test above say no
+     * to the very tap that asked for the keyboard. A client that has text input on but reports no cursor (foot
+     * before it is focused, Electron apps that never report one) wants it too, wherever the tap landed.
+     */
+    override fun showsKeyboard(hit: SurfaceHit) =
+        synchronized(server) {
+            if (isTerminal(server.toplevelOf(hit.surface))) {
+                true
+            } else {
+                val cursor = server.input.textCursor(hit.surface)
+                if (cursor == null) {
+                    server.input.hasEnabledTextInput(hit.surface)
+                } else {
+                    val (_, y, _, height) = cursor
+                    height <= 0 || (hit.y >= y && hit.y < y + height)
+                }
+            }
+        }
+
+    /**
+     * Whether [window] is one of our terminals: foot started by [com.bellatrixos.Runtime.terminal] (a plain
+     * Terminal, a coding agent, an app's own terminal) or a home tile's. They all take a `bellatrix.` app_id,
+     * which GUI apps don't.
+     */
+    private fun isTerminal(window: XdgToplevel?) =
+        window != null && (window.appId == "foot" || window.appId.startsWith("bellatrix."))
+
     override fun scrollStop() = server.postInput { pointerAxisStop() }
 
     /** Closes [window]'s popups, newest first. */
