@@ -9,6 +9,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.27] - 2026-12-19
+
+### Added
+- Deep DevCheck-level Android hardware and telemetry collector (`DeviceInfo.kt`) reading SoC model/architecture/cluster topology/per-policy `cpufreq` and `time_in_state`, EGL/GLES/Vulkan/Adreno GPU stats, memory and ZRAM, storage volumes and `StorageStatsManager`, full battery power/current/voltage/watts/charge/design-capacity/cycle/Doze telemetry, `PowerManager` thermal status/headroom and host thermal zones, `TrafficStats`/Wi-Fi/cellular/interface network details, display modes/HDR/DPI, OS/SELinux/Treble/Widevine DRM, sensors, cameras, audio devices, and media codecs.
+- `bellatrix sysinfo [section]` CLI command returning structured JSON for `all`, `system`, `cpu`, `gpu`, `memory`, `storage`, `battery`, `thermal`, `network`, `display`, `sensors`, `cameras`, `audio`, and `codecs`.
+- Enriched `bellatrix battery` output with live `current`, `currentAvg`, `watts`, `chargeCounter`, `energyCounter`, `designCapacity`, `chargeTime`, `maxCurrent`, `maxVoltage`, `scale`, `present`, `doze`, and `interactive` while preserving all existing fields.
+- Live guest `/sys/class/{power_supply,thermal,hwmon,net,kgsl}` trees and `/run/user/0/bellatrix/{sysinfo.json,net_dev}` snapshots maintained by `ProcShim` while active.
+
+### Improved
+- `ProcShim` now drives `/proc/stat` monotonically from real per-policy `cpufreq/stats/time_in_state` deltas (with `ownCpuTicks()` fallback), computes real 1m/5m/15m EWMA `/proc/loadavg` and task counts, reflects deep sleep in `/proc/uptime`, populates `/proc/vmstat` from live `/proc/meminfo`, and binds a `TrafficStats`-backed `/proc/net/dev` when SELinux hides the host file.
+
 ## [3.4.26] - 2026-12-19
 
 ### Fixed

@@ -24,7 +24,14 @@ usage: bellatrix location       {lat, lon, accuracy (metres), time}, approximate
                                   conversation, oneBud, earDetection [on|off];
                                   adaptiveLevel <0-100>
        bellatrix battery        {level, charging, status, plugged, saver,
-                                  temp, voltage, health, technology, cycles}
+                                  temp, voltage, health, technology, cycles,
+                                  current, currentAvg, watts, chargeCounter,
+                                  energyCounter, designCapacity, chargeTime,
+                                  maxCurrent, maxVoltage, present, doze, interactive}
+       bellatrix sysinfo [sec]  deep hardware/system info as JSON (DevCheck-level);
+                                  sec: all, system, cpu, gpu, memory, storage,
+                                  battery, thermal, network, display, sensors,
+                                  cameras, audio, codecs
        bellatrix notify <title> [text]
                                   a notification on the phone (tapped, it opens
                                   the home screen); prints nothing
@@ -118,6 +125,7 @@ set -- "$cmd" ${words[@]+"${words[@]}"}
 case $1 in
   location | battery | version | folders | apps) [ $# -eq 1 ] || usage ;;
   ls) [ $# -le 2 ] || usage ;;
+  sysinfo) [ $# -le 2 ] || usage ;;
   calendar) [ $# -le 2 ] || usage ;;
   airpods) [ $# -le 3 ] || usage ;;
   notify)

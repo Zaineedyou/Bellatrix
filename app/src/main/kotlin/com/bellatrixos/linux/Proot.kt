@@ -52,8 +52,14 @@ class Proot(
     /** A listable stand-in for /sys. */
     private val sysDir = File(filesDir, "sys")
 
-    /** Stand-ins for /proc files Android hides from apps. */
-    val procShim = ProcShim(File(filesDir, "proc"))
+    /** Deep Android hardware and telemetry collector shared by [procShim] and `bellatrix sysinfo`. */
+    @Volatile
+    var gpuStateProvider: (() -> Map<String, com.bellatrixos.widgets.lang.Value>)? = null
+
+    val deviceInfo by lazy { DeviceInfo(context) { gpuStateProvider?.invoke() ?: emptyMap() } }
+
+    /** Stand-ins for /proc files Android hides from apps, plus live /sys/class trees and sysinfo.json. */
+    val procShim by lazy { ProcShim(File(filesDir, "proc"), sysDir, runtimeDir, deviceInfo) }
 
     /** How guest apps render OpenGL and Vulkan: in software, or on the GPU once [Gpu] turns it on. */
     @Volatile
@@ -185,7 +191,7 @@ class Proot(
             }
             installManagedFiles()
         }
-        for (sub in listOf("devices/system/cpu", "class", "block", "bus", "dev", "fs", "kernel")) File(sysDir, sub).mkdirs()
+        for (sub in listOf("devices/system/cpu", "class", "class/power_supply", "class/thermal", "class/hwmon", "class/net", "class/kgsl", "block", "bus", "dev", "fs", "kernel")) File(sysDir, sub).mkdirs()
         File(rootfs, "usr/bin/bwrap").takeIf { it.isFile && it.length() == 0L }?.delete()
         File(filesDir, "bwrap-shim").delete()
     }

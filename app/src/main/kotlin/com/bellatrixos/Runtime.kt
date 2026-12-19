@@ -185,7 +185,18 @@ class Runtime(
 
     /** Messages from the developer, shown on home. */
     val announcements = com.bellatrixos.net.Announcements(context)
-    val gpu = Gpu(context, proot, packages)
+    val gpu = Gpu(context, proot, packages).also { g ->
+        proot.gpuStateProvider = {
+            mapOf(
+                "supported" to com.bellatrixos.widgets.lang.bool(g.supported),
+                "driverLabel" to com.bellatrixos.widgets.lang.Str(g.driverLabel),
+                "wanted" to com.bellatrixos.widgets.lang.bool(g.wanted),
+                "active" to com.bellatrixos.widgets.lang.bool(g.active),
+                "openGlOnCpu" to com.bellatrixos.widgets.lang.bool(g.openGlOnCpu),
+                "device" to (g.device?.let { com.bellatrixos.widgets.lang.Str(it) } ?: com.bellatrixos.widgets.lang.Null),
+            )
+        }
+    }
 
     /** The guest's resolv.conf, on the phone's DNS servers while Linux is up. */
     private val dns = LinuxDns(context, proot.rootfs)

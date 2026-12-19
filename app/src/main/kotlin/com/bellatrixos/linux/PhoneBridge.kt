@@ -16,12 +16,10 @@ import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.google.gson.reflect.TypeToken
 import com.bellatrixos.widgets.lang.Str
-import com.bellatrixos.widgets.runtime.battery
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.Intent
 import android.net.Uri
-import android.os.PowerManager
 import androidx.core.content.FileProvider
 import com.bellatrixos.system.NotifyReply
 import com.bellatrixos.system.postNotification
@@ -117,6 +115,7 @@ class PhoneBridge(
                     "location" -> location()
                     "calendar" -> calendar(args.getOrNull(1))
                     "battery" -> battery()
+                    "sysinfo" -> sysinfo(args.getOrNull(1))
                     "share" -> share(args.drop(1).filter { it.isNotEmpty() })
                     "version" -> Answer.Ok(Obj(mapOf("version" to Str(BuildConfig.VERSION_NAME), "versionCode" to Num(BuildConfig.VERSION_CODE.toDouble()), "commands" to Lst(COMMANDS.map(::Str)))))
                     "notify" -> notify(args.getOrNull(1).orEmpty(), args.getOrNull(2)?.takeIf { it.isNotEmpty() }, args.getOrNull(3) == "reply")
@@ -179,12 +178,18 @@ class PhoneBridge(
         }
     }
 
-    /** android.battery's fields, and whether the phone is saving power. */
-    private fun battery(): Answer {
-        val saver = context.getSystemService(PowerManager::class.java)?.isPowerSaveMode == true
-        val v = battery(context) as Obj
-        return Answer.Ok(Obj(v.fields + ("saver" to bool(saver))))
-    }
+    /** Enriched android.battery fields + live current/watts/capacity/power state (all legacy fields kept). */
+    private fun battery(): Answer = Answer.Ok(proot.deviceInfo.batteryObj())
+
+    /** Deep DevCheck-level hardware and system info (all sections, or a single named section). */
+    private suspend fun sysinfo(section: String?): Answer =
+        withContext(Dispatchers.IO) {
+            try {
+                Answer.Ok(proot.deviceInfo.query(section))
+            } catch (e: IllegalArgumentException) {
+                Answer.Usage(e.message ?: "sysinfo: invalid section")
+            }
+        }
 
     /**
      * Android's share sheet for [paths], absolute guest paths, as Files shares: the user picks the app. Only files Linux
@@ -409,7 +414,7 @@ class PhoneBridge(
         const val OLD_COMMAND = "phone"
         const val SCRIPT = "$COMMAND.sh"
         /** What this launcher's `bellatrix` answers, for `bellatrix version`. */
-        val COMMANDS = listOf("location", "calendar", "airpods", "battery", "notify", "share", "folders", "apps", "ls", "get", "put", "pick", "version")
+        val COMMANDS = listOf("location", "calendar", "airpods", "battery", "sysinfo", "notify", "share", "folders", "apps", "ls", "get", "put", "pick", "version")
         /** Where Linux sees the file of home's tiles and widgets. */
         const val HOME_LAYOUT = "/root/${HomeStore.GUEST_DIR}/${HomeStore.FILE}"
         const val NOTIFY_CHANNEL = "linux"
