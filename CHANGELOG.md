@@ -9,6 +9,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.29] - 2026-12-25
+
 ### Fixed
 - App drawer search matched letters anywhere in an app's name, so typing "c" listed apps with a "c" in the middle: `rank()`/`strongMatch()` now only match from the start of the name, a word or its initials (substring and out-of-order matches are gone).
 - The app drawer didn't list apps alphabetically in every section: `android.drawer` now hands them over sorted by name, so each kind's section reads A-Z whatever order its source lists in.
