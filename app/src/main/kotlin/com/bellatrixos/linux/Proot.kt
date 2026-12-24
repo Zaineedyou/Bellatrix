@@ -103,8 +103,12 @@ class Proot(
             GUEST_HOME + "/.local/share/bellatrix/themes" to File(filesDir, "bellatrix-themes"),
         )
 
+    /** The app's whole data dir, bound at its real path so the guest sees everything filesDir holds. */
+    private val appDataDir = filesDir.parentFile ?: filesDir
+
     private val fixedBinds =
-        listOf("/tmp" to tmpDir, "/dev/shm" to tmpDir, GUEST_RUNTIME_DIR to runtimeDir) + dataBinds
+        listOf("/tmp" to tmpDir, "/dev/shm" to tmpDir, GUEST_RUNTIME_DIR to runtimeDir) + dataBinds +
+            listOf(GUEST_APP_DATA to appDataDir)
 
     /** Whether Android's shared storage can be bound into the guest whole. */
     fun storageAccess(): Boolean {
@@ -155,10 +159,12 @@ class Proot(
 
     /** The guest path of a host file, the reverse of [hostFile]. */
     fun guestPath(host: File): String? {
+        // The rootfs sits inside the app-data bind, so it must win over the binds.
+        if (host.startsWith(rootfs)) return "/" + host.relativeTo(rootfs).path
         for ((guest, dir) in binds) {
             if (host.startsWith(dir)) return (guest + "/" + host.relativeTo(dir).path).trimEnd('/')
         }
-        return if (host.startsWith(rootfs)) "/" + host.relativeTo(rootfs).path else null
+        return null
     }
 
     /**
@@ -175,6 +181,7 @@ class Proot(
             host.mkdirs()
             if (rootfs.isDirectory) File(rootfs, guest.removePrefix("/")).mkdirs()
         }
+        if (rootfs.isDirectory) File(rootfs, GUEST_APP_DATA.removePrefix("/")).mkdirs()
         // /sdcard must exist in / even without full storage access; Android 10 has no scoped path at all.
         if (rootfs.isDirectory) storageMount.let { if (PhoneStorage.supported()) it.mkdirs() else it.delete() }
         if (rootfs.isDirectory && storageAccess()) {
@@ -321,6 +328,7 @@ class Proot(
         const val GUEST_RUNTIME_DIR = "/run/user/0"
         const val GUEST_SDCARD = "/sdcard"
         const val GUEST_STORAGE = "/storage"
+        const val GUEST_APP_DATA = "/data/data/com.bellatrixos"
 
         private const val PRIMARY_STORAGE = "/storage/emulated/0"
         private const val STORAGE_ROOT = "/storage"
