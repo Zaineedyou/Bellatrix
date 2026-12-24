@@ -185,15 +185,16 @@ internal val AppHit.profileKind: String?
         }
 
 /**
- * The long-press menu's entries, as the words `appAction(word, key)` takes: pin to home, open in a window, for owl
- * apps editing and removing, for Android apps their info and uninstall, and for shortcuts removing them.
+ * The long-press menu's entries, as the words `appAction(word, key)` takes: pin to home, open in a window for the
+ * kinds Bellatrix windows itself, for owl apps editing and removing, for Android apps their info and uninstall, and
+ * for shortcuts removing them. Android apps get no window entry: it was a system freeform window.
  */
 internal fun AppHit.actionWords(): List<String> =
     when (this) {
         is AppHit.Linux -> listOf("pin", "window")
         is AppHit.Owl -> listOf("pin", "window", "edit", "remove")
-        is AppHit.Android -> listOfNotNull("pin", "window", "info", if (app.system) null else "uninstall")
-        is AppHit.Shortcut -> listOf("pin", "window", "remove")
+        is AppHit.Android -> listOfNotNull("pin", "info", if (app.system) null else "uninstall")
+        is AppHit.Shortcut -> listOf("pin", "remove")
     }
 
 private val ACTION_LABELS =

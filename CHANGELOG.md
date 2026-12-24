@@ -13,6 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 - App drawer search matched letters anywhere in an app's name, so typing "c" listed apps with a "c" in the middle: `rank()`/`strongMatch()` now only match from the start of the name, a word or its initials (substring and out-of-order matches are gone).
 - The app drawer didn't list apps alphabetically in every section: `android.drawer` now hands them over sorted by name, so each kind's section reads A-Z whatever order its source lists in.
 - Android apps could vanish from the drawer and stay gone until the next package change: a failed `LauncherApps` listing (a transient binder error) emptied that profile's apps and pinned shortcuts; both now keep what they showed until a listing succeeds.
+- The drawer's "open in window" action on Android apps and shortcuts launched a system freeform window; the entry is gone for them now — `window` is only offered for owl and Linux apps, which open in Bellatrix's own window layer.
 
 ## [3.4.28] - 2026-12-24
 
