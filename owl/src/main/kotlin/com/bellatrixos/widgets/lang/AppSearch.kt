@@ -11,8 +11,6 @@ private const val EXACT = 600
 private const val PREFIX = 500
 private const val WORD_PREFIX = 400
 private const val INITIALS = 300
-private const val SUBSTRING = 200
-private const val SUBSEQUENCE = 100
 
 /** Combining marks left behind by NFD, so "Café" and "cafe" compare equal. */
 private val MARKS = Regex("\\p{M}+")
@@ -84,8 +82,6 @@ private fun score(
     return when {
         queryWords.isNotEmpty() && queryWords.all { w -> nameWords.any { it.startsWith(w) } } -> WORD_PREFIX
         queryWords.size == 1 && q.length >= 2 && nameWords.size > 1 && initialsStart(nameWords, q) -> INITIALS
-        q in n -> SUBSTRING
-        queryWords.size == 1 && isSubsequence(q, n) -> SUBSEQUENCE
         else -> 0
     }
 }
@@ -98,15 +94,6 @@ private fun initialsStart(
     if (q.length > nameWords.size) return false
     for (i in q.indices) if (nameWords[i][0] != q[i]) return false
     return true
-}
-
-private fun isSubsequence(
-    needle: String,
-    hay: String,
-): Boolean {
-    var i = 0
-    for (c in hay) if (i < needle.length && c == needle[i]) i++
-    return i == needle.length
 }
 
 /**

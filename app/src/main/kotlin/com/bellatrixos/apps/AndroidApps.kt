@@ -640,11 +640,14 @@ class AndroidAppCatalog(
                                     if (profile != null && !clone) works += profile
                                     // A paused profile's shortcuts can't be listed; they stay, dimmed like its apps, and opening one resumes it.
                                     if (canList) made += if (profile != null && profile in paused) listed.filter { it.profile == profile }.map { null to it } else pinnedShortcuts(user, profile, clone)
+                                    // A failed listing keeps the apps it showed, like a paused profile's are kept: a
+                                    // transient binder error mustn't empty the drawer until the next package change.
                                     runCatching { launcherApps.getActivityList(null, user) }
                                         .onFailure { Log.w(TAG, "cannot list apps in $user", it) }
-                                        .getOrDefault(emptyList())
-                                        .filter { it.componentName.packageName != context.packageName }
-                                        .map { it to AndroidApp(it.label.toString(), it.componentName, user, profile, it.applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM != 0, clone = clone) }
+                                        .getOrNull()
+                                        ?.filter { it.componentName.packageName != context.packageName }
+                                        ?.map { it to AndroidApp(it.label.toString(), it.componentName, user, profile, it.applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM != 0, clone = clone) }
+                                        ?: apps.filter { it.user == user }.map { null to it }
                                 }
                                 // The same app in two profiles: the owner's one first.
                                 .sortedWith(compareBy({ it.second.label.lowercase() }, { it.second.profile != null }))
@@ -680,7 +683,7 @@ class AndroidAppCatalog(
                 val first = iconsFirst()
                 for ((info, app) in infos.sortedBy { it.second.key !in first }) {
                     if (app.key !in icons || drawnWith[app.key] != wanted || app.key !in drawnWith) {
-                        loadIcon(app.key, app.profile, app.clone, drawn = { drawnWith[app.key] = wanted }) { iconPack?.drawable(app.component, dpi) ?: info.getIcon(0) }
+                        loadIcon(app.key, app.profile, app.clone, drawn = { drawnWith[app.key] = wanted }) { iconPack?.drawable(app.component, dpi) ?: info?.getIcon(0) ?: context.packageManager.getActivityIcon(app.component) }
                     }
                 }
                 // Apps change a shortcut's icon without an update, so these are drawn again each time; there are only a few.
@@ -716,23 +719,28 @@ class AndroidAppCatalog(
             val gone = icons.keys.filterTo(HashSet()) { it.startsWith("$packageName/#") && it !in present }
             icons.keys.removeAll(gone)
             masks.keys.removeAll(gone)
-            for ((info, shortcut) in made) loadIcon(shortcut.key, shortcut.profile, shortcut.clone) { launcherApps.getShortcutIconDrawable(info, context.resources.displayMetrics.densityDpi) }
+            for ((info, shortcut) in made) {
+                if (info != null) loadIcon(shortcut.key, shortcut.profile, shortcut.clone) { launcherApps.getShortcutIconDrawable(info, context.resources.displayMetrics.densityDpi) }
+            }
         }
     }
 
-    /** The shortcuts pinned here in [user]'s profile, or only [packageName]'s; ones their app turned off (a chat that's gone) can't be opened, so they're left out. */
+    /** The shortcuts pinned here in [user]'s profile, or only [packageName]'s; ones their app turned off (a chat that's gone) can't be opened, so they're left out. A failed listing keeps the ones it showed. */
     private fun pinnedShortcuts(
         user: UserHandle,
         profile: Long?,
         clone: Boolean,
         packageName: String? = null,
-    ): List<Pair<ShortcutInfo, AndroidShortcut>> =
-        runCatching { launcherApps.getShortcuts(ShortcutQuery().setPackage(packageName).setQueryFlags(ShortcutQuery.FLAG_MATCH_PINNED), user) }
-            .onFailure { Log.w(TAG, "cannot list shortcuts in $user", it) }
-            .getOrNull()
-            .orEmpty()
+    ): List<Pair<ShortcutInfo?, AndroidShortcut>> {
+        val infos =
+            runCatching { launcherApps.getShortcuts(ShortcutQuery().setPackage(packageName).setQueryFlags(ShortcutQuery.FLAG_MATCH_PINNED), user) }
+                .onFailure { Log.w(TAG, "cannot list shortcuts in $user", it) }
+                .getOrNull()
+                ?: return shortcuts.filter { it.user == user && (packageName == null || it.ref.packageName == packageName) }.map { null to it }
+        return infos
             .filter { it.isEnabled }
             .map { it to AndroidShortcut(shortcutLabel(it), ShortcutRef(it.`package`, it.id), user, profile, clone) }
+    }
 
     /** Draws [key]'s icon off the main thread; both styles up front so switching is instant, and masks are 1 byte per pixel. */
     private fun CoroutineScope.loadIcon(

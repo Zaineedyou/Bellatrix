@@ -549,10 +549,12 @@ class WidgetServices(
      */
     private fun drawer(): Value {
         val apps = runtime.androidApps
+        // Alphabetical, so every section the drawer groups them into reads A-Z whatever order each source lists in.
         val hits =
-            runtime.widgets.apps().map { AppHit.Owl(it) } + runtime.linuxApps.apps.filter { !it.id.startsWith("agent-") }.map { AppHit.Linux(it) } +
+            (runtime.widgets.apps().map { AppHit.Owl(it) } + runtime.linuxApps.apps.filter { !it.id.startsWith("agent-") }.map { AppHit.Linux(it) } +
                 apps.shortcuts.filter { !it.work }.map { AppHit.Shortcut(it) } + apps.apps.filter { !it.work }.map { AppHit.Android(it) } +
-                apps.shortcuts.filter { it.work }.map { AppHit.Shortcut(it) } + apps.apps.filter { it.work }.map { AppHit.Android(it) }
+                apps.shortcuts.filter { it.work }.map { AppHit.Shortcut(it) } + apps.apps.filter { it.work }.map { AppHit.Android(it) })
+                .sortedBy { it.label.lowercase() }
         val list =
             hits.take(Builtins.MAX_LIST).map { hit ->
                 val dot = hit.hasDot

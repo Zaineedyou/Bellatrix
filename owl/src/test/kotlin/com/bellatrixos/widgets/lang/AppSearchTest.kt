@@ -32,10 +32,10 @@ class AppSearchTest {
         assertFalse(opensApp("why is the build failing"))
     }
 
-    @Test fun weakMatchesShowButDontOpen() {
-        // A subsequence still lists Firefox, but Enter asks the agent.
-        assertEquals("Firefox", top("ffx")?.first)
-        assertFalse(opensApp("ffx"))
+    @Test fun onlyLeadingMatchesList() {
+        // Letters in the middle or out of order don't match: the query has to start the name, a word or its initials.
+        assertTrue(rankMatches(apps, "ffx", { it }).isEmpty())
+        assertTrue(rankMatches(apps, "fox", { it }).isEmpty())
     }
 
     @Test fun exactBeatsPrefixAndShorterWins() {
@@ -50,9 +50,9 @@ class AppSearchTest {
     }
 
     @Test fun boostNeverCrossesTiers() {
-        // "co" starts a word of both Code apps but is only a subsequence of Calculator.
-        val ranked = rankMatches(apps, "co", { it }, boost = { if (it == "Calculator") 99 else 0 })
-        assertEquals("Calculator", ranked.last().first)
+        // "code" starts "Code Editor" but only a word of the Code apps: the boost can't lift them over it.
+        val ranked = rankMatches(apps + "Code Editor", "code", { it }, boost = { if (it == "Claude Code") 99 else 0 })
+        assertEquals("Code Editor", ranked.first().first)
     }
 
     @Test fun aliasFindsWorkCopy() {
