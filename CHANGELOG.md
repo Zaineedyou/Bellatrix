@@ -9,6 +9,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.28] - 2026-12-24
+
 ### Added
 - The app's whole data directory is now visible inside the guest at its real path `/data/data/com.bellatrixos`, bound in `Proot` next to the existing per-directory binds, so agents and scripts can browse and clean everything under it (the rootfs, launcher data, fonts, caches, legacy leftovers) instead of only the individually bound folders.
 
