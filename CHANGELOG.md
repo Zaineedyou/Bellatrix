@@ -9,6 +9,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.32] - 2026-12-25
+
+### Added
+- **Settings > Personalize > Colors** "Choose your mode" gains a **Custom** option (`ColorMode`): Light, Dark and System keep the fixed Bellatrix palette, while Custom paints surfaces with the picked accent color and derives light/dark from its luminance. A saved accent color migrates to Custom once.
+- New **Settings > About** page (`UIAboutProject`) listing in app navigation, with `strings_about` translations in every locale.
+
 ## [3.4.31] - 2026-12-25
 
 ### Added
