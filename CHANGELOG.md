@@ -9,6 +9,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.30] - 2026-12-25
+
 ### Fixed
 - Native Start Menu and taskbar app search still matched substrings anywhere in an app's name (so typing `z` listed apps like `Dhizuku` and `Shizuku`): `StartMenuAdapter` and `SearchAppAdapter` now match apps only from the start of the displayed name.
 - Removed remaining Freeform options from the Start Menu filter dropdown (`i.kt`, `startmenu/a.kt`, `StartMenuAdapter`, `ui_context_menu.xml`), Multitasking settings (`settings_multitasking.xml`, `UIMultitasking`), and home-tile window actions for Android apps/shortcuts (`Home.kt`, `Runtime.kt`). Existing installs with saved Freeform filter mode (`2`) automatically fall back to `All`.
