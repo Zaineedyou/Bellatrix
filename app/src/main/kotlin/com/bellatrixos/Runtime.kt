@@ -878,7 +878,7 @@ class Runtime(
         shortcut.owl?.let(::openOwlApp)
     }
 
-    /** The home tile's "open in window" action, for the same kinds a drawer long-press offers. */
+    /** The home tile's "open in window" action, for owl and Linux apps in Bellatrix's own window layer. */
     fun openInWindow(shortcut: Shortcut) {
         shortcut.linux?.let { pinned ->
             launch(linuxApps.apps.firstOrNull { it.id == pinned.id } ?: pinned)
@@ -888,11 +888,6 @@ class Runtime(
             openOwlAppInWindow(it)
             return
         }
-        shortcut.component?.let { c ->
-            androidApps.pinned(c, shortcut.profile)?.let { androidApps.openInWindow(it) } ?: androidApps.openInWindow(c, shortcut.profile)
-            return
-        }
-        shortcut.androidShortcut?.let { androidApps.openInWindow(it, shortcut.profile) }
     }
 
     fun launch(app: LinuxApp) {

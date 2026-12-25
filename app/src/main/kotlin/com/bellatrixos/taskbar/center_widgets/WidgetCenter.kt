@@ -31,6 +31,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bellatrixos.App
 import com.bellatrixos.R
 import com.bellatrixos.database.SharedPrefs
+import com.bellatrixos.theme.AccentTheme
 import com.bellatrixos.linux.Agent
 import com.bellatrixos.taskbar.center_widgets.callbacks.WidgetBindCallback
 import com.bellatrixos.taskbar.center_widgets.picker.WidgetPickerAdapter
@@ -104,9 +105,11 @@ class WidgetCenter(
         f4821e = root.findViewById(R.id.ACBlur)
         root.setPadding(InsetManager.c, InsetManager.f4864a, InsetManager.f4865d, Windows.f4880a + InsetManager.b)
         f4820d = InsetManager.c
-        if (SharedPrefs.b()) {
-            c.backgroundTintList = ColorStateList.valueOf(Global.c)
-        }
+        AccentTheme.applyPopup(
+            c,
+            bgRes = R.drawable.app_startmenu_dialog_bg,
+            fgRes = R.drawable.app_startmenu_dialog_border,
+        )
         s = AppWidgetManager.getInstance(b.applicationContext)
         if (WidgetsDB.f4829a == null) {
             WidgetsDB.f4829a = b.getSharedPreferences("WidgetPrefs", 0)

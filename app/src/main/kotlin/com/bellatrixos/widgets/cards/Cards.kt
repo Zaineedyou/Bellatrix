@@ -23,6 +23,7 @@ import android.widget.TextView
 import androidx.appcompat.widget.SwitchCompat
 import androidx.core.content.ContextCompat
 import com.bellatrixos.R
+import com.bellatrixos.theme.AccentTheme
 import com.bellatrixos.widgets.UISpinnerAdapter
 
 /** Kartu pengaturan dasar. Layout asli masih dipakai supaya tampilan tidak berubah. */
@@ -64,6 +65,7 @@ open class UISettingsCard @JvmOverloads constructor(c: Context, a: AttributeSet?
         } finally {
             array.recycle()
         }
+        AccentTheme.applyCard(findViewById<View>(R.id.btn_ui_card))
     }
 
     /** Sembunyikan subtitle dan pusatkan judul. */
@@ -144,6 +146,7 @@ class UISettingsCardCollapse @JvmOverloads constructor(c: Context, a: AttributeS
         } finally {
             array.recycle()
         }
+        AccentTheme.applyCard(u)
         v.visibility = View.GONE
         w.rotation = 0.0f
         fieldsReady = true
@@ -278,6 +281,7 @@ class UISettingsCardProgressBar @JvmOverloads constructor(c: Context, a: Attribu
         } finally {
             array.recycle()
         }
+        AccentTheme.applyCard(findViewById<View>(R.id.btn_ui_card))
     }
 
     fun setImage(i2: Int) {
@@ -355,6 +359,7 @@ class UISettingsCardSeekBar @JvmOverloads constructor(c: Context, a: AttributeSe
         } finally {
             array.recycle()
         }
+        AccentTheme.applyCard(findViewById<View>(R.id.btn_ui_card))
     }
 
     fun setImage(i2: Int) {
@@ -444,6 +449,7 @@ class UISettingsCardSpinner @JvmOverloads constructor(c: Context, a: AttributeSe
         } finally {
             array.recycle()
         }
+        AccentTheme.applyCard(u)
     }
 
     fun getSelectedPosition(): Int = v.selectedItemPosition
@@ -545,6 +551,7 @@ class UISettingsCardSpinnerCompact @JvmOverloads constructor(c: Context, a: Attr
         } finally {
             array.recycle()
         }
+        AccentTheme.applyCard(u)
     }
 
     fun getSelectedPosition(): Int = v.selectedItemPosition
@@ -645,6 +652,7 @@ class UISettingsCardSpinnerText @JvmOverloads constructor(c: Context, a: Attribu
         } finally {
             array.recycle()
         }
+        AccentTheme.applyCard(findViewById<View>(R.id.btn_ui_card))
     }
 
     fun setImage(i2: Int) {
@@ -714,6 +722,7 @@ class UISettingsCardSwitch @JvmOverloads constructor(c: Context, a: AttributeSet
         } finally {
             array.recycle()
         }
+        AccentTheme.applyCard(findViewById<View>(R.id.btn_ui_card))
     }
 
     /** Sembunyikan subtitle dan pusatkan judul. */
@@ -802,6 +811,7 @@ class UISettingsCardSwitchCompact @JvmOverloads constructor(c: Context, a: Attri
         } finally {
             array.recycle()
         }
+        AccentTheme.applyCard(w)
     }
 
     override fun setActivated(z2: Boolean) {

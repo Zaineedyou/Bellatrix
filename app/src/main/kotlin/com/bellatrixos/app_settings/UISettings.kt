@@ -29,6 +29,7 @@ import com.bellatrixos.app_settings.searchbar.SuggestionAdapter
 import com.bellatrixos.app_settings.searchbar.SuggestionItems
 import com.bellatrixos.app_settings.utils.SFragment
 import com.bellatrixos.database.SharedPrefs
+import com.bellatrixos.theme.AccentTheme
 import com.bellatrixos.interfaces.BackPressHandler
 import com.bellatrixos.interfaces.MainActivityIn
 import com.bellatrixos.widgets.BtnRelativeLayout
@@ -492,12 +493,16 @@ class UISettings : UIFragment(), UINavigator.BreadcrumbCallback, BackPressHandle
         if (stub != null) {
             stub.setOnInflateListener { _, inflated ->
                 O0 = inflated.findViewById(R.id.settings_navigation)
+                AccentTheme.applySettingsNav(O0)
                 t0()
             }
             stub.inflate()
         } else {
             O0 = w0?.findViewById(R.id.settings_navigation)
-            if (O0 != null) t0()
+            if (O0 != null) {
+                AccentTheme.applySettingsNav(O0)
+                t0()
+            }
         }
 
         if (bundle == null) {

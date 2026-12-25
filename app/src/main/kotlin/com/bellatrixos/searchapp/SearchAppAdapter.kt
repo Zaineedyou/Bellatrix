@@ -64,7 +64,7 @@ class SearchAppAdapter(@JvmField val z: Context, list: List<*>) :
             val apps = ArrayList<StartMenuItem>()
             if (x != 2) {
                 for (app in B) {
-                    if (app.b().orEmpty().lowercase().contains(query)) apps.add(app)
+                    if (app.b().orEmpty().lowercase(java.util.Locale.ROOT).startsWith(query)) apps.add(app)
                 }
             }
             val settings = ArrayList<SuggestionItem>()

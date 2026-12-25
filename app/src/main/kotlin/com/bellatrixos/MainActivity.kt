@@ -101,6 +101,7 @@ import com.bellatrixos.taskbar.center_widgets.WidgetManager
 import com.bellatrixos.taskbar.center_widgets.callbacks.WidgetBindCallback
 import com.bellatrixos.taskbar.utils.HorizontalDragCallback
 import com.bellatrixos.taskbar.utils.ObservableList
+import com.bellatrixos.theme.AccentTheme
 import com.bellatrixos.ui.BrowserPages
 import com.bellatrixos.ui.WidgetAsks
 import com.bellatrixos.ui.nativeui.GlobalKeys
@@ -1220,6 +1221,12 @@ class MainActivity : AppCompatActivity(), MainActivityIn, OnVolumeChangeListener
         this.I0 = findViewById(R.id.startMenuLayout)
         this.q0 = findViewById(R.id.desktop_icons)
         this.S0 = StartMenuViews(this.L0!!)
+        AccentTheme.applyTaskbar(this.r0)
+        AccentTheme.applyDrawer(
+            this.L0,
+            this.L0?.findViewById(R.id.startMenuSearchBG),
+            this.L0?.findViewById(R.id.startMenuFooter),
+        )
         this.Y0 = findViewById(R.id.startmenu_btn_sort)
         this.d1 = findViewById(R.id.startmenu_btn_type)
         this.O0 = findViewById(R.id.start_menu_progress)
@@ -1739,35 +1746,34 @@ class MainActivity : AppCompatActivity(), MainActivityIn, OnVolumeChangeListener
     }
 
     override fun q0(z: Boolean) {
-        val relativeLayout = this.r0
-        val relativeLayout2 = this.L0
-        val actionCenter = this.e1
-        val dialogMoreIcons = this.g1
-        val widgetCenter = this.f1
-        relativeLayout?.backgroundTintList = if (z) ColorStateList.valueOf(Global.c) else null
-        relativeLayout2?.backgroundTintList = if (z) ColorStateList.valueOf(Global.c) else null
-        if (actionCenter != null) {
-            val i2 = Global.c
-            val frameLayout = actionCenter.f4809h
-            if (frameLayout != null) {
-                frameLayout.backgroundTintList = if (z) ColorStateList.valueOf(i2) else null
-            }
-        }
-        if (dialogMoreIcons != null) {
-            val i3 = Global.c
-            val gridLayout = dialogMoreIcons.b
-            if (gridLayout != null) {
-                gridLayout.backgroundTintList = if (z) ColorStateList.valueOf(i3) else null
-            }
-        }
-        if (widgetCenter != null) {
-            val i4 = Global.c
-            val frameLayout2 = widgetCenter.c
-            if (frameLayout2 != null) {
-                frameLayout2.backgroundTintList = if (z) ColorStateList.valueOf(i4) else null
-            }
-        }
         SharedPrefs.f4755a?.edit()?.putBoolean("start_and_taskbar_has_ui_accent", z)?.apply()
+        Global.c = AccentTheme.tintValue(this)
+        AccentTheme.applyTaskbar(this.r0, z)
+        AccentTheme.applyDrawer(
+            this.L0,
+            this.L0?.findViewById(R.id.startMenuSearchBG),
+            this.L0?.findViewById(R.id.startMenuFooter),
+            z,
+        )
+        AccentTheme.applyPopup(
+            this.e1?.f4809h,
+            z,
+            R.drawable.app_startmenu_dialog_bg,
+            R.drawable.app_startmenu_dialog_border,
+        )
+        AccentTheme.applyPopup(
+            this.g1?.b,
+            z,
+            R.drawable.widget_popup_bg,
+            0,
+        )
+        AccentTheme.applyPopup(
+            this.f1?.c,
+            z,
+            R.drawable.app_startmenu_dialog_bg,
+            R.drawable.app_startmenu_dialog_border,
+        )
+        AccentTheme.applyOpenWindows(this.h0, z)
     }
 
     override fun r(str: String) {

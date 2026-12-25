@@ -14,6 +14,7 @@ import com.bellatrixos.startmenu.StartMenuItem
 import com.bellatrixos.startmenu.StartMenuViews
 import com.bellatrixos.startmenu.listeners.StartMenuBG
 import com.bellatrixos.startmenu.listeners.StartMenuTextWatcher
+import com.bellatrixos.theme.AccentTheme
 import com.bellatrixos.variables.Global
 import com.bellatrixos.wallpaper.models.Bonds
 import com.bellatrixos.windows.drivers.network.NetworkMonitor
@@ -73,9 +74,11 @@ class f(
                             startMenuViews2.f4791d.invalidate()
                         })
                     }
-                    if (SharedPrefs.b()) {
-                        relativeLayout.backgroundTintList = ColorStateList.valueOf(Global.c)
-                    }
+                    AccentTheme.applyDrawer(
+                        relativeLayout,
+                        startMenuViews2.f4796k,
+                        relativeLayout.findViewById(R.id.startMenuFooter),
+                    )
                 } else {
                     val relativeLayout2: RelativeLayout = startMenuViews2.f4790a
                     val startMenuBG = StartMenu.f4780e ?: return

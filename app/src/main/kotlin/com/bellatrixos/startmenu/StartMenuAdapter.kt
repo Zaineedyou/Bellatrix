@@ -54,9 +54,13 @@ class StartMenuAdapter(@JvmField val B: Context, @JvmField val x: MutableList<St
                 f4785a.addAll(candidates)
             } else {
                 val query = constraint.toString().lowercase(Locale.ROOT).trim()
-                for (item in candidates) {
-                    val name = item.b()
-                    if (name != null && name.lowercase(Locale.ROOT).contains(query)) f4785a.add(item)
+                if (query.isEmpty()) {
+                    f4785a.addAll(candidates)
+                } else {
+                    for (item in candidates) {
+                        val name = displayName(item)
+                        if (name.lowercase(Locale.ROOT).startsWith(query)) f4785a.add(item)
+                    }
                 }
                 f4785a.sortWith(startMenuOrderComparator(Global.l))
             }
@@ -92,7 +96,7 @@ class StartMenuAdapter(@JvmField val B: Context, @JvmField val x: MutableList<St
         @JvmField var H: Boolean = false
 
         const val MODE_ALL = 0
-        const val MODE_FREEFORM = 2
+        private const val LEGACY_MODE_FREEFORM = 2
         const val MODE_WORK = 3
 
         /** App types live in the drawer drop-down, not as category rows inside All. */
@@ -124,7 +128,6 @@ class StartMenuAdapter(@JvmField val B: Context, @JvmField val x: MutableList<St
                 FILTER_CODING_AGENTS -> R.string.start_filter_coding_agents
                 FILTER_LINUX -> R.string.start_filter_linux
                 MODE_WORK -> R.string.st_menu_apps_order_work
-                MODE_FREEFORM -> R.string.st_menu_apps_order_freeform
                 else -> R.string.st_menu_apps_order_all
             }
 
@@ -169,11 +172,10 @@ class StartMenuAdapter(@JvmField val B: Context, @JvmField val x: MutableList<St
             H = (userManager?.userProfiles?.size ?: 0) > 1
         } catch (_: RuntimeException) {
         }
-        // Mode 2 hid every APK; mode 3 shows ONLY work-profile apps and hides all
-        // built-ins when there is no second profile. Collapse both to "all apps".
-        val validViews = setOf(MODE_ALL, MODE_FREEFORM, MODE_WORK, FILTER_BELLATRIX, FILTER_ANDROID, FILTER_LINUX)
+        // Collapse legacy Freeform (2), removed coding-agent filter, and Work when no second profile exists.
+        val validViews = setOf(MODE_ALL, MODE_WORK, FILTER_BELLATRIX, FILTER_ANDROID, FILTER_LINUX)
         val effectiveView = when {
-            savedView == MODE_FREEFORM -> MODE_ALL
+            savedView == LEGACY_MODE_FREEFORM -> MODE_ALL
             savedView == MODE_WORK && !H -> MODE_ALL
             savedView == FILTER_CODING_AGENTS -> MODE_ALL
             savedView !in validViews -> MODE_ALL
@@ -364,13 +366,16 @@ class StartMenuAdapter(@JvmField val B: Context, @JvmField val x: MutableList<St
             if (component != null) IconEngine.b(B).c(component, callback) else IconEngine.b(B).c(key, callback)
         }
         // Nama asli APK sudah ada di item.b(); AppsDatabase.a() hanya untuk tag window internal (UI...).
+        holder.v?.text = displayName(item)
+    }
+
+    private fun displayName(item: StartMenuItem): String {
         val packageName = item.c().orEmpty()
-        holder.v?.text =
-            if (AppsDatabase.b.containsKey(packageName)) {
-                AppsDatabase.a(packageName)
-            } else {
-                item.b()?.takeIf { it.isNotBlank() } ?: AppsDatabase.a(packageName)
-            }
+        return if (AppsDatabase.b.containsKey(packageName)) {
+            AppsDatabase.a(packageName)
+        } else {
+            item.b()?.takeIf { it.isNotBlank() } ?: AppsDatabase.a(packageName)
+        }
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {

@@ -653,6 +653,7 @@ class FloatingLayout @JvmOverloads constructor(c: Context, a: AttributeSet? = nu
     @JvmField var C: OnAppFocusListener? = null
     @JvmField var D: OnWindowTapListener? = null
     @JvmField val E: Int
+    private var borderColor: Int
     @JvmField val F: Int
     @JvmField val G: Int
     @JvmField val H: android.graphics.drawable.GradientDrawable
@@ -675,15 +676,30 @@ class FloatingLayout @JvmOverloads constructor(c: Context, a: AttributeSet? = nu
         val border = androidx.core.content.ContextCompat.getDrawable(c, com.bellatrixos.R.drawable.app_dialog_border)
         I = (border as? android.graphics.drawable.GradientDrawable)?.mutate() as? android.graphics.drawable.GradientDrawable
             ?: android.graphics.drawable.GradientDrawable().also { it.setColor(0) }
-        H = (background as? android.graphics.drawable.GradientDrawable)
-            ?: (androidx.core.content.ContextCompat.getDrawable(c, com.bellatrixos.R.drawable.app_dialog_bg)
+        H = (background?.mutate() as? android.graphics.drawable.GradientDrawable)
+            ?: (androidx.core.content.ContextCompat.getDrawable(c, com.bellatrixos.R.drawable.app_dialog_bg)?.mutate()
                 as? android.graphics.drawable.GradientDrawable
                 ?: android.graphics.drawable.GradientDrawable()).also { background = it }
+        background = H
         foreground = I
         E = androidx.core.content.ContextCompat.getColor(c, com.bellatrixos.R.color.app_dialog_border_app)
+        borderColor = E
         F = c.resources.getDimensionPixelSize(com.bellatrixos.R.dimen.ui_10dp)
         G = c.resources.getDimensionPixelSize(com.bellatrixos.R.dimen.ui_1dp)
+        com.bellatrixos.theme.AccentTheme.applyWindow(this)
     }
+
+    fun applyThemeColors(fill: Int, border: Int) {
+        H.setColor(fill)
+        borderColor = border
+        if (I.strokeWidthIsActive(this)) {
+            I.setStroke(G, borderColor)
+        }
+        invalidate()
+    }
+
+    private fun android.graphics.drawable.GradientDrawable.strokeWidthIsActive(view: View): Boolean =
+        !(view.resources.configuration.orientation == 1 && H.cornerRadius > 0f)
 
     fun a() {
         val bitmap = com.bellatrixos.windows.blur.UIBlurImage.f4886a ?: return
@@ -736,7 +752,7 @@ class FloatingLayout @JvmOverloads constructor(c: Context, a: AttributeSet? = nu
             I.setStroke(G, 0)
         } else {
             H.cornerRadius = 0f
-            I.setStroke(G, E)
+            I.setStroke(G, borderColor)
         }
         invalidate()
     }

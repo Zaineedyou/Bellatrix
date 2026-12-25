@@ -1,7 +1,6 @@
 package com.bellatrixos.windows.blur
 
 import android.content.Context
-import android.content.res.ColorStateList
 import android.graphics.Bitmap
 import android.os.Handler
 import android.os.Looper
@@ -9,6 +8,7 @@ import android.widget.ImageView
 import android.widget.RelativeLayout
 import com.bellatrixos.AppExecutors
 import com.bellatrixos.database.SharedPrefs
+import com.bellatrixos.theme.AccentTheme
 import com.bellatrixos.variables.Global
 import com.bellatrixos.windows.Windows
 
@@ -35,15 +35,13 @@ object UIBlur {
                         imageView.setImageBitmap(bitmap)
                     }
                 } catch (ignored: Exception) {
-                    if (SharedPrefs.b()) {
-                        AppExecutors.c().post {
-                            relativeLayout.backgroundTintList = ColorStateList.valueOf(Global.c)
-                        }
+                    AppExecutors.c().post {
+                        AccentTheme.applyTaskbar(relativeLayout)
                     }
                 }
             }
-        } else if (SharedPrefs.b()) {
-            relativeLayout.backgroundTintList = ColorStateList.valueOf(Global.c)
+        } else {
+            AccentTheme.applyTaskbar(relativeLayout)
         }
     }
 }

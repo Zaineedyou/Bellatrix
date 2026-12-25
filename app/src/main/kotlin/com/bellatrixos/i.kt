@@ -154,15 +154,6 @@ class i(@JvmField val u: Int, @JvmField val v: Any?) : View.OnClickListener {
                         )
                     )
                 }
-                arrayList2.add(UIMenuItem(1, 0, 0, ""))
-                arrayList2.add(
-                    UIMenuItem(
-                        0, R.id.action_list_freeform,
-                        if (Global.f4842k == StartMenuAdapter.MODE_FREEFORM) R.drawable.menu_ic_dot_6_accent_regular
-                        else R.drawable.ic_multitasking_24,
-                        act.getString(R.string.st_menu_apps_order_freeform)
-                    )
-                )
                 if (StartMenuAdapter.H) {
                     arrayList2.add(UIMenuItem(1, 0, 0, ""))
                     val string2 = act.getString(R.string.st_menu_apps_order_work)

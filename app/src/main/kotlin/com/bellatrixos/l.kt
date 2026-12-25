@@ -31,6 +31,7 @@ import com.bellatrixos.database.SharedPrefs
 import com.bellatrixos.interfaces.BackPressHandler
 import com.bellatrixos.startmenu.StartMenu
 import com.bellatrixos.startmenu.listeners.StartMenuBG
+import com.bellatrixos.theme.AccentTheme
 import com.bellatrixos.taskbar.TaskBar
 import com.bellatrixos.taskbar.TaskBarAdapter
 import com.bellatrixos.taskbar.utils.ObservableList
@@ -105,9 +106,11 @@ class l(@JvmField val v: Any, @JvmField val u: Int) : Runnable {
 
                 val mainActivity3: MainActivity = mainActivity.W ?: mainActivity
                 val startMenuViews2 = mainActivity.S0 ?: return
-                if (SharedPrefs.b()) {
-                    startMenuViews2.f4790a.backgroundTintList = ColorStateList.valueOf(Global.c)
-                }
+                AccentTheme.applyDrawer(
+                    startMenuViews2.f4790a,
+                    startMenuViews2.f4796k,
+                    startMenuViews2.f4790a.findViewById(R.id.startMenuFooter),
+                )
                 startMenuViews2.b.text =
                     SharedPrefs.f4755a?.getString("system_user_name", "This PC") ?: "This PC"
                 val imageView: ImageView = startMenuViews2.c

@@ -11,6 +11,7 @@ import android.widget.GridLayout
 import android.widget.PopupWindow
 import com.bellatrixos.R
 import com.bellatrixos.database.SharedPrefs
+import com.bellatrixos.theme.AccentTheme
 import com.bellatrixos.interfaces.MainActivityIn
 import com.bellatrixos.ui.nativeui.NativeUiLook
 import com.bellatrixos.variables.Global
@@ -43,9 +44,11 @@ class DialogMoreIcons(context: Context, private val mainActivityIn: MainActivity
         val installer = root.findViewById<View>(R.id.btnDeviceInstaller)
         root.setPadding(0, 0, 0, Windows.f4880a + InsetManager.b)
         f4818d = InsetManager.c
-        if (SharedPrefs.b()) {
-            b.backgroundTintList = ColorStateList.valueOf(Global.c)
-        }
+        AccentTheme.applyPopup(
+            b,
+            bgRes = R.drawable.widget_popup_bg,
+            fgRes = 0,
+        )
         update.setOnClickListener {
             dismiss()
             mainActivityIn.c0("UISettings", "8")

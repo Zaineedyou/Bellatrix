@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bellatrixos.R
 import com.bellatrixos.app_settings.adapters.ColorPickerAdapter
 import com.bellatrixos.interfaces.MainActivityIn
+import com.bellatrixos.theme.AccentTheme
 import com.bellatrixos.widgets.cards.UISettingsCardSpinner
 import com.bellatrixos.widgets.cards.UISettingsCardSwitch
 import com.bellatrixos.widgets.cards.UISettingsCardSwitchCompact
@@ -42,6 +43,7 @@ class UIColors : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         z0?.clipToOutline = true
         z0?.setImageBitmap(x0?.G())
+        AccentTheme.applyCardTree(view)
         view.postDelayed(l(this, 0), 380L)
     }
 

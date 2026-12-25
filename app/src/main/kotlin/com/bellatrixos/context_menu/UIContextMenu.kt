@@ -13,6 +13,7 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.bellatrixos.R
+import com.bellatrixos.theme.AccentTheme
 import com.bellatrixos.windows.drivers.Display
 
 /** Popup menu konteks yang dipakai hampir semua modul. */
@@ -90,7 +91,7 @@ class UIContextMenu(context: Context) : PopupWindow(context) {
         windowLayoutType = 1002
         elevation = 2.0f
         isFocusable = true
-        setBackgroundDrawable(ContextCompat.getDrawable(context, R.drawable.widget_popup_bg))
+        setBackgroundDrawable(AccentTheme.popupBackground(context))
     }
 
     fun a(i2: Int) {

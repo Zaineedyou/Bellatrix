@@ -18,6 +18,7 @@ import androidx.core.content.ContextCompat
 import com.bellatrixos.AppExecutors
 import com.bellatrixos.R
 import com.bellatrixos.database.SharedPrefs
+import com.bellatrixos.theme.AccentTheme
 import com.bellatrixos.variables.Global
 import com.bellatrixos.windows.InsetManager
 import com.bellatrixos.windows.Windows
@@ -76,9 +77,11 @@ class ActionCenter(@JvmField val f4808f: Context) : PopupWindow() {
         root.setPadding(InsetManager.c, InsetManager.f4864a, InsetManager.f4865d, Windows.f4880a + InsetManager.b)
         o = InsetManager.c
         f4810i.thumbTintMode = null
-        if (SharedPrefs.b()) {
-            f4809h.backgroundTintList = ColorStateList.valueOf(Global.c)
-        }
+        AccentTheme.applyPopup(
+            f4809h,
+            bgRes = R.drawable.app_startmenu_dialog_bg,
+            fgRes = R.drawable.app_startmenu_dialog_border,
+        )
         c(l, settingsRunnable(f4808f, 3))
         c(m, settingsRunnable(f4808f, 4))
         c(settings, settingsRunnable(f4808f, 5))

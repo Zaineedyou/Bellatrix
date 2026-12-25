@@ -21,7 +21,7 @@ object SharedPrefs {
     }
 
     @JvmStatic
-    fun b(): Boolean = prefs.getBoolean("start_and_taskbar_has_ui_accent", false)
+    fun b(): Boolean = prefs.getBoolean("start_and_taskbar_has_ui_accent", true)
 
     /** Mendaftarkan listener sekali pakai untuk kunci tertentu, lalu menjalankan [runnable]. */
     private fun once(key: String, runnable: Runnable?) {

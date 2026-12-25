@@ -519,7 +519,7 @@ We will share more once you're back online."</string>
     <string name="settings_colors_blur_effects_subtitle">Windows and surfaces appear blurred translucent</string>
     <string name="settings_colors_colors">Colors</string>
     <string name="settings_colors_current_color">Current Color</string>
-    <string name="settings_colors_is_ui_accented">Show accent color on Start Menu and taskbar</string>
+    <string name="settings_colors_is_ui_accented">Apply color theme to Start Menu, taskbar, Settings, and windows</string>
     <string name="settings_colors_scheme">Choose your mode</string>
     <string name="settings_colors_scheme_subtitle">Change the current color scheme</string>
     <string name="settings_date_time">Date and time</string>
@@ -571,7 +571,7 @@ We will share more once you're back online."</string>
     <string name="settings_multitasking_chromium_subtitle">All installed web apps or bookmarks from Chromium-based browsers will open in freeform windows.</string>
     <string name="settings_multitasking_note">"Some native apps can't open in freeform mode due to Android limitations and API changes, but you can still use their web versions in freeform."</string>
     <string name="settings_multitasking_resizable">Resizable apps</string>
-    <string name="settings_multitasking_resizable_subtitle">All apps installed via Bellatrix will support resizable and snap-enabled freeform windows.</string>
+    <string name="settings_multitasking_resizable_subtitle">All apps installed via Bellatrix support resizable and snap-enabled windows.</string>
     <string name="settings_nav_sub_item_typing">Typing</string>
     <string name="settings_personalize_background">Background</string>
     <string name="settings_personalize_background_subtitle">Background image, color, slideshow</string>
