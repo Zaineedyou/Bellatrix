@@ -169,4 +169,4 @@ backgrounds is reported the same way and the theme's first one is shown. Folder 
 | A theme is missing | Check the name against the pattern in section 4 and that `colors.toml` values are in quotes |
 | A shipped default is gone | `widgets/examples/` and `widgets/.stock-*.owl` still hold the shipped ones to copy back |
 
-The launcher's source is at https://github.com/Zaineedyou/Bellatrix, if you need to see how a file is read.
+The launcher's source is at https://github.com/Zaineedyou/RunaForma, if you need to see how a file is read.

@@ -1,8 +1,8 @@
 # RunaForma
 
-[![Build Release APK](https://github.com/Zaineedyou/Bellatrix/actions/workflows/build-release.yml/badge.svg)](https://github.com/Zaineedyou/Bellatrix/actions/workflows/build-release.yml)
+[![Build Release APK](https://github.com/Zaineedyou/RunaForma/actions/workflows/build-release.yml/badge.svg)](https://github.com/Zaineedyou/RunaForma/actions/workflows/build-release.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
-[![Latest release](https://img.shields.io/github/v/release/Zaineedyou/Bellatrix)](https://github.com/Zaineedyou/Bellatrix/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/Zaineedyou/RunaForma)](https://github.com/Zaineedyou/RunaForma/releases/latest)
 
 RunaForma turns an Android device into a coherent desktop workspace: floating windows, a real
 taskbar, a start menu, an action center, and a full suite of built-in utilities. One runtime drives
@@ -252,7 +252,7 @@ Gradle dependencies. Third-party components keep their own license terms; see
 
 ## Install a release
 
-1. Open the [latest GitHub Release](https://github.com/Zaineedyou/Bellatrix/releases/latest).
+1. Open the [latest GitHub Release](https://github.com/Zaineedyou/RunaForma/releases/latest).
 2. Download the signed `RunaForma-<version>-<sha>.apk` asset.
 3. Open the APK and accept Android's install prompt. If asked, allow RunaForma to install unknown apps.
 4. You can also open the release page in Chrome and tap the APK directly.

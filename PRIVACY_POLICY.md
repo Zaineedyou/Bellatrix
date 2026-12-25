@@ -119,7 +119,7 @@ Apart from the ad slot above and the guest apps you run, RunaForma
 itself contacts:
 
 - **GitHub** — the update check and downloads read this repository's
-  releases (`github.com/Zaineedyou/Bellatrix`).
+  releases (`github.com/Zaineedyou/RunaForma`).
 - **Websites you open** in the Browser, including `addons.mozilla.org`
   for Firefox add-ons, and whatever URLs your widgets are configured to
   fetch.
@@ -149,4 +149,4 @@ such as Altair are separate programs with their own policies.
 If this policy changes, the updated text is committed to this repository
 with the app release that changes the behaviour. Questions or reports:
 open an issue on
-[github.com/Zaineedyou/Bellatrix](https://github.com/Zaineedyou/Bellatrix).
+[github.com/Zaineedyou/RunaForma](https://github.com/Zaineedyou/RunaForma).

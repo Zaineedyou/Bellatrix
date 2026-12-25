@@ -1190,7 +1190,7 @@ class WidgetEngine(
 
         private const val AGENT_POINTER =
             "# runaforma\n\nThis Void Linux system runs inside an Android launcher, RunaForma; its source is at " +
-                "https://github.com/Zaineedyou/Bellatrix, should you need to understand how the launcher works. RICING.md next to this file " +
+                "https://github.com/Zaineedyou/RunaForma, should you need to understand how the launcher works. RICING.md next to this file " +
                 "maps every file you can edit to change the launcher's look and what keeps an edit from breaking it: read it first.\n\n" +
                 "It's Void Linux (glibc, aarch64) under proot, not a booted system: you are root already (no sudo needed), and there is " +
                 "no systemd (systemctl, services and timers don't work), no cron, no Docker and no kernel modules. Install " +

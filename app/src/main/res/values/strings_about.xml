@@ -15,7 +15,7 @@
     <string name="about_founder_instagram" translatable="false">https://instagram.com/dear.claudiaaa</string>
     <string name="about_founder_github" translatable="false">https://github.com/Zaineedyou</string>
     <string name="about_founder_avatar" translatable="false">https://avatars.githubusercontent.com/u/193577417?v=4</string>
-    <string name="about_repo_url" translatable="false">https://github.com/Zaineedyou/Bellatrix</string>
+    <string name="about_repo_url" translatable="false">https://github.com/Zaineedyou/RunaForma</string>
     <string name="about_discord_url" translatable="false">https://discord.gg/e5CzNkGmZn</string>
-    <string name="about_contributors_api" translatable="false">https://api.github.com/repos/Zaineedyou/Bellatrix/contributors?per_page=100</string>
+    <string name="about_contributors_api" translatable="false">https://api.github.com/repos/Zaineedyou/RunaForma/contributors?per_page=100</string>
 </resources>

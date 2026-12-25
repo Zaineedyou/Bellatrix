@@ -317,7 +317,7 @@ class LauncherUpdates(
     internal companion object {
         const val TAG = "LauncherUpdates"
         const val CHECK_UPSTREAM = true
-        const val RELEASES = "https://api.github.com/repos/Zaineedyou/Bellatrix/releases?per_page=20"
+        const val RELEASES = "https://api.github.com/repos/Zaineedyou/RunaForma/releases?per_page=20"
         const val CHECK_EVERY = 60 * 60_000L
 
         /** F-Droid and the clients of its repositories. */

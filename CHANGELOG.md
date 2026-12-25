@@ -9,6 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.35] - 2026-12-25
+
+### Changed
+- **Repository renamed to [RunaForma](https://github.com/Zaineedyou/RunaForma).** Update checks, the About page source link, the contributors feed, README badges and docs now point at the new name; GitHub redirects keep the old `Zaineedyou/Bellatrix` URLs working.
+
 ## [3.4.34] - 2026-12-25
 
 ### Changed
