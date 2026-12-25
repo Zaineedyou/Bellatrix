@@ -96,7 +96,7 @@ fun HomeMenu(
                     val kinds: List<Triple<Int, String, (String) -> String>> =
                         listOf(
                             Triple(R.string.home_create_widget, "widget") { newOwlCommand(it, OwlKind.Widget) },
-                            // Agents write `face` files too; they land on Bellatrix's one home page like widgets.
+                            // Agents write `face` files too; they land on RunaForma's one home page like widgets.
                             Triple(R.string.home_create_app, "app") { newOwlCommand(it, OwlKind.App) },
                             Triple(R.string.home_create_panel, "panel") { newOwlCommand(it, OwlKind.Panel) },
                         )
@@ -117,7 +117,7 @@ fun HomeMenu(
             state.homeMenuOpen = false
             runtime.showNativeSettings("4")
         }
-        // The direct, on-device way to rice home: no Linux and no agent needed. These open Bellatrix's own
+        // The direct, on-device way to rice home: no Linux and no agent needed. These open RunaForma's own
         // editor on the .owl files, so the home and taskbar are editable right here, Waybar-style.
         MenuItem(stringResource(R.string.home_new_widget_file)) {
             state.homeMenuOpen = false

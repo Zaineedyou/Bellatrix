@@ -15,7 +15,7 @@ data class DevicePhoto(val name: String, val uri: Uri, val path: String?)
 
 /**
  * The Photos window's source of pictures. MediaStore is the same library Android's gallery uses, so it finds photos
- * in DCIM, Camera, Downloads and every other folder the user has on the phone, not just files Bellatrix opened before.
+ * in DCIM, Camera, Downloads and every other folder the user has on the phone, not just files RunaForma opened before.
  */
 object PhotoLibrary {
     /** Android 13 replaced READ_EXTERNAL_STORAGE with READ_MEDIA_IMAGES for pictures. */

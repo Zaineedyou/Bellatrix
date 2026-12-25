@@ -24,7 +24,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 /**
- * Coding Agents as one Bellatrix Settings page: one normal collapse card per agent. Interactive,
+ * Coding Agents as one RunaForma Settings page: one normal collapse card per agent. Interactive,
  * install, remove and that agent's own log are all inside its dropdown, so nothing is split into
  * separate cards. The former "install all" card is gone.
  */

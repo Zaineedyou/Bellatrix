@@ -12,7 +12,7 @@ import java.util.Locale
 
 /**
  * Writes an uncaught exception to a file before the app dies, so "it force closes" comes with the stack trace that
- * says why. It lands in Download/Bellatrix (where any file manager sees it) and, if that fails, in the app's own
+ * says why. It lands in Download/RunaForma (where any file manager sees it) and, if that fails, in the app's own
  * folder under Android/data. The trace is of the release build, so its names are R8's: the build's
  * app/build/outputs/mapping/release/mapping.txt turns them back. A crash in native code (proot, the Wayland bridge)
  * isn't an exception and leaves nothing here.

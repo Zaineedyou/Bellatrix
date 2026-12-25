@@ -9,13 +9,13 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 /**
- * The two declarative layout files that skin Bellatrix's own home and taskbar surfaces.
+ * The two declarative layout files that skin RunaForma's own home and taskbar surfaces.
  *
  * These are ordinary OWL panel files in the widgets folder, so the launcher's file observer reloads them
  * within a second and `owl-check <file>` previews them like any other file. What makes them special is
  * where they render: not swiped open as a panel, but over the native home area and over the native
  * taskbar, at the size of those real views. Flex/Box/Anchor and the `anchor` property (owl 24) place
- * modules there. Bellatrix's desktop, windows, start menu and taskbar stay exactly where they are; an
+ * modules there. RunaForma's desktop, windows, start menu and taskbar stay exactly where they are; an
  * OWL file with a transparent background leaves their shipped look alone, while an opaque one covers it.
  *
  * They are seeded from the templates below so a fresh install already has a working Flex/Box/Anchor
@@ -28,10 +28,10 @@ object OwlBars {
     /** The starter home surface: a full-size Box + Anchor with hidden modules pinned to the edges. */
     val homeTemplate =
         """
-        // HOME SURFACE — Bellatrix's native home, skinned with OWL.
-        // Long-press empty home → "edit home surface" opens this file in Bellatrix's own editor.
+        // HOME SURFACE — RunaForma's native home, skinned with OWL.
+        // Long-press empty home → "edit home surface" opens this file in RunaForma's own editor.
         // The root Box fills the real home area above the taskbar. Keep its background transparent to
-        // leave Bellatrix's icons and wallpaper alone, or set one to cover them with your own surface.
+        // leave RunaForma's icons and wallpaper alone, or set one to cover them with your own surface.
         // Flex flows modules into a row; Anchor and `anchor` pin them to the edges. Save to apply within a second.
         panel "home" {
           meta { owl: 24; description: "OWL skin for RunaForma home" }
@@ -63,11 +63,11 @@ object OwlBars {
     /** The starter taskbar surface: a full-size Box + Anchor over the native taskbar. */
     val taskbarTemplate =
         """
-        // TASKBAR SURFACE — Bellatrix's native taskbar, skinned with OWL.
-        // Long-press empty home → "edit taskbar surface" opens this file in Bellatrix's own editor.
+        // TASKBAR SURFACE — RunaForma's native taskbar, skinned with OWL.
+        // Long-press empty home → "edit taskbar surface" opens this file in RunaForma's own editor.
         // There is no second taskbar: the root Box's background, radius, border, borderColor and padding
         // restyle the real native taskbar views. A visible Flex/Row/Column gap spaces task buttons, and a
-        // visible Text's color tints native icons. Keep background transparent to leave Bellatrix's
+        // visible Text's color tints native icons. Keep background transparent to leave RunaForma's
         // shipped look untouched; save to apply.
         panel "taskbar" {
           meta { owl: 24; description: "OWL skin for RunaForma taskbar" }
@@ -99,7 +99,7 @@ object OwlBars {
         }
 
     /**
-     * Creates [name] in the widgets dir if the user hasn't made it yet, then opens it in Bellatrix's editor.
+     * Creates [name] in the widgets dir if the user hasn't made it yet, then opens it in RunaForma's editor.
      * The write is on IO so the file observer sees a complete file; the editor opens back on the caller's main thread.
      */
     suspend fun edit(
@@ -115,10 +115,10 @@ object OwlBars {
         runtime.edit(guestPath(name))
     }
 
-    /** A fresh widget template, opened in the editor: Flex/Box/Anchor on Bellatrix's one home page. */
+    /** A fresh widget template, opened in the editor: Flex/Box/Anchor on RunaForma's one home page. */
     val widgetTemplate =
         """
-        // A home-screen widget. Bellatrix has one hard-coded home page; this tile lands there.
+        // A home-screen widget. RunaForma has one hard-coded home page; this tile lands there.
         // Flex, Box and Anchor are live here, so you can test them without an agent. Save and it shows within a second.
         widget "new widget" {
           page: 1
@@ -149,7 +149,7 @@ object OwlBars {
     @Suppress("UNUSED_PARAMETER")
     fun faceTemplate(page: Int) =
         """
-        // A face is a tile on Bellatrix's one home page, not a second screen. Edit and save: it updates within a second.
+        // A face is a tile on RunaForma's one home page, not a second screen. Edit and save: it updates within a second.
         face "new face" {
           page: 1
           order: 999
@@ -175,7 +175,7 @@ object OwlBars {
         }
         """.trimIndent() + "\n"
 
-    /** Creates a new, uniquely named file from [body] and opens it in Bellatrix's editor. */
+    /** Creates a new, uniquely named file from [body] and opens it in RunaForma's editor. */
     private suspend fun create(
         context: Context,
         runtime: Runtime,
@@ -194,13 +194,13 @@ object OwlBars {
         runtime.edit(path)
     }
 
-    /** Creates a new widget file and opens it in Bellatrix's editor. */
+    /** Creates a new widget file and opens it in RunaForma's editor. */
     suspend fun newWidget(
         context: Context,
         runtime: Runtime,
     ) = create(context, runtime, "widget", widgetTemplate)
 
-    /** Creates a new face on [page] and opens it in Bellatrix's editor. */
+    /** Creates a new face on [page] and opens it in RunaForma's editor. */
     suspend fun newFace(
         context: Context,
         runtime: Runtime,

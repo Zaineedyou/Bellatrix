@@ -88,7 +88,7 @@ class ThemePalette(
 }
 
 /**
- * Launcher colors, driven by the active Bellatrix theme. Until one is applied
+ * Launcher colors, driven by the active RunaForma theme. Until one is applied
  * they're the defaults above, which match Tokyo Night.
  */
 object Palette {
@@ -149,7 +149,7 @@ object LauncherStyle {
     /** What [Mono] draws in: Android's monospace, or a Linux font LauncherFont loaded for [Style.FONT]. */
     var font by mutableStateOf<FontFamily>(FontFamily.Monospace)
 
-    /** App icons as silhouettes in the accent color (Bellatrix) rather than their own colors. */
+    /** App icons as silhouettes in the accent color (RunaForma) rather than their own colors. */
     val monochromeIcons get() = style[Style.MONOCHROME_ICONS]
 
     /** Home screen apps as bare icons on the wallpaper instead of framed tiles. */
@@ -158,10 +158,10 @@ object LauncherStyle {
     /** The strip of recently used apps above the bar on home. */
     val recentApps get() = style[Style.RECENT_APPS]
 
-    /** Deprecated: Bellatrix has one home page; kept so old style files still read. */
+    /** Deprecated: RunaForma has one home page; kept so old style files still read. */
     val emptyPageLeft get() = style[Style.EMPTY_PAGE_LEFT]
 
-    /** Deprecated: Bellatrix has one home page; kept so old style files still read. */
+    /** Deprecated: RunaForma has one home page; kept so old style files still read. */
     val emptyPageRight get() = style[Style.EMPTY_PAGE_RIGHT]
 
     /** Deprecated: home always opens on its one page; see [homePageIn]. */
@@ -256,7 +256,7 @@ object LauncherStyle {
         }
 }
 
-/** The Style menu's corner presets, from Bellatrix's sharp edges to stock Android's round shapes; [scale] multiplies each frame's radius. */
+/** The Style menu's corner presets, from RunaForma's sharp edges to stock Android's round shapes; [scale] multiplies each frame's radius. */
 enum class Corners(
     /** What launchers before style.toml saved. */
     val id: String,
@@ -309,7 +309,7 @@ fun Modifier.frame(
 }
 
 /**
- * Bellatrix's gaps between framed surfaces, like Hyprland's gaps_in and gaps_out. [HomeGap] is between two of
+ * RunaForma's gaps between framed surfaces, like Hyprland's gaps_in and gaps_out. [HomeGap] is between two of
  * home's tiles (the grid, the strip and the bar); [EdgeGap] is from them to the screen's safe edges; [PanelGap]
  * is from full-screen panels to those edges. The user's, from style.toml.
  */

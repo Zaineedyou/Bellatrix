@@ -86,7 +86,7 @@ class UILinux : Fragment() {
         retry.setOnCardClickListener { runtime.retry() }
         cancel.setOnCardClickListener { runtime.cancel() }
         gpu.setOnCardClickListener {
-            // A failed check clears `wanted`, so a tap on the card is a retry, like Bellatrix.
+            // A failed check clears `wanted`, so a tap on the card is a retry, like RunaForma.
             runtime.setGpu(!runtime.gpu.wanted)
         }
         fastCalls.setOnCardClickListener { runtime.proot.changeCpuPinning(!runtime.proot.cpuPinning); update() }
@@ -152,7 +152,7 @@ class UILinux : Fragment() {
         updateProcessLog()
     }
 
-    /** Shows the current stage's own percentage and detail line, like Bellatrix's StageRow. */
+    /** Shows the current stage's own percentage and detail line, like RunaForma's StageRow. */
     private fun updateProgress(working: LinuxState.Installing?) {
         if (working == null) {
             progress.visibility = View.GONE
@@ -175,7 +175,7 @@ class UILinux : Fragment() {
         }
     }
 
-    /** The done/running/failed/pending checklist from Bellatrix's setup screen. */
+    /** The done/running/failed/pending checklist from RunaForma's setup screen. */
     private fun updateStages(
         working: LinuxState.Installing?,
         failed: LinuxState.Failed?,

@@ -16,13 +16,13 @@ import com.bellatrixos.ui.TextSize
 import com.bellatrixos.widgets.render.WidgetScreen
 
 /**
- * One declarative OWL surface drawn over a Bellatrix surface that is still there.
+ * One declarative OWL surface drawn over a RunaForma surface that is still there.
  *
  * [name] is [com.bellatrixos.widgets.WidgetEngine.HOME_BAR] or
  * [com.bellatrixos.widgets.WidgetEngine.TASKBAR_BAR]. These are `panel` files: their nodes live in
  * [com.bellatrixos.widgets.lang.Program.screen], not [com.bellatrixos.widgets.lang.Program.root], so
  * they are drawn with [WidgetScreen] at whatever size the host gives this composable. The host is the
- * real home or taskbar view: a transparent OWL file leaves Bellatrix's own look untouched, while an
+ * real home or taskbar view: a transparent OWL file leaves RunaForma's own look untouched, while an
  * opaque background or nodes from the file draw on top of it. There is no second launcher screen or
  * engine; the file observer reloads the instance through [Runtime] within a second of a save.
  */

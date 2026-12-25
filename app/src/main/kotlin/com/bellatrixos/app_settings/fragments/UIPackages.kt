@@ -26,7 +26,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * xbps packages as a Bellatrix Settings page: a native search field and one native collapse card per
+ * xbps packages as a RunaForma Settings page: a native search field and one native collapse card per
  * package, with install/remove and that package's job log inside it. Replaces the Omalauncher-style
  * packages screen.
  */

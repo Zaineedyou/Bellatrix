@@ -55,8 +55,8 @@ import kotlin.concurrent.thread
  * projection from the system UI or the notification's Stop action);
  * packets go to the local FIFO in the shared guest runtime dir — readable
  * by any Linux process there (mode 0666), so "that guest" means the guest
- * side as a whole, not one verified app; Bellatrix cannot tell which
- * guest wrote the request. Bellatrix itself keeps no copy and has no
+ * side as a whole, not one verified app; RunaForma cannot tell which
+ * guest wrote the request. RunaForma itself keeps no copy and has no
  * network path for the packets; it writes only the FIFO (if mkfifo fails,
  * the writer falls back to a regular file at the same path) and text
  * status files. Screen capture needs API 29+; below that this service

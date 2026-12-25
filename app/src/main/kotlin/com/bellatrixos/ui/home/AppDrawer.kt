@@ -149,7 +149,7 @@ internal fun allApps(runtime: Runtime): List<AppHit> =
 internal class AppHandlers(
     val launch: (AppHit) -> Unit,
     val pin: (AppHit) -> Unit,
-    /** Open in a Bellatrix window for owl/Linux apps, or an Android freeform window for Android apps. */
+    /** Open in a RunaForma window for owl/Linux apps, or an Android freeform window for Android apps. */
     val window: (AppHit) -> Unit,
     val info: (AndroidApp) -> Unit,
     val uninstall: (AndroidApp) -> Unit,
@@ -186,7 +186,7 @@ internal val AppHit.profileKind: String?
 
 /**
  * The long-press menu's entries, as the words `appAction(word, key)` takes: pin to home, open in a window for the
- * kinds Bellatrix windows itself, for owl apps editing and removing, for Android apps their info and uninstall, and
+ * kinds RunaForma windows itself, for owl apps editing and removing, for Android apps their info and uninstall, and
  * for shortcuts removing them. Android apps get no window entry: it was a system freeform window.
  */
 internal fun AppHit.actionWords(): List<String> =
@@ -253,7 +253,7 @@ internal fun AppHit.open(runtime: Runtime) {
     }
 }
 
-/** The "open in window" action: owl and Linux apps use Bellatrix's window layer; Android apps use system freeform. */
+/** The "open in window" action: owl and Linux apps use RunaForma's window layer; Android apps use system freeform. */
 internal fun AppHit.openWindow(runtime: Runtime) {
     runtime.usage.record(key)
     when (this) {

@@ -19,7 +19,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Omalauncher's permission set, merged here: widgets and Linux reach these through the
-         same Bellatrix permission page (app_settings/fragments/UIPermissions.kt). -->
+         same RunaForma permission page (app_settings/fragments/UIPermissions.kt). -->
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
@@ -493,7 +493,7 @@
             android:resizeableActivity="true"
             android:taskAffinity="${applicationId}.voice"
             android:theme="@style/Theme.Bellatrix" />
-        <!-- No settings screen here: this only forwards old `page` intents to Bellatrix Settings. -->
+        <!-- No settings screen here: this only forwards old `page` intents to RunaForma Settings. -->
         <activity
             android:name=".SettingsActivity"
             android:exported="false"

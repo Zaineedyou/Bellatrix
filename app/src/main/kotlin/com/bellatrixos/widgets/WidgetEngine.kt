@@ -277,7 +277,7 @@ class WidgetEngine(
     /**
      * Panel files, which gesture settings offer for swiping up and down; ones that don't compile too, to say so.
      * The stock drawer and the two declarative surface files aren't swipe panels: [HOME_BAR] and [TASKBAR_BAR]
-     * draw over Bellatrix's own home and taskbar, so offering them as a gesture target would open them as a
+     * draw over RunaForma's own home and taskbar, so offering them as a gesture target would open them as a
      * separate full screen.
      */
     fun panels(): List<WidgetSpec> = specs.filter { spec ->
@@ -285,7 +285,7 @@ class WidgetEngine(
     }
 
     /**
-     * A declarative surface file: a panel-kind OWL file drawn over a native Bellatrix view rather than swiped open.
+     * A declarative surface file: a panel-kind OWL file drawn over a native RunaForma view rather than swiped open.
      * [HOME_BAR] fills the home area above the taskbar; [TASKBAR_BAR] fills the taskbar itself. Both use
      * Flex/Box/Anchor layout (owl 24), so they can tint or cover the native look without a second launcher screen
      * or a second engine.
@@ -356,7 +356,7 @@ class WidgetEngine(
 
     /**
      * Home moves to [screen] (a foldable's cover screen or unfolded inner screen, or back): the layout's cells are that
-     * screen's from here on, and every widget stays on Bellatrix's one page. No file is compiled again. The unfolded
+     * screen's from here on, and every widget stays on RunaForma's one page. No file is compiled again. The unfolded
      * screen, the first time it shows once the widgets have loaded, rescales the main page's cells onto its wider grid
      * (see [seedUnfolded]).
      */
@@ -883,7 +883,7 @@ class WidgetEngine(
 
     /**
      * Debug builds, for the widget store's per-theme previews (scripts/store-previews.sh): once
-     * [name]'s sources have loaded, renders its tile in every bundled Bellatrix theme to
+     * [name]'s sources have loaded, renders its tile in every bundled RunaForma theme to
      * .preview/themes/<theme>/<file>.png (an app: its view at the phone's size), then writes .preview/themes/<file>.done. Asked for by
      * writing .check/<file>.themes. The whole launcher takes each theme's colors while it runs.
      *
@@ -1120,7 +1120,7 @@ class WidgetEngine(
             for (name in assets.list("widgets/docs").orEmpty()) add(asset("widgets/docs/$name", File(dir, "docs/$name"), Policy.Owned))
             for (name in assets.list("widgets/examples").orEmpty()) add(asset("widgets/examples/$name", File(dir, "examples/$name"), Policy.Seeded))
             for (name in assets.list("widgets").orEmpty().filter { it.endsWith(".owl") }) add(asset("widgets/$name", File(dir, name), Policy.Seeded))
-            // The Flex/Box/Anchor examples on Bellatrix's native bar, there from the first install so they can be tested.
+            // The Flex/Box/Anchor examples on RunaForma's native bar, there from the first install so they can be tested.
             add(Managed.text(File(dir, HOME_BAR), Policy.Seeded) { OwlBars.homeTemplate })
             add(Managed.text(File(dir, TASKBAR_BAR), Policy.Seeded) { OwlBars.taskbarTemplate })
             // Always as this launcher ships them, whatever became of drawer.owl and keybar.owl.
@@ -1174,7 +1174,7 @@ class WidgetEngine(
         const val STOCK_KEYBAR = ".stock-keybar.owl"
 
         /**
-         * Declarative surface files: panel-kind OWL files drawn over Bellatrix's own home and taskbar views
+         * Declarative surface files: panel-kind OWL files drawn over RunaForma's own home and taskbar views
          * (not swiped open). Edit these to skin the native surfaces with Flex/Box/Anchor. Both are user files,
          * created on first edit from the templates in [OwlBars], and watched by the same file observer as every .owl.
          */

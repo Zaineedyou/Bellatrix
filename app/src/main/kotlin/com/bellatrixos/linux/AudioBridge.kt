@@ -403,7 +403,7 @@ class AudioBridge(
     ) {
         val recorder = if (context.hasPermission(Manifest.permission.RECORD_AUDIO)) startRecorder() else null
         micStatus(if (recorder != null) "recording" else "wanted by Linux, but the launcher has no microphone permission (Settings, Permissions): silence")
-        // Keep Android delivering the microphone while no Bellatrix activity is
+        // Keep Android delivering the microphone while no RunaForma activity is
         // visible (the user is in another app, a guest is in a voice call).
         if (recorder != null) runCatching { LinuxService.instance?.ensureMicrophoneType() }
         try {

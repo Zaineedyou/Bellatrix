@@ -9,7 +9,7 @@ import org.luaj.vm2.LuaTable
 import org.luaj.vm2.LuaValue
 
 /**
- * The data of a Bellatrix native list/grid adapter, as seen from Lua. It reads
+ * The data of a RunaForma native list/grid adapter, as seen from Lua. It reads
  * the adapter that is already installed and restyles its existing rows; it does
  * not replace the list with another screen.
  */
@@ -46,7 +46,7 @@ class LuaAdapter(
         return child?.let { LuaView(it, NativeUiLook.surfaceOfView(it)) }
     }
 
-    /** Only string-backed native adapters accept replacement data; others stay owned by Bellatrix. */
+    /** Only string-backed native adapters accept replacement data; others stay owned by RunaForma. */
     fun setData(items: LuaTable) {
         val values = mutableListOf<String>()
         var i = 1

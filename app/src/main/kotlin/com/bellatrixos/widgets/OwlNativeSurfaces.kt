@@ -36,12 +36,12 @@ import kotlin.math.floor
 import kotlin.math.max
 
 /**
- * Attaches the declarative OWL surfaces to the Bellatrix views MainActivity actually uses.
+ * Attaches the declarative OWL surfaces to the RunaForma views MainActivity actually uses.
  *
  * The home surface is inserted just above the native desktop grid and below the app windows, start menu
  * and taskbar; it draws `home.owl` and `widget`/`face` tiles on the real native grid. There is no second
  * taskbar: `taskbar.owl` is applied to the native taskbar views themselves by [NativeTaskbarSkin], so the
- * start button, app list and tray stay the real Bellatrix views and remain clickable. The home surface is
+ * start button, app list and tray stay the real RunaForma views and remain clickable. The home surface is
  * clipped to the native desktop bounds and transparent outside its tiles.
  */
 object OwlNativeSurfaces {

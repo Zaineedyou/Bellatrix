@@ -29,7 +29,7 @@ import com.bellatrixos.wayland.WindowTextureView
 import com.bellatrixos.wayland.XdgToplevel
 
 /**
- * A Linux toplevel drawn inside a normal Bellatrix floating window.
+ * A Linux toplevel drawn inside a normal RunaForma floating window.
  *
  * While home is up, every guest toplevel — terminal, agent or a GUI app such as
  * Vesktop — is launched as this fragment, so it behaves like every other

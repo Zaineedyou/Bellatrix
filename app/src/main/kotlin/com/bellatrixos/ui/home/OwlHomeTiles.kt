@@ -63,7 +63,7 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
- * Geometry of Bellatrix's real desktop area, measured from `R.id.desktop_icons`.
+ * Geometry of RunaForma's real desktop area, measured from `R.id.desktop_icons`.
  * The home OWL surface is constrained to the same bounds, so these pixels are already in its coordinates.
  */
 internal data class NativeGrid(
@@ -163,7 +163,7 @@ private tailrec fun Context.findActivity(): MainActivity? =
     }
 
 /**
- * The real Bellatrix context-menu PopupWindow, not a Compose imitation. Long-pressing a tile and
+ * The real RunaForma context-menu PopupWindow, not a Compose imitation. Long-pressing a tile and
  * releasing without dragging opens this window with the same frame, icons and animation as the
  * desktop's own menus.
  */
@@ -251,13 +251,13 @@ private fun showNativeWidgetMenu(
 internal const val PAGE_SWIPE_PX = 100f
 
 /**
- * Declarative OWL tiles on Bellatrix's native home.
+ * Declarative OWL tiles on RunaForma's native home.
  *
  * A tile's starting rectangle comes from its root `Box`/`Flex`/`Anchor` props (`width`, `height`,
  * `size`, `fill`, `offset`, `anchor`), not from a grid. Hold a tile, then drag its body to move. The
  * bottom-right resize area is invisible: pressing it resizes immediately in any direction, with no
  * visible box or handle. A quick swipe never moves a tile, so taps keep working. Swiping empty home
- * moves between workspaces. Holding and releasing opens Bellatrix's own native popup window with Edit,
+ * moves between workspaces. Holding and releasing opens RunaForma's own native popup window with Edit,
  * Lock/Unlock and Remove; the lock item swaps in place while the menu is open. A locked tile still
  * opens on tap but cannot move or resize. Tiles may overlap. Geometry is clipped to the native home
  * view, with no visible boundary line.

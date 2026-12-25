@@ -3,7 +3,7 @@ package com.bellatrixos.ui.nativeui
 import com.bellatrixos.theme.Toml
 
 /**
- * The guest-editable description of Bellatrix's own views. It is not a theme or
+ * The guest-editable description of RunaForma's own views. It is not a theme or
  * a second UI: every rule is applied to a real native View already on screen.
  * Kept free of Android types so the JVM tests can read it.
  */
@@ -78,7 +78,7 @@ object NativeUiSpec {
     }
 
     /**
-     * Geometry for a Bellatrix window. [patterns] are matched against the
+     * Geometry for a RunaForma window. [patterns] are matched against the
      * window's class (UIMusic, UIExplorer, …); gaps and sizes are in dp unless
      * a size says otherwise, so a rule reads the same on every density.
      */

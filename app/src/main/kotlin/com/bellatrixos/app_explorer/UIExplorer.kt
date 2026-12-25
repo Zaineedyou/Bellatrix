@@ -220,7 +220,7 @@ class UIExplorer : UIFragment(), BackPressHandler {
         super.onDetach()
     }
 
-    /** Replaces the legacy file browser with the ported guest Files inside this Bellatrix window. */
+    /** Replaces the legacy file browser with the ported guest Files inside this RunaForma window. */
     private fun installGuest(view: View, raw: String) {
         guestClosing = false
         val parts = raw.split(GUEST_SEPARATOR, limit = 2)

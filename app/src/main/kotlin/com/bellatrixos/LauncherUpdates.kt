@@ -29,7 +29,7 @@ import java.io.File
 import java.io.IOException
 
 /**
- * A newer release of this fork on GitHub Releases, for both Composable and Bellatrix settings.
+ * A newer release of this fork on GitHub Releases, for both Composable and RunaForma settings.
  * It only asks when settings opens or its Check button is used, never in the background. The
  * native update page shows the release notes and can install its APK from inside the launcher or
  * hand the release URL to Chrome.
@@ -188,7 +188,7 @@ class LauncherUpdates(
     }
 
     /**
-     * Installs the release through the shell privilege already granted to Bellatrix by
+     * Installs the release through the shell privilege already granted to RunaForma by
      * Shizuku/Sui. USB debugging, Android 11+ wireless debugging and root are routes to
      * that same privilege; there is no second launcher or settings surface here.
      */

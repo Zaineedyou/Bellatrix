@@ -221,7 +221,7 @@ class Runtime(
                 widgets::guestManaged,
             ),
         )
-    // Bellatrix's Bootstrap owns the three-argument form: agent selection is passed
+    // RunaForma's Bootstrap owns the three-argument form: agent selection is passed
     // to install()/queue() below, and provisioning stays with the launcher files.
     val bootstrap = Bootstrap(context, proot, packages)
 
@@ -247,17 +247,17 @@ class Runtime(
     @Volatile
     var openFloatingWindow: ((String) -> Unit)? = null
 
-    /** An owl app opened as a Bellatrix window instead of its own full-screen task. */
+    /** An owl app opened as a RunaForma window instead of its own full-screen task. */
     @Volatile
     var openOwlAppWindow: ((String) -> Unit)? = null
 
-    /** Files and Voice from the guest port use Bellatrix's own windows, never their old tasks. */
+    /** Files and Voice from the guest port use RunaForma's own windows, never their old tasks. */
     @Volatile
     var openExplorer: ((String?) -> Unit)? = null
     @Volatile
     var openVoiceWindow: (() -> Unit)? = null
 
-    /** Agents and Linux settings live in Bellatrix's own Settings window, never in an OWL screen. */
+    /** Agents and Linux settings live in RunaForma's own Settings window, never in an OWL screen. */
     @Volatile
     var openCodingAgents: (() -> Unit)? = null
     @Volatile
@@ -348,7 +348,7 @@ class Runtime(
             snapshotFlow { style.style[Style.ICON_PACK] }.drop(1).collect { androidApps.iconPack = it }
         }
         androidApps.start()
-        // Bellatrix's Super bindings inside Linux windows; the home screen handles its own (see MainActivity).
+        // RunaForma's Super bindings inside Linux windows; the home screen handles its own (see MainActivity).
         keyboard.onShortcut = { code ->
             when (code) {
                 KeyEvent.KEYCODE_ENTER -> true.also { terminal(null, "Terminal") }
@@ -365,7 +365,7 @@ class Runtime(
         wm.openAppWindow = { handle ->
             val window = wm.windowByHandle(handle)
             val name = window?.let { displayName(it.appId, it.title) }
-            // Every guest toplevel is hosted in Bellatrix's own window while home is up: the same
+            // Every guest toplevel is hosted in RunaForma's own window while home is up: the same
             // frame, taskbar entry, drag/resize and close as the shell terminals. Away from home,
             // where that host is gone, an app keeps its own Android task as before.
             if (openFloatingWindow != null) {
@@ -402,7 +402,7 @@ class Runtime(
         terminalFont.sync(family, text)
     }
 
-    /** Runs a binding from native-ui/keys.toml through the actions Bellatrix already has. */
+    /** Runs a binding from native-ui/keys.toml through the actions RunaForma already has. */
     private fun runGlobalAction(action: String): Boolean =
         when (action) {
             "terminal" -> {
@@ -502,7 +502,7 @@ class Runtime(
         val target = Distro.chosen
         if (target != Distro.active) {
             // Next to the system that runs: it gets its own folder and state, which only a fresh start picks up.
-            // Bellatrix keeps the pending distro in Distro itself; the selected agents are installed after the restart.
+            // RunaForma keeps the pending distro in Distro itself; the selected agents are installed after the restart.
             Distro.setNext(proot.filesDir, target)
             restartLauncher(context, proot)
             return
@@ -878,7 +878,7 @@ class Runtime(
         shortcut.owl?.let(::openOwlApp)
     }
 
-    /** The home tile's "open in window" action, for owl and Linux apps in Bellatrix's own window layer. */
+    /** The home tile's "open in window" action, for owl and Linux apps in RunaForma's own window layer. */
     fun openInWindow(shortcut: Shortcut) {
         shortcut.linux?.let { pinned ->
             launch(linuxApps.apps.firstOrNull { it.id == pinned.id } ?: pinned)
@@ -989,7 +989,7 @@ class Runtime(
     fun iconNamed(name: String): ImageBitmap? = linuxApps.apps.firstOrNull { it.name == name }?.let { linuxApps.icons[it.id] }
 
     /**
-     * Opens Bellatrix's one Settings window. [page] is a native nav id (3 personalize, 4 apps,
+     * Opens RunaForma's one Settings window. [page] is a native nav id (3 personalize, 4 apps,
      * 14 home, 17 licenses, 71 permissions, 91 packages, …); null opens Settings itself.
      */
     fun showNativeSettings(page: String? = null) {
@@ -1006,7 +1006,7 @@ class Runtime(
     }
 
     /**
-     * Coding Agents is a standalone page of Bellatrix's Settings (nav id 10). A widget or
+     * Coding Agents is a standalone page of RunaForma's Settings (nav id 10). A widget or
      * voice screen asks for it through here instead of opening a ported Compose screen.
      */
     fun showCodingAgents() {
@@ -1020,19 +1020,19 @@ class Runtime(
         if (hook != null) hook() else showNativeSettings("9")
     }
 
-    /** Licenses is a native page of Bellatrix's Settings (nav id 17), never an Omalauncher screen. */
+    /** Licenses is a native page of RunaForma's Settings (nav id 17), never an Omalauncher screen. */
     fun showLicenses() {
         val hook = openLicenses
         if (hook != null) hook() else showNativeSettings("17")
     }
 
-    /** Packages is a native page of Bellatrix's Settings (nav id 91). */
+    /** Packages is a native page of RunaForma's Settings (nav id 91). */
     fun showPackages() {
         val hook = openPackages
         if (hook != null) hook() else showNativeSettings("91")
     }
 
-    /** Permissions is a native page of Bellatrix's Settings (nav id 71). */
+    /** Permissions is a native page of RunaForma's Settings (nav id 71). */
     fun showPermissions() {
         val hook = openPermissions
         if (hook != null) hook() else showNativeSettings("71")
@@ -1043,14 +1043,14 @@ class Runtime(
         if (widgets.isApp(name)) InstantActivity.startInstantly(context, OwlAppActivity.intent(context, name))
     }
 
-    /** Opens an owl app in Bellatrix's own floating window while home is up; full screen stays the default tap. */
+    /** Opens an owl app in RunaForma's own floating window while home is up; full screen stays the default tap. */
     fun openOwlAppInWindow(name: String) {
         if (!widgets.isApp(name)) return
         val inHome = openOwlAppWindow
         if (inHome != null) inHome(name) else openOwlApp(name)
     }
 
-    /** Opens voice in a Bellatrix window while home is up; the old task is only a fallback away from home. */
+    /** Opens voice in a RunaForma window while home is up; the old task is only a fallback away from home. */
     fun openVoice() {
         val inHome = openVoiceWindow
         if (inHome != null) {
@@ -1060,7 +1060,7 @@ class Runtime(
         InstantActivity.startInstantly(context, Intent(context, VoiceActivity::class.java))
     }
 
-    /** Opens the guest path in Bellatrix's Explorer, at [path] if given. */
+    /** Opens the guest path in RunaForma's Explorer, at [path] if given. */
     fun openFiles(path: String? = null) {
         val inHome = openExplorer
         if (inHome != null) {

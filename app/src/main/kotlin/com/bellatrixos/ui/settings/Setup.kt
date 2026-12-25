@@ -108,14 +108,14 @@ private fun RescanThemes(store: ThemeStore) {
 
 /**
  * The first-run screen: pick a theme and, optionally, set up Linux. Start
- * fetches Bellatrix's themes, then the home screen opens; a Linux install
+ * fetches RunaForma's themes, then the home screen opens; a Linux install
  * carries on in the background.
  */
 @Composable
 internal fun SetupScreen(runtime: Runtime) {
     val themes = runtime.themes
     var linux by rememberSaveable { mutableStateOf(false) }
-    // Claude Code first, like Bellatrix's default agent; the first picked becomes the launcher's default.
+    // Claude Code first, like RunaForma's default agent; the first picked becomes the launcher's default.
     var picked by rememberSaveable { mutableStateOf(listOf(AGENTS.first().bin)) }
     var started by remember { mutableStateOf(false) }
     val install = rememberLinuxInstall(runtime)
@@ -370,7 +370,7 @@ internal fun LinuxProgress(
         style = Mono.copy(fontSize = TextSize.Large, color = if (failed != null) Palette.red else Palette.foreground),
     )
     Spacer(Modifier.height(24.dp))
-    // Bellatrix installs agents with the packages stage; it has no separate Agents stage.
+    // RunaForma installs agents with the packages stage; it has no separate Agents stage.
     val stages = Stage.entries
     Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
         for (stage in stages) {
@@ -504,7 +504,7 @@ private fun LogTail(
 }
 
 /**
- * Bellatrix's themes as swatches in a horizontal row; tapping one recolors everything right away.
+ * RunaForma's themes as swatches in a horizontal row; tapping one recolors everything right away.
  * [gutter] is the parent's side padding, which the row scrolls under. By default a pick only
  * recolors, for setup where the full themes aren't downloaded yet. With [onBrowse], the row
  * ends in a tile that opens the community themes.

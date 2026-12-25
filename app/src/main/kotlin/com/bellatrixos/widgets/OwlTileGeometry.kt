@@ -9,7 +9,7 @@ import kotlin.math.roundToInt
 
 /**
  * Turns the declarative root of a widget (Box/Flex/Anchor and their width, height, size, fill,
- * offset and anchor props) into the initial pixel rectangle of its tile on Bellatrix's native home.
+ * offset and anchor props) into the initial pixel rectangle of its tile on RunaForma's native home.
  *
  * This is only the starting geometry: a later drag/resize is kept in [WidgetLayout] as a free
  * [PixelRect]. Nothing here assigns grid cells, checks neighbours or snaps to them — OWL tiles may

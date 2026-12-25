@@ -10,7 +10,7 @@ import com.bellatrixos.upgrade.Versioned
 import com.bellatrixos.upgrade.mapEntries
 import org.json.JSONObject
 
-/** A widget's free-form rectangle on Bellatrix's native home, in device pixels. */
+/** A widget's free-form rectangle on RunaForma's native home, in device pixels. */
 data class PixelRect(
     val x: Int,
     val y: Int,
@@ -48,12 +48,12 @@ data class Cell(
 }
 
 /**
- * Deprecated: Bellatrix home is hard-coded to one page, so no face page exists. Kept so old saved data and callers
+ * Deprecated: RunaForma home is hard-coded to one page, so no face page exists. Kept so old saved data and callers
  * still compile; every tile, faces included, is on page 1.
  */
 const val FACE_PAGE = 0
 
-/** Deprecated: always false on Bellatrix's one home page. */
+/** Deprecated: always false on RunaForma's one home page. */
 @Suppress("UNUSED_PARAMETER")
 fun isFacePage(page: Int) = false
 
@@ -373,7 +373,7 @@ class WidgetLayout(
 
     /**
      * Home is hard-coded to one page: no face takes a page over. Face files are ordinary tiles on that page,
-     * so every item keeps its own cell and the classic Bellatrix grid stays visible.
+     * so every item keeps its own cell and the classic RunaForma grid stays visible.
      */
     @Suppress("UNUSED_PARAMETER")
     fun owner(items: List<HomeItem>): HomeItem? = null
@@ -383,7 +383,7 @@ class WidgetLayout(
      * first free spot. Saved cells are never rewritten here: a temporarily
      * small page (keyboard, rotation) must not destroy the user's layout.
      *
-     * Bellatrix home is hard-coded to one page, so nothing is homeless: every item gets a cell. When the grid
+     * RunaForma home is hard-coded to one page, so nothing is homeless: every item gets a cell. When the grid
      * is full, the newcomer uses the spot that overlaps existing tiles least, and is drawn last so it is
      * the one on top. Never returns anything; callers keep the old signature for compatibility.
      */

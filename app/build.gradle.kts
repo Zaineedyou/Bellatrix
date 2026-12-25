@@ -224,7 +224,7 @@ dependencies {
     implementation("org.luaj:luaj-jse:3.0.1")
     // Optional ADB/root backend for shell-level package operations (self-update installs).
     // Shizuku is an IPC bridge in the same process/runtime, not a second launcher.
-    // 12.2.0 is the newest line that still supports Bellatrix's minSdk 23.
+    // 12.2.0 is the newest line that still supports RunaForma's minSdk 23.
     implementation("dev.rikka.shizuku:api:12.2.0")
     implementation("dev.rikka.shizuku:provider:12.2.0")
 

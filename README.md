@@ -1,4 +1,7 @@
-# RunaForma
+<div align="center">
+  <img src="docs/icon.svg" alt="RunaForma" width="120"><br>
+  <b>RunaForma</b>
+</div>
 
 [![Build Release APK](https://github.com/Zaineedyou/RunaForma/actions/workflows/build-release.yml/badge.svg)](https://github.com/Zaineedyou/RunaForma/actions/workflows/build-release.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)

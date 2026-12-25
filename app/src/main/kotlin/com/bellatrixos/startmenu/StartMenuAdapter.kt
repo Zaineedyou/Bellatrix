@@ -105,7 +105,7 @@ class StartMenuAdapter(@JvmField val B: Context, @JvmField val x: MutableList<St
         const val FILTER_CODING_AGENTS = 6
         const val FILTER_LINUX = 7
 
-        /** Bellatrix's own windows; everything else with category 1 is an installed app. */
+        /** RunaForma's own windows; everything else with category 1 is an installed app. */
         private val BELLATRIX_TAGS =
             setOf(
                 "UISettings",
@@ -196,7 +196,7 @@ class StartMenuAdapter(@JvmField val B: Context, @JvmField val x: MutableList<St
     /** Tambah aplikasi bila belum terdaftar. */
     fun A(i2: Int, str: String, str2: String) {
         if (G.containsKey(str)) return
-        // Bellatrix's own Terminal is seeded first. No APK, web app or guest .desktop
+        // RunaForma's own Terminal is seeded first. No APK, web app or guest .desktop
         // entry may add a second row with the same label: the drawer shows one Terminal.
         if (
             str2.equals("Terminal", ignoreCase = true) &&

@@ -15,7 +15,7 @@ import com.bellatrixos.storage.showingStorage
 
 /**
  * Android's folder picker for the file manager; the folder picked is kept as one of the [PhoneFolders].
- * The rest of the old phone-folder row moved into Bellatrix's native Permissions page.
+ * The rest of the old phone-folder row moved into RunaForma's native Permissions page.
  */
 @Composable
 internal fun rememberAddPhoneFolder(folders: PhoneFolders): () -> Unit {

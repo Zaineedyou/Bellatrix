@@ -35,7 +35,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Every permission the launcher has, as a Bellatrix Settings page of native cards. Android keeps the
+ * Every permission the launcher has, as a RunaForma Settings page of native cards. Android keeps the
  * switches: turning one on asks with its dialog or opens its page, turning one off opens the phone's
  * settings. Replaces the Omalauncher-style permissions screen.
  */

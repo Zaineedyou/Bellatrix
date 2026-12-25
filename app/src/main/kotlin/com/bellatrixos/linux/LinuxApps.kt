@@ -2,7 +2,7 @@ package com.bellatrixos.linux
 
 import java.io.File
 
-/** Key a guest `.desktop` entry carries in Bellatrix's existing drawer, before its desktop id. */
+/** Key a guest `.desktop` entry carries in RunaForma's existing drawer, before its desktop id. */
 const val LINUX_APP_PREFIX = "linux:"
 
 /**
@@ -69,7 +69,7 @@ fun LinuxApp.matches(appId: String): Boolean {
 private val FIELD_CODE = Regex("%[fFuUdDnNickvm]")
 
 /**
- * Reads launchable entries from every guest application dir Bellatrix knows. A user entry replaces the system one
+ * Reads launchable entries from every guest application dir RunaForma knows. A user entry replaces the system one
  * with the same file name (XDG), so a NoDisplay=true file in ~/.local/share/applications hides a package's entry.
  * AppImages in the guest's Applications, Downloads and /opt are offered too: they have no .desktop file until
  * their own runtime writes one, which is why an app like Vesktop could be installed and still absent from the drawer.

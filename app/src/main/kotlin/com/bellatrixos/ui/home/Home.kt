@@ -110,7 +110,7 @@ import com.bellatrixos.ui.frame
 import com.bellatrixos.ui.passesKeys
 import com.bellatrixos.ui.keyActivated
 
-/** Home pages of JSON widgets on a snap grid, bordered and gapped like Bellatrix windows. */
+/** Home pages of JSON widgets on a snap grid, bordered and gapped like RunaForma windows. */
 @Composable
 fun HomeScreen(
     runtime: Runtime,
@@ -191,7 +191,7 @@ fun HomeScreen(
                 "drawer" -> state.open()
                 "settings" -> runtime.showNativeSettings()
                 // "page:N" is kept for old widgets: the launcher closes what covers home and returns to its one page.
-                // A face left of page 1 no longer exists, so every page number means the same Bellatrix home.
+                // A face left of page 1 no longer exists, so every page number means the same RunaForma home.
                 else ->
                     action.removePrefix("page:").takeIf { it != action }?.toIntOrNull()?.let {
                         state.close()
@@ -224,7 +224,7 @@ fun HomeScreen(
         arrange.drop()
         showPage = lastPage[screen] ?: homePage()
     }
-    // The drawer pins apps to Bellatrix's one home page, wherever a tile was dragged. At start, pinned apps load
+    // The drawer pins apps to RunaForma's one home page, wherever a tile was dragged. At start, pinned apps load
     // before widgets, so until widgets have loaded home keeps to that page rather than whatever stands at its index.
     val listed = remember { arrayOf(slots) }
     LaunchedEffect(pager.currentPage, slots, engine.loaded) {
@@ -318,7 +318,7 @@ fun HomeScreen(
         state.withAgent(runtime, "Edit ${spec.name}") { editWidgetCommand(it, spec) }
     }
 
-    /** Opens the file itself in Bellatrix's editor: no Linux, no agent, no second launcher screen. */
+    /** Opens the file itself in RunaForma's editor: no Linux, no agent, no second launcher screen. */
     fun editFile(spec: WidgetSpec) {
         state.editing = null
         scope.launch { runtime.edit(OwlBars.guestPath(spec.file.name)) }
@@ -511,7 +511,7 @@ fun HomeScreen(
                     if (linuxState == LinuxPhase.Installed) {
                         state.withAgent(runtime, "New widget") { newOwlCommand(it, OwlKind.Widget) }
                     } else {
-                        // No Linux needed to make a widget: the file opens in Bellatrix's own editor.
+                        // No Linux needed to make a widget: the file opens in RunaForma's own editor.
                         scope.launch { OwlBars.newWidget(context, runtime) }
                     }
                 }
@@ -561,7 +561,7 @@ fun HomeScreen(
 
 
 /**
- * An invitation on Bellatrix's one empty home page to have [agent] build a widget, or to take one from the store.
+ * An invitation on RunaForma's one empty home page to have [agent] build a widget, or to take one from the store.
  */
 @Composable
 private fun PageInvite(
@@ -596,7 +596,7 @@ private fun PageInvite(
 internal fun createWithLabel(agent: String?): String =
     agent?.let { stringResource(R.string.home_create_with, it.lowercase()) } ?: stringResource(R.string.home_create_with_an_agent)
 
-/** Bellatrix home is hard-coded to one page: no empty feed page, no second tile page, no face page. */
+/** RunaForma home is hard-coded to one page: no empty feed page, no second tile page, no face page. */
 @Suppress("UNUSED_PARAMETER")
 internal fun pagerPages(
     pages: List<Int>,
@@ -613,7 +613,7 @@ internal fun homePageIn(
 ): Int = 1
 
 /**
- * The pager's slots. Bellatrix always passes one page and [per] 1, so this is the one home page; the old paired and
+ * The pager's slots. RunaForma always passes one page and [per] 1, so this is the one home page; the old paired and
  * full-page branches stay only for callers from before the single hard-coded page.
  */
 internal fun slotsOf(

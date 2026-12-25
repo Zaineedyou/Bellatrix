@@ -2,14 +2,14 @@ package com.bellatrixos.theme
 
 import java.io.File
 
-/** Video extensions Bellatrix keeps as-is: Android's player picks the codec it supports on this phone. */
+/** Video extensions RunaForma keeps as-is: Android's player picks the codec it supports on this phone. */
 val VIDEO_EXTENSIONS =
     setOf(
         "mp4", "m4v", "webm", "mkv", "3gp", "3g2", "mov", "avi", "mpeg", "mpg", "ts", "m2ts",
         "mts", "flv", "wmv", "ogv", "divx", "f4v", "vob", "asf", "rmvb", "mpv", "m2v",
     )
 
-/** Image extensions Bellatrix can decode; animated ones are shown by the live wallpaper. */
+/** Image extensions RunaForma can decode; animated ones are shown by the live wallpaper. */
 val WALLPAPER_IMAGE_EXTENSIONS =
     setOf(
         "png", "jpg", "jpeg", "jpe", "webp", "gif", "apng", "avif", "heic", "heif", "bmp", "tiff",

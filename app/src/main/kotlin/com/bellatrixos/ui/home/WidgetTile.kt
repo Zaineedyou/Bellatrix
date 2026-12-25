@@ -67,11 +67,11 @@ internal fun WidgetTile(
     /** Where Linux stands, if the widget needs it and it isn't running: a placeholder keeps its cells. */
     waitsForLinux: LinuxPhase? = null,
     onInstallLinux: () -> Unit = {},
-    /** Kept for callers from before Bellatrix's one home page; faces are ordinary tiles now. */
+    /** Kept for callers from before RunaForma's one home page; faces are ordinary tiles now. */
     keyboard: Float = 0f,
 ) {
     @Suppress("UNUSED_VARIABLE")
-    // Bellatrix has one home page: a face is an ordinary tile, with the same native frame as a widget.
+    // RunaForma has one home page: a face is an ordinary tile, with the same native frame as a widget.
     val bare = false
     Box(
         modifier
@@ -254,7 +254,7 @@ private fun ScreenInset(
     SideEffect { instance.setScreenInset(dp) }
 }
 
-/** A widget's screen { }, full screen over home in an Bellatrix window titled by its `title` or the widget's name. */
+/** A widget's screen { }, full screen over home in an RunaForma window titled by its `title` or the widget's name. */
 @Composable
 internal fun WidgetScreenPanel(
     spec: WidgetSpec,

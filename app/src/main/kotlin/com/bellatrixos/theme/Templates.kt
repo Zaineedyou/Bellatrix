@@ -1,6 +1,6 @@
 package com.bellatrixos.theme
 
-/** The subset of Bellatrix's template syntax that doesn't depend on Hyprland. */
+/** The subset of RunaForma's template syntax that doesn't depend on Hyprland. */
 object Templates {
     private val TOKEN = Regex("""\{\{\s*([^}]+?)\s*\}\}""")
 

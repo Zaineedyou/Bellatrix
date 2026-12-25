@@ -25,7 +25,7 @@ private fun agentCommand(
     readOnly: Boolean = false,
 ) = "cd ~/${WidgetEngine.GUEST_DIR} && ${agentInvocation(agentBin, prompt, readOnly)}; exec bash"
 
-/** Session about Bellatrix themes: an agent creates or edits local theme folders in ~/.config/bellatrix/themes. */
+/** Session about RunaForma themes: an agent creates or edits local theme folders in ~/.config/bellatrix/themes. */
 fun editThemeCommand(agentBin: String) =
     "cd ~/.config/bellatrix/themes && " +
         agentInvocation(

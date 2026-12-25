@@ -11,7 +11,7 @@ import com.bellatrixos.ui.files.isText
 import com.bellatrixos.widgets.UINotification
 import java.io.File
 
-/** Membuka berkas lewat aplikasi sistem atau jendela Bellatrix. */
+/** Membuka berkas lewat aplikasi sistem atau jendela RunaForma. */
 object FileIntent {
     /** Diganti dari `MainActivityIn` sampai interface tersebut ikut dimigrasikan. */
     fun interface AppLauncher {
@@ -37,14 +37,14 @@ object FileIntent {
                 } catch (_: Exception) {
                 }
             }
-            // No app outside Bellatrix knows this extension: the editor can still read and write it.
+            // No app outside RunaForma knows this extension: the editor can still read and write it.
             openEditor(context, file)
         } catch (_: Exception) {
             openEditor(context, file)
         }
     }
 
-    /** The Bellatrix app that shows [file] by its extension, or null when no app claims it. */
+    /** The RunaForma app that shows [file] by its extension, or null when no app claims it. */
     @JvmStatic
     fun appTag(file: File): String? = when (FileExtensions.c(file.name)) {
         "3gp", "mkv", "mp4", "mov", "mpg", "mpeg", "webm" -> "UIVideo"

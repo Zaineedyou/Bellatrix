@@ -81,7 +81,7 @@ class LinuxService : Service() {
     /**
      * Goes (or stays) foreground, with the microphone type when asked and allowed.
      * Returns whether the microphone type is in effect. The type is what lets
-     * Android keep delivering microphone audio while no Bellatrix activity is
+     * Android keep delivering microphone audio while no RunaForma activity is
      * visible (a guest in a voice call, the user in another app).
      */
     private fun foreground(withMicrophone: Boolean): Boolean {
@@ -98,7 +98,7 @@ class LinuxService : Service() {
                 false
             }
         }
-        // Bellatrix's minSdk is older than the typed call; use the two-argument one there.
+        // RunaForma's minSdk is older than the typed call; use the two-argument one there.
         @Suppress("DEPRECATION")
         startForeground(1, notification)
         return false

@@ -29,7 +29,7 @@ import com.bellatrixos.windows.installed_apps.models.InstalledApp
 import kotlinx.coroutines.flow.collect
 
 /**
- * An owl app (`app "name" { }`) inside a normal Bellatrix floating window.
+ * An owl app (`app "name" { }`) inside a normal RunaForma floating window.
  *
  * The same spec and live instance the full-screen task uses are rendered here, with the launcher's own title bar,
  * drag/resize, taskbar entry and close button. Full-screen stays the default tap; this fragment is the "open in

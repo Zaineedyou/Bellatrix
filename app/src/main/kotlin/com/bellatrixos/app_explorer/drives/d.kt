@@ -200,7 +200,7 @@ class d : DriveAdapter.OnItemClickListener, UIContextMenu.OnMenuItemClickListene
         menu.e(view, view.width, -view.height)
     }
 
-    /** Opens one of the OWL surface files in Bellatrix's editor through the one app runtime. */
+    /** Opens one of the OWL surface files in RunaForma's editor through the one app runtime. */
     private fun editOwlSurface(
         context: Context,
         name: String,

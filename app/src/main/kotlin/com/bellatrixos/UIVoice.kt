@@ -23,7 +23,7 @@ import com.bellatrixos.windows.WindowSize
 import com.bellatrixos.windows.Windows
 
 /**
- * Voice as a Bellatrix window, not another Android task. The content is the same
+ * Voice as a RunaForma window, not another Android task. The content is the same
  * [VoiceScreen], hosted in the launcher's own floating frame and taskbar entry.
  */
 class UIVoice : UIFragment() {

@@ -1,6 +1,6 @@
 package com.bellatrixos.variables
 
-/** Tautan resmi proyek Bellatrix. */
+/** Tautan resmi proyek RunaForma. */
 object AppLinks {
     const val REPO_URL = "https://github.com/Zaineedyou/RunaForma"
     const val RELEASES_URL = "$REPO_URL/releases"

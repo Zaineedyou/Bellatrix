@@ -80,7 +80,7 @@ import com.bellatrixos.ui.glassBackground
 import com.bellatrixos.ui.frame
 
 /**
- * Pixel geometry of the home grid: cells separated by Bellatrix-style gaps, as many rows of
+ * Pixel geometry of the home grid: cells separated by RunaForma-style gaps, as many rows of
  * square-ish cells as fit, but never fewer than the [used] rows tiles were placed on. A layout
  * made on a tall screen keeps its arrangement on a squarer one (a foldable's inner screen) with
  * shorter cells, rather than tiles stacking. [turned] (landscape) lays portrait's grid on its
@@ -750,7 +750,7 @@ internal fun HomeGrid(
         ) {
             // A face's nodes say here when they take a long press, so the menu doesn't open for it too.
             CompositionLocalProvider(LocalLongPressClaim provides claims) {
-                // Bellatrix has one home page, so there is nothing to swipe to; the pager still gives the native grid
+                // RunaForma has one home page, so there is nothing to swipe to; the pager still gives the native grid
                 // its scroll/keyboard behavior. Widgets compose on the one page and wait for it to be visible.
                 val homeCovered = LocalHomeCovered.current
                 HorizontalPager(pager, Modifier.fillMaxSize(), beyondViewportPageCount = 2, key = { slots.getOrNull(it)?.first() ?: -it }, userScrollEnabled = !locked && slots.size > 1) { slot ->

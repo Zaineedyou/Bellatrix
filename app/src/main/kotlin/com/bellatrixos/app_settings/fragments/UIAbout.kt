@@ -25,7 +25,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/** Halaman "About" pengaturan, disusun seperti About di Windows 11: device name, Device specifications, lalu Bellatrix specifications. */
+/** Halaman "About" pengaturan, disusun seperti About di Windows 11: device name, Device specifications, lalu RunaForma specifications. */
 class UIAbout : Fragment() {
     @JvmField var A0: TextView? = null
     @JvmField var B0: TextView? = null
@@ -64,7 +64,7 @@ class UIAbout : Fragment() {
                 B0?.width = A0?.width ?: 0
                 val context = t0 ?: return
                 // Live Android values, read the way a monitor like btop would: the name the
-                // user gave this device in Android settings (a Bellatrix rename wins), the
+                // user gave this device in Android settings (a RunaForma rename wins), the
                 // CPU from /proc/cpuinfo with core count and top clock, ANDROID_ID, the
                 // input devices actually present, and the package's first install time.
                 val deviceNameText = SharedPrefs.f4755a?.getString("system_user_name", null)

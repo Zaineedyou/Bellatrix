@@ -38,7 +38,7 @@ data class StoreMessage(
 /**
  * The marketplace for one [kind]: a reviewed catalog published from a GitHub repo to
  * GitHub Pages, widgets in index.json, faces in faces.json and apps in apps.json. Installs
- * are checked against the catalog's SHA-256, land on Bellatrix's one home page (an app in the drawer),
+ * are checked against the catalog's SHA-256, land on RunaForma's one home page (an app in the drawer),
  * and remember which version and commands were approved, so an update that changes them asks again. A face with
  * several files installs them all as ordinary tiles on that page; each stays the user's to remove, and an update
  * replaces only the ones still there.
@@ -199,7 +199,7 @@ class Market(
     fun changedSinceApproval(e: CatalogEntry) = installedVersion(e)?.let { it.commands != e.commands || it.requires != e.requires } == true
 
     /**
-     * Downloads, verifies and installs [e] on Bellatrix's one home page, or updates it: an update replaces only the
+     * Downloads, verifies and installs [e] on RunaForma's one home page, or updates it: an update replaces only the
      * pages still on home. [page] is kept for old callers and ignored. Its packages install right after. Returns an error, or null.
      */
     suspend fun install(
@@ -233,7 +233,7 @@ class Market(
                     picked.associateWith { n -> httpGet(BASE + paths[n].first) }
                 }
             if (bytes.any { (n, b) -> sha256Hex(b) != paths[n].second }) return StoreMessage(R.string.store_download_mismatch)
-            // Bellatrix has one home page: a widget or face already there keeps its place, and a new one lands on
+            // RunaForma has one home page: a widget or face already there keeps its place, and a new one lands on
             // that same page at the least crowded spot. Apps go in the drawer, on no page. All of an entry's
             // pages are picked first: home doesn't know one is taken until its file loads.
             val fresh = picked.filter { !exists[it] }

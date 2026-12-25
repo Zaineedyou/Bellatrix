@@ -15,7 +15,7 @@ private val NON_COLOR_KEYS = setOf("mode", "theme_type")
 fun IntArray?.joinToString(separator: String): String = this?.joinToString(separator) ?: ""
 
 /**
- * Parses an Bellatrix `colors.toml` and resolves the derived names that
+ * Parses an RunaForma `colors.toml` and resolves the derived names that
  * templates use, mirroring the cascade in bellatrix-theme-color.
  */
 object ThemeColors {

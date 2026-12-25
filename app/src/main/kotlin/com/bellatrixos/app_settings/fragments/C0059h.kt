@@ -43,7 +43,7 @@ class C0059h(@JvmField val u: UIBackground) :
         val context = background.t0 ?: return
         background.b0(true)
 
-        // The same picked file also becomes the theme's saved background, so Bellatrix's own
+        // The same picked file also becomes the theme's saved background, so RunaForma's own
         // live wallpaper sees it even when the launcher is not in front. The Background page
         // stays the only place the user has to go to.
         (context.applicationContext as? App)?.runtime?.let { runtime ->

@@ -25,7 +25,7 @@ import kotlin.math.roundToInt
  *
  * There is no second taskbar and no overlay View: this reads the compiled panel's root `Box` and changes the
  * real taskbar's background, corners, border, padding, item gaps and icon tint. A transparent file restores
- * Bellatrix's shipped taskbar exactly. The home Compose surface watches the file list and calls [apply], so
+ * RunaForma's shipped taskbar exactly. The home Compose surface watches the file list and calls [apply], so
  * saving `taskbar.owl` updates the native bar within a second through the one [App.runtime].
  */
 object NativeTaskbarSkin {

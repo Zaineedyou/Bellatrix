@@ -288,7 +288,7 @@ internal fun PromptBar(
                 style = Mono.copy(color = Palette.red, fontSize = TextSize.Small),
             )
         }
-        // Bellatrix's own bar. taskbar.owl draws over this real bar rather than adding a strip below it:
+        // RunaForma's own bar. taskbar.owl draws over this real bar rather than adding a strip below it:
         // a transparent file leaves the native bar alone, while its nodes can tint or cover the whole thing.
         Box(Modifier.fillMaxWidth().onSizeChanged { frame = it.height }) {
             Row(
@@ -322,7 +322,7 @@ internal fun PromptBar(
                                 // Tapped (or Super+D): the panel opens. Mid-swipe it's already showing.
                                 if (it.isFocused && !panelShown) state.open()
                             }
-                            // Esc closes the drawer, as Bellatrix's launcher does, before the soft keyboard can keep it to itself.
+                            // Esc closes the drawer, as RunaForma's launcher does, before the soft keyboard can keep it to itself.
                             .onInterceptKeyBeforeSoftKeyboard { e ->
                                 if (e.key != Key.Escape || !panelShown) return@onInterceptKeyBeforeSoftKeyboard false
                                 if (e.type == KeyEventType.KeyUp) {

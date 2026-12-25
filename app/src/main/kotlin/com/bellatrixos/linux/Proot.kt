@@ -23,7 +23,7 @@ private const val FAST_LANE = "/usr/local/lib/libfastpath.so"
  * Ported 1:1 from Omalauncher's `linux.Proot`: the proot command
  * line, the environment, the binds, the temporary-directory handling and the
  * process bookkeeping are unchanged. The launcher-specific binds for widgets,
- * style and home point at Bellatrix's OWL directories under ~/.config/bellatrix.
+ * style and home point at RunaForma's OWL directories under ~/.config/bellatrix.
  */
 class Proot(
     private val context: Context,
@@ -90,7 +90,7 @@ class Proot(
     private val fastLaneSource = File(nativeDir, "libfastpath.so")
     private val fastLane = File(rootfs, FAST_LANE.removePrefix("/"))
 
-    /** Guest-visible copies of the launcher's data, at Bellatrix's exact paths. */
+    /** Guest-visible copies of the launcher's data, at RunaForma's exact paths. */
     private val dataBinds =
         listOf(
             GUEST_HOME + "/.config/bellatrix/widgets" to File(filesDir, "widgets"),

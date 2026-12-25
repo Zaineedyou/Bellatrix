@@ -12,7 +12,7 @@ import org.luaj.vm2.lib.jse.CoerceJavaToLua
 
 /**
  * The `nativeui` global exposed to ~/.config/bellatrix/native-ui/ui.lua.
- * Every call lands on an existing Bellatrix View, adapter, activity or store;
+ * Every call lands on an existing RunaForma View, adapter, activity or store;
  * none of them starts a parallel launcher or a replacement screen.
  */
 class NativeUiApi(
@@ -151,7 +151,7 @@ class NativeUiApi(
         }
     }
 
-    /** Opens any existing Bellatrix window key through the launcher's own window manager. */
+    /** Opens any existing RunaForma window key through the launcher's own window manager. */
     @JvmOverloads
     fun launch(
         key: String,
@@ -160,7 +160,7 @@ class NativeUiApi(
         NativeUiLook.whenMainReady { activity -> activity.c0(key, data.takeIf { it.isNotBlank() }) }
     }
 
-    /** Opens an existing Bellatrix Settings window; no new Settings Activity is created. */
+    /** Opens an existing RunaForma Settings window; no new Settings Activity is created. */
     @JvmOverloads
     fun settings(page: String = "") {
         NativeUiLook.whenMainReady { activity -> activity.c0("UISettings", page.takeIf { it.isNotBlank() }) }

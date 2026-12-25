@@ -369,7 +369,7 @@ class AndroidAppCatalog(
 
     /**
      * Opens an Android app in a system freeform window. Unlike owl and guest Linux apps, a third-party APK's
-     * Activity cannot be hosted inside Bellatrix's window layer, so Android draws the frame here; the system can
+     * Activity cannot be hosted inside RunaForma's window layer, so Android draws the frame here; the system can
      * ignore the request when freeform windows are turned off for this user.
      */
     fun openInWindow(app: AndroidApp) = openInWindow(app.component, app.profile)

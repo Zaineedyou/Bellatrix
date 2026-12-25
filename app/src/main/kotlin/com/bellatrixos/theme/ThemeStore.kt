@@ -42,7 +42,7 @@ class BundledTheme(
 }
 
 /**
- * Bellatrix themes: local files under ~/.config/bellatrix/themes, shipped
+ * RunaForma themes: local files under ~/.config/bellatrix/themes, shipped
  * defaults in the app's own theme dir. There is no upstream release, catalog
  * or installer: a coding agent or the user writes theme files, and the launcher
  * picks them up. Applying one recolors the launcher, swaps the wallpaper and,
@@ -174,7 +174,7 @@ class ThemeStore(
             if (!liveWallpaperActive) requestLiveWallpaper()
             return
         }
-        // A still picture belongs to the phone, not to a second Bellatrix layer. Setting it here
+        // A still picture belongs to the phone, not to a second RunaForma layer. Setting it here
         // also retires our old live wallpaper, so home follows whatever Android shows next.
         val bitmap = decodeForSystemWallpaper(file, context) ?: return
         val done = writeSystemWallpaper(bitmap)
@@ -185,7 +185,7 @@ class ThemeStore(
         }
     }
 
-    /** Applies a decoded picture as the phone's wallpaper; home then follows the phone, not a Bellatrix copy. */
+    /** Applies a decoded picture as the phone's wallpaper; home then follows the phone, not a RunaForma copy. */
     fun setSystemWallpaper(bitmap: Bitmap) {
         scope.launch {
             if (writeSystemWallpaper(bitmap)) {
@@ -365,7 +365,7 @@ class ThemeStore(
         private const val RENDERED_BY = "rendered_by"
         const val DEFAULT_THEME = "tokyo-night"
 
-        /** The shipped palette: these are Bellatrix's built-in colors. */
+        /** The shipped palette: these are RunaForma's built-in colors. */
         private const val BUILTIN_COLORS =
             "background = \"#1a1b26\"\n" +
                 "foreground = \"#c0caf5\"\n" +

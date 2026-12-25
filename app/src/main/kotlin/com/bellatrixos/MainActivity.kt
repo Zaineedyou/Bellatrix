@@ -244,7 +244,7 @@ class MainActivity : AppCompatActivity(), MainActivityIn, OnVolumeChangeListener
     @JvmField val p1: String = "TARGET_TASKBAR"
 
     companion object {
-        /** Runtime fallback: open Bellatrix Settings at this nav id once home is up. */
+        /** Runtime fallback: open RunaForma Settings at this nav id once home is up. */
         const val EXTRA_SETTINGS_PAGE = "bellatrix_settings_page"
 
         @JvmField
@@ -440,7 +440,7 @@ class MainActivity : AppCompatActivity(), MainActivityIn, OnVolumeChangeListener
     }
 
     /**
-     * Bellatrix's X button. It used to call Windows.a(), which only hid the fragment:
+     * RunaForma's X button. It used to call Windows.a(), which only hid the fragment:
      * the window stayed alive in the taskbar, focus was never handed back, and the
      * start-menu touch overlay could stay visible and swallow touches on other windows.
      * Every X in the shell now goes through the real close path.
@@ -547,7 +547,7 @@ class MainActivity : AppCompatActivity(), MainActivityIn, OnVolumeChangeListener
             wallpaperVideoManager.b.release()
             this.l1 = null
         }
-        // The picked picture goes to the phone's wallpaper; home then draws that, not a Bellatrix copy.
+        // The picked picture goes to the phone's wallpaper; home then draws that, not a RunaForma copy.
         if (bitmap != null) (application as? App)?.runtime?.themes?.setSystemWallpaper(bitmap)
         applySystemWallpaper()
         StartMenu.f4780e?.a(true)
@@ -1505,7 +1505,7 @@ class MainActivity : AppCompatActivity(), MainActivityIn, OnVolumeChangeListener
         if (existing != null) p(existing) else runtime.terminal(null, "Terminal")
     }
 
-    /** Keeps every guest window routed into a Bellatrix window, including taskbar Terminal taps. */
+    /** Keeps every guest window routed into a RunaForma window, including taskbar Terminal taps. */
     private fun installRuntimeHooks() {
         val runtime = (application as App).runtime
         // Every guest window, from any tile or the drawer, becomes a floating home window. Missing Linux goes
@@ -1523,7 +1523,7 @@ class MainActivity : AppCompatActivity(), MainActivityIn, OnVolumeChangeListener
         runtime.onAppsChanged = {
             if (!isFinishing && !isDestroyed) runOnUiThread { M0?.D(null) }
         }
-        // Guest Files uses Bellatrix's Explorer window, never their old tasks.
+        // Guest Files uses RunaForma's Explorer window, never their old tasks.
         runtime.openExplorer = { guestPath ->
             if (!isFinishing && !isDestroyed) runOnUiThread { c0("UIExplorer", UIExplorer.filesArg(guestPath)) }
         }
@@ -1532,7 +1532,7 @@ class MainActivity : AppCompatActivity(), MainActivityIn, OnVolumeChangeListener
             // is a new conversation, not just a return from the taskbar.
             if (!isFinishing && !isDestroyed) runOnUiThread { c0("UIVoice", "reopen") }
         }
-        // Coding Agents and Linux are pages of this one Bellatrix Settings window, never OWL screens.
+        // Coding Agents and Linux are pages of this one RunaForma Settings window, never OWL screens.
         runtime.openCodingAgents = { if (!isFinishing && !isDestroyed) runOnUiThread { c0("UISettings", "10") } }
         runtime.openLinuxSettings = { if (!isFinishing && !isDestroyed) runOnUiThread { c0("UISettings", "9") } }
         runtime.openLicenses = { if (!isFinishing && !isDestroyed) runOnUiThread { c0("UISettings", "17") } }

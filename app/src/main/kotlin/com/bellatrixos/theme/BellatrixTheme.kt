@@ -4,10 +4,10 @@ import java.io.File
 import java.nio.file.Files
 
 /**
- * A Bellatrix theme: a directory of colors, images and optional guest config
+ * A RunaForma theme: a directory of colors, images and optional guest config
  * fragments under ~/.config/bellatrix/themes. Agents and the user can add or
  * change one by writing files; the launcher rescans it. There is no upstream
- * theme source and no catalog: the theme is Bellatrix's own.
+ * theme source and no catalog: the theme is RunaForma's own.
  */
 private val IMAGE_EXTENSIONS = listOf("png", "jpg", "jpeg", "webp")
 private val NUMBERED = Regex("^[0-9]+-")
@@ -81,7 +81,7 @@ class BellatrixTheme(
 }
 
 /**
- * Where Bellatrix themes are: [builtIn] shipped with the launcher, [user]
+ * Where RunaForma themes are: [builtIn] shipped with the launcher, [user]
  * (~/.config/bellatrix/themes), and per-theme extra backgrounds. All are files
  * an agent can change; a broken theme is skipped and reported.
  */

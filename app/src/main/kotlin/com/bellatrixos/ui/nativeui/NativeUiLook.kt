@@ -35,7 +35,7 @@ import java.util.WeakHashMap
 import kotlin.math.roundToInt
 
 /**
- * Applies look.toml and ui.lua to Bellatrix's existing views. It walks the real
+ * Applies look.toml and ui.lua to RunaForma's existing views. It walks the real
  * view hierarchy, matches native ids and classes, and changes their layout and
  * drawables in place. No replacement activity, screen or renderer is involved.
  */
@@ -80,7 +80,7 @@ object NativeUiLook {
         val imageTint: ColorStateList?,
     )
 
-    /** One touch listener per hooked native view; it observes gestures without consuming Bellatrix's own actions. */
+    /** One touch listener per hooked native view; it observes gestures without consuming RunaForma's own actions. */
     private class HookState {
         val events = HashSet<String>()
         var owner = WeakReference<View>(null)
@@ -182,7 +182,7 @@ object NativeUiLook {
 
     fun currentActivity(): Activity? = active?.get()
 
-    /** Runs a window action now, or after Bellatrix home resumes; scripts can start before it does. */
+    /** Runs a window action now, or after RunaForma home resumes; scripts can start before it does. */
     fun whenMainReady(action: (MainActivityIn) -> Unit) {
         val activity = currentActivity()
         if (activity is MainActivityIn) {
@@ -211,7 +211,7 @@ object NativeUiLook {
         for ((root, entry) in entries()) apply(root, entry.surface ?: entry.activity?.let(::surfaceOf))
     }
 
-    /** Drops Lua-added rules and hooks so a deleted script restores Bellatrix's own look. */
+    /** Drops Lua-added rules and hooks so a deleted script restores RunaForma's own look. */
     fun clearScript() {
         if (scriptRules.isEmpty() && hooks.isEmpty() && directOriginals.isEmpty() && directAdapters.isEmpty()) return
         scriptRules = emptyList()
@@ -239,7 +239,7 @@ object NativeUiLook {
         }
     }
 
-    /** Lua's adapter edits are captured here so deleting the script restores Bellatrix's own data. */
+    /** Lua's adapter edits are captured here so deleting the script restores RunaForma's own data. */
     fun rememberAdapter(adapter: ArrayAdapter<String>) {
         synchronized(directAdapters) {
             if (!directAdapters.containsKey(adapter)) {
@@ -671,7 +671,7 @@ object NativeUiLook {
     }
 
     /**
-     * Attaches one passive touch observer. Bellatrix's own touch, click and
+     * Attaches one passive touch observer. RunaForma's own touch, click and
      * long-click listeners keep running; the observer returns whatever the
      * native touch listener returned and never consumes a touch by itself.
      */
@@ -721,7 +721,7 @@ object NativeUiLook {
         }
     }
 
-    /** Best-effort access to a listener Bellatrix already put on the view; hidden API access may be blocked. */
+    /** Best-effort access to a listener RunaForma already put on the view; hidden API access may be blocked. */
     private fun existingTouchListener(view: View): View.OnTouchListener? =
         runCatching {
             val infoField = View::class.java.getDeclaredField("mListenerInfo")

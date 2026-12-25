@@ -7,7 +7,7 @@ import android.widget.TextView
 import org.luaj.vm2.LuaFunction
 
 /**
- * One existing Bellatrix View as a Lua handle. Every method edits that View
+ * One existing RunaForma View as a Lua handle. Every method edits that View
  * in place; it never creates a replacement panel or a second renderer.
  */
 class LuaView(

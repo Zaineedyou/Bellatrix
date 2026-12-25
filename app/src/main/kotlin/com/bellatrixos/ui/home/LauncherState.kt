@@ -56,7 +56,7 @@ class LauncherState {
     var barHeight by mutableIntStateOf(0)
 
     /**
-     * Deprecated: Bellatrix has one home page and faces are ordinary tiles, so this is always false. Kept for callers
+     * Deprecated: RunaForma has one home page and faces are ordinary tiles, so this is always false. Kept for callers
      * from before face pages were removed.
      */
     var faceShowing by mutableStateOf(false)

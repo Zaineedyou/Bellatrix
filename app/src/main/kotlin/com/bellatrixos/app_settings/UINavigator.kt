@@ -83,7 +83,7 @@ class UINavigator {
 
         @JvmStatic
         fun a(i2: Int, relativeLayout: RelativeLayout?): Fragment? {
-            // Bellatrix-native pages for the ported features: never the old Compose/Material screens.
+            // RunaForma-native pages for the ported features: never the old Compose/Material screens.
             if (i2 == 17) return UILicenses()
             if (i2 == 18) return UIAboutProject()
             if (i2 == 71) return UIPermissions()

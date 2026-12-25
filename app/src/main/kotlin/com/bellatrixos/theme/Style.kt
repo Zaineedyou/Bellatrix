@@ -96,7 +96,7 @@ object ColorSpec {
 
     private val HEX = Regex("#[0-9a-f]{6}")
 
-    /** The names every theme has once [ThemeColors.resolve] ran, plus the optional ones Bellatrix's themes use. */
+    /** The names every theme has once [ThemeColors.resolve] ran, plus the optional ones RunaForma's themes use. */
     val NAMES: Set<String> =
         buildSet {
             addAll(listOf("background", "foreground", "accent", "cursor", "muted", "selection", "selection_background", "selection_foreground"))

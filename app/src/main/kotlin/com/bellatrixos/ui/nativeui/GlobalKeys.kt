@@ -3,7 +3,7 @@ package com.bellatrixos.ui.nativeui
 import android.view.KeyEvent
 
 /**
- * The one process-wide key dispatcher. Each Bellatrix activity offers a key to
+ * The one process-wide key dispatcher. Each RunaForma activity offers a key to
  * this object first; a binding that matches is consumed before the view, the
  * terminal or Android sees it. A bare key is never a binding, so typing is safe.
  */

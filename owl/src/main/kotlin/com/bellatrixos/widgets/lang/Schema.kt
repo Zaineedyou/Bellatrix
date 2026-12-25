@@ -213,7 +213,7 @@ internal val SINCE =
         listOf("media(\"seek\")", "media(\"speed\")", "media(\"action\")").associateWith { 23 } +
         // owl 23: how strong a haptic() is.
         mapOf(HAPTIC_STRENGTH to 23) +
-        // owl 24: Waybar-style declarative layout on the Bellatrix home screen.
+        // owl 24: Waybar-style declarative layout on the RunaForma home screen.
         listOf("Flex", "Anchor", "anchor").associateWith { 24 } +
         // owl 25: the drawer action that opens an app in a window, from appAction(word, key).
         mapOf("appAction(\"window\")" to 25)

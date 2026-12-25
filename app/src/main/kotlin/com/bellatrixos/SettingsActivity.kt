@@ -6,7 +6,7 @@ import android.os.Bundle
 /**
  * Compatibility for old shortcuts and widget links that still start `.SettingsActivity`
  * with a `page` extra. There is no settings screen here: every page name is forwarded to
- * Bellatrix's one native Settings window, then this empty activity goes away.
+ * RunaForma's one native Settings window, then this empty activity goes away.
  */
 class SettingsActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {

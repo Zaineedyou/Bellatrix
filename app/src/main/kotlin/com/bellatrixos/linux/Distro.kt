@@ -18,7 +18,7 @@ data class RootfsSource(
  * differ between systems lives here: where the rootfs comes from, and the commands of the package manager.
  *
  * Ported 1:1 from Omalauncher `linux.Distro`; the only change is that Compose's
- * `mutableStateOf` is replaced by a plain volatile field (Bellatrix does not depend on Compose).
+ * `mutableStateOf` is replaced by a plain volatile field (RunaForma does not depend on Compose).
  */
 enum class Distro(
     val id: String,

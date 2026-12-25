@@ -21,7 +21,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Third-party notices as a Bellatrix Settings page: one native collapse card per component, with the
+ * Third-party notices as a RunaForma Settings page: one native collapse card per component, with the
  * component's notice, website/source links and license text inside its dropdown. Replaces the old
  * Omalauncher-style licenses screen.
  */

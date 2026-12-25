@@ -64,7 +64,7 @@ import com.bellatrixos.ui.linuxWindowInput
  * app_id, and the window manager hands that toplevel to the tile rather than
  * opening an activity for it.
  *
- * A tile is inert until tapped; Bellatrix has one home page, so there is no page swipe to handle, and the drawer
+ * A tile is inert until tapped; RunaForma has one home page, so there is no page swipe to handle, and the drawer
  * opens from its own gesture. Tapping gives the tile the keyboard and its touches, until a tap outside, Back, or
  * the tile losing focus. A widget's own text field (an Input) that takes the keyboard is treated the same way: its
  * tile lifts above the keyboard and lets go on the same tap outside or Back. A Browser tile's page too:

@@ -62,7 +62,7 @@ private class CountingInputStream(source: InputStream) : FilterInputStream(sourc
     ): Int = super.read(b, off, len).also { if (it > 0) count += it }
 }
 
-/** Idempotent step journal, replacing Bellatrix's upgrade StepJournal. */
+/** Idempotent step journal, replacing RunaForma's upgrade StepJournal. */
 private class StepJournal(private val file: File) {
     private val ids = HashSet<String>()
 
@@ -146,7 +146,7 @@ private class Step(
 
 /**
  * Sets up the Void Linux rootfs and keeps it current. Ported 1:1 from
- * Bellatrix's Bootstrap for the parts a terminal needs; the coding-agent
+ * RunaForma's Bootstrap for the parts a terminal needs; the coding-agent
  * steps are intentionally not part of this port.
  */
 class Bootstrap(
@@ -193,7 +193,7 @@ class Bootstrap(
         listOf(
             Step("rootfs", Stage.Download, R.string.linux_step_download, network = true) { installRootfs() },
             Step("etc-2", Stage.Configure, R.string.linux_step_configure, network = false) { configure() },
-            // foot aborts if either include is missing. Bellatrix's theme isn't part of
+            // foot aborts if either include is missing. RunaForma's theme isn't part of
             // this port, so seed both targets. The new id also migrates installs whose
             // foot.ini still points at the old state path.
             Step(
@@ -625,7 +625,7 @@ class Bootstrap(
         }
         File(root, "etc/hosts").writeText("127.0.0.1 localhost\n::1 localhost\n")
         File(root, "etc/locale.conf").writeText("LANG=C.UTF-8\n")
-        // foot.ini: Bellatrix's phone-sized defaults, with our font include.
+        // foot.ini: RunaForma's phone-sized defaults, with our font include.
         File(root, "root/.config/foot/foot.ini").apply {
             parentFile?.mkdirs()
             writeText(FOOT_INI)

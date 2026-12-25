@@ -6,7 +6,7 @@ import kotlin.math.pow
 
 /**
  * The color mode chosen in Settings > Personalize > Colors. Light, Dark and System use
- * the fixed Bellatrix colors; only Custom paints surfaces with the picked color.
+ * the fixed RunaForma colors; only Custom paints surfaces with the picked color.
  */
 object ColorMode {
     const val LIGHT = 0

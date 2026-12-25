@@ -30,9 +30,9 @@ private fun entry(
  */
 private val CURATED =
     mapOf(
-        // Bellatrix owns the one Terminal tile; foot is still the guest terminal it launches.
+        // RunaForma owns the one Terminal tile; foot is still the guest terminal it launches.
         "btop" to entry("btop", "btop", icon = "btop"),
-        // Files, Editor and Voice are not drawer apps here: they use Bellatrix's
+        // Files, Editor and Voice are not drawer apps here: they use RunaForma's
         // Explorer, Notepad and the in-home voice window. Their shims stay for the guest.
         "cliamp" to entry("Cliamp", "cliamp", icon = bundledIcon("cliamp")),
     )
@@ -42,7 +42,7 @@ private val CURATED =
  * pulseaudio dependency), foot's server/client pair, and keyboard-only editors.
  * They stay installed; the drawer just doesn't list them.
  */
-// foot stays installed as Bellatrix's terminal backend, but its .desktop row would be a
+// foot stays installed as RunaForma's terminal backend, but its .desktop row would be a
 // second Terminal in the drawer. NoDisplay hides it without touching the binary.
 private val HIDDEN =
     listOf(

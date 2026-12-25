@@ -42,7 +42,7 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 /**
- * Android live wallpaper showing the current Bellatrix background: a still image, a GIF or a video. It is the one that
+ * Android live wallpaper showing the current RunaForma background: a still image, a GIF or a video. It is the one that
  * moves: a background picked in style as a video or GIF shows on the phone only through this wallpaper, which the
  * launcher asks Android to make the phone's once. Its other purpose is [Engine.onComputeColors]: Android 12+ derives
  * the system color scheme (quick settings, notifications, Settings, keyboard, dynamic-color apps) from the colors the
@@ -730,7 +730,7 @@ class BellatrixWallpaperService : WallpaperService() {
     }
 
     private companion object {
-        const val TAG = "BellatrixWallpaper"
+        const val TAG = "RunaFormaWallpaper"
 
         /** Every GPU can hold a texture this big. */
         const val MAX_TEXTURE = 4096

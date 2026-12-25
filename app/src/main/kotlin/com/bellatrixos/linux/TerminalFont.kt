@@ -14,8 +14,8 @@ import kotlin.math.floor
 import kotlin.math.roundToInt
 
 /**
- * The font foot draws text in. Ported from Bellatrix's TerminalFont with Compose
- * state replaced by ordinary fields and Bellatrix SharedPreferences: foot.ini includes
+ * The font foot draws text in. Ported from RunaForma's TerminalFont with Compose
+ * state replaced by ordinary fields and RunaForma SharedPreferences: foot.ini includes
  * [PATH], so every terminal gets the user's family at a size following Android's
  * display density and font size.
  */
@@ -206,7 +206,7 @@ class TerminalFont(
     }
 }
 
-/** The terminal text sizes from Bellatrix's Style menu, as an em in dp. */
+/** The terminal text sizes from RunaForma's Style menu, as an em in dp. */
 enum class TerminalText(
     val id: String,
     @StringRes val label: Int,

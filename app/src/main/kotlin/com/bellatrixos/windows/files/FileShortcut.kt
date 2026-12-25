@@ -8,7 +8,7 @@ import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.nio.charset.StandardCharsets
 
-/** Format berkas pintasan Bellatrix (int tipe + int panjang + UTF-8 path). */
+/** Format berkas pintasan RunaForma (int tipe + int panjang + UTF-8 path). */
 object FileShortcut {
     @JvmStatic
     fun a(file: File?): ClipboardItem? {

@@ -16,13 +16,13 @@ import java.nio.file.attribute.BasicFileAttributes
 /**
  * The launcher's own data that Linux also sees. It lives outside the rootfs,
  * so it exists without Linux and survives installing or removing it; proot
- * binds it to the paths Bellatrix and agents expect (see [com.bellatrixos.linux.Proot]).
+ * binds it to the paths RunaForma and agents expect (see [com.bellatrixos.linux.Proot]).
  */
 object LauncherData {
-    /** Themes shipped with Bellatrix. The guest sees ~/.local/share/bellatrix/themes. */
+    /** Themes shipped with RunaForma. The guest sees ~/.local/share/bellatrix/themes. */
     fun bellatrixThemeDir(context: Context) = File(context.filesDir, "bellatrix-themes")
 
-    /** The user's own Bellatrix themes. The guest sees ~/.config/bellatrix/themes. */
+    /** The user's own RunaForma themes. The guest sees ~/.config/bellatrix/themes. */
     fun userThemesDir(context: Context) = File(context.filesDir, "themes")
 
     /** The user's extra backgrounds, per theme. The guest sees ~/.config/bellatrix/backgrounds. */

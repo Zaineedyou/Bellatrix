@@ -11,9 +11,9 @@ import com.bellatrixos.upgrade.writeAtomically
 import java.io.File
 
 /**
- * Writes a Bellatrix theme into the guest: the theme's own config fragments
+ * Writes a RunaForma theme into the guest: the theme's own config fragments
  * plus the launcher's terminal/agent defaults in its colors. All paths are
- * Bellatrix's; everything is seeded so an agent may change it afterwards.
+ * RunaForma's; everything is seeded so an agent may change it afterwards.
  */
 class GuestThemeConfig(
     private val proot: Proot,
@@ -250,7 +250,7 @@ class GuestThemeConfig(
             """.trimIndent() + "\n"
 
         /**
-         * Bellatrix's own fastfetch config, sized for a portrait terminal. It uses only
+         * RunaForma's own fastfetch config, sized for a portrait terminal. It uses only
          * commands the guest has: no omarchy-i18n and no reading /proc/uptime directly.
          * [guestFastfetch] still normalizes it so an upstream config an agent drops in
          * gets the same treatment.
@@ -301,7 +301,7 @@ private val UPTIME_COMMAND = Regex(""""type": "command",(\s*"key": "[^"]*Uptime"
 /**
  * Makes an upstream fastfetch config fit the guest. In portrait a side-by-side logo
  * leaves ~20 columns for the info, so it goes on top; OS Age says its days in plain
- * English and Uptime goes back to fastfetch's own module. Bellatrix's bundled config
+ * English and Uptime goes back to fastfetch's own module. RunaForma's bundled config
  * is already in this shape, but an agent may drop the upstream one in.
  */
 internal fun guestFastfetch(config: String): String {
