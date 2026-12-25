@@ -3,7 +3,7 @@
     <string name="about_title">About</string>
     <string name="about_description">Bellatrix turns an Android device into a desktop workspace with floating windows, a taskbar, a start menu, an action center and built-in apps. Guest Linux apps and coding agents open in the same windows.</string>
     <string name="about_see_source">See Source Code</string>
-    <string name="about_discord">Login to RF Server Discord</string>
+    <string name="about_discord">Join RF Server Discord</string>
     <string name="about_all_developers">All Developer:</string>
     <string name="about_founder">Founder:</string>
     <string name="about_contributor">Contributor:</string>
@@ -11,6 +11,9 @@
     <string name="app_about_name" translatable="false">Bellatrix</string>
     <string name="about_founder_name" translatable="false">Zaineedyou</string>
     <string name="about_founder_url" translatable="false">https://github.com/Zaineedyou</string>
+    <string name="about_founder_discord" translatable="false">https://discord.com/users/1133016364857180301</string>
+    <string name="about_founder_instagram" translatable="false">https://instagram.com/dear.claudiaaa</string>
+    <string name="about_founder_github" translatable="false">https://github.com/Zaineedyou</string>
     <string name="about_founder_avatar" translatable="false">https://avatars.githubusercontent.com/u/193577417?v=4</string>
     <string name="about_repo_url" translatable="false">https://github.com/Zaineedyou/Bellatrix</string>
     <string name="about_discord_url" translatable="false">https://discord.gg/e5CzNkGmZn</string>

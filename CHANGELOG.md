@@ -9,6 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.34] - 2026-12-25
+
+### Changed
+- **Settings > About** page polish: the description moved inside the festive card under the Bellatrix name, the Discord pill now reads "Join RF Server Discord", the Christmas pattern is drawn by a dedicated tiling view so it covers the whole card, the Founder row is no longer clickable and shows Discord, Instagram and GitHub icon links taken from the GitHub profile.
+
 ## [3.4.33] - 2026-12-25
 
 ### Changed
