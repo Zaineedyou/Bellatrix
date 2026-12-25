@@ -1,21 +1,23 @@
 package com.bellatrixos.app_settings.fragments
 
 import android.os.Bundle
+import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.LinearLayout
-import androidx.annotation.StringRes
+import android.widget.TextView
 import androidx.fragment.app.Fragment
+import com.bumptech.glide.Glide
 import com.bellatrixos.R
 import com.bellatrixos.system.openUrl
-import com.bellatrixos.widgets.cards.UISettingsCard
+import org.json.JSONArray
+import java.net.HttpURLConnection
+import java.net.URL
 
-/** The project's About page: the app and its repository first, then the people behind it. */
+/** The project's About page: a festive card with the repo links and the people behind it. */
 class UIAboutProject : Fragment() {
-    private companion object {
-        const val REPO = "https://github.com/Zaineedyou/Bellatrix"
-    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -27,34 +29,95 @@ class UIAboutProject : Fragment() {
         view: View,
         savedInstanceState: Bundle?,
     ) {
-        val repo = view.findViewById<LinearLayout>(R.id.about_repo_list)
-        link(repo, R.string.about_repository, R.string.about_repository_subtitle, REPO)
-        link(repo, R.string.about_changelog, R.string.about_changelog_subtitle, "$REPO/blob/master/CHANGELOG.md")
-        link(repo, R.string.about_issues, R.string.about_issues_subtitle, "$REPO/issues")
-        link(repo, R.string.about_license, R.string.about_license_subtitle, "$REPO/blob/master/LICENSE")
+        val context = requireContext()
+        view.findViewById<View>(R.id.about_see_source)
+            .setOnClickListener { context.openUrl(getString(R.string.about_repo_url)) }
+        view.findViewById<View>(R.id.about_discord)
+            .setOnClickListener { context.openUrl(getString(R.string.about_discord_url)) }
 
-        val people = view.findViewById<LinearLayout>(R.id.about_people_list)
-        link(people, R.string.about_creator_name, R.string.about_creator, "https://github.com/Zaineedyou")
-        link(people, R.string.about_contributors, R.string.about_contributors_subtitle, "$REPO/graphs/contributors")
+        val founder = view.findViewById<LinearLayout>(R.id.about_founder_list)
+        person(
+            founder,
+            getString(R.string.about_founder_name),
+            getString(R.string.about_founder_avatar),
+            getString(R.string.about_founder_url),
+        )
+
+        loadContributors(view)
     }
 
-    private fun link(
+    private fun person(
         list: LinearLayout,
-        @StringRes title: Int,
-        @StringRes subtitle: Int,
-        url: String,
+        name: String,
+        avatarUrl: String,
+        profileUrl: String,
     ) {
         val context = requireContext()
-        val card = UISettingsCard(context)
-        card.layoutParams =
-            LinearLayout.LayoutParams(
+        val density = resources.displayMetrics.density
+        val row = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = android.view.Gravity.CENTER_VERTICAL
+            isClickable = true
+            val background = TypedValue()
+            context.theme.resolveAttribute(android.R.attr.selectableItemBackground, background, true)
+            setBackgroundResource(background.resourceId)
+            layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT,
-            ).apply { topMargin = (2 * resources.displayMetrics.density).toInt() }
-        card.setImage(R.drawable.ic_open_20_regular)
-        card.setTitle(getString(title))
-        card.setSubtitle(getString(subtitle))
-        card.setOnCardClickListener { context.openUrl(url) }
-        list.addView(card)
+            ).apply {
+                if (list.childCount > 0) topMargin = (6 * density).toInt()
+            }
+        }
+        val avatar = ImageView(context).apply {
+            layoutParams = LinearLayout.LayoutParams((40 * density).toInt(), (40 * density).toInt())
+            scaleType = ImageView.ScaleType.CENTER_CROP
+            setBackgroundResource(R.drawable.about_avatar_bg)
+        }
+        Glide.with(context).load(avatarUrl).circleCrop().into(avatar)
+        val label = TextView(context).apply {
+            text = name
+            setTextColor(0xFFFFFFFF.toInt())
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+            setPadding((10 * density).toInt(), 0, (10 * density).toInt(), 0)
+        }
+        row.addView(avatar)
+        row.addView(label)
+        row.setOnClickListener { context.openUrl(profileUrl) }
+        list.addView(row)
+    }
+
+    private fun loadContributors(view: View) {
+        val list = view.findViewById<LinearLayout>(R.id.about_contributors_list)
+        val empty = view.findViewById<TextView>(R.id.about_contributors_empty)
+        val apiUrl = getString(R.string.about_contributors_api)
+        val founderName = getString(R.string.about_founder_name)
+        Thread {
+            val people = try {
+                val connection = URL(apiUrl).openConnection() as HttpURLConnection
+                connection.setRequestProperty("User-Agent", "Bellatrix")
+                connection.setRequestProperty("Accept", "application/vnd.github+json")
+                val body = connection.inputStream.bufferedReader().readText()
+                val array = JSONArray(body)
+                (0 until array.length()).map { array.getJSONObject(it) }
+                    .filter {
+                        val login = it.optString("login")
+                        login != founderName && !login.contains("bot", ignoreCase = true)
+                    }
+                    .map {
+                        Triple(
+                            it.optString("login"),
+                            it.optString("avatar_url"),
+                            it.optString("html_url"),
+                        )
+                    }
+            } catch (e: Exception) {
+                emptyList()
+            }
+            view.post {
+                if (!isAdded) return@post
+                if (people.isEmpty()) empty.visibility = View.VISIBLE
+                people.forEach { (name, avatar, url) -> person(list, name, avatar, url) }
+            }
+        }.start()
     }
 }

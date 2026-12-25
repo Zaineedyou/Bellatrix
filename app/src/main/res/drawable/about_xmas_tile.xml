@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tiling wrapper for the Christmas pattern drawn behind the About card content. -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/about_xmas_pattern"
+    android:tileMode="repeat" />
