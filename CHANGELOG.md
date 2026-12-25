@@ -9,6 +9,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.33] - 2026-12-25
+
 ### Changed
 - **Settings > About** page redesigned: English-only text, a festive red card with a Christmas pattern behind the app icon and Bellatrix name, white pill buttons for "See Source Code" (repository) and "Login to RF Server Discord", and an "All Developer" section showing the Founder profile plus live GitHub contributors with coding agents excluded. The previous link cards are removed.
 
