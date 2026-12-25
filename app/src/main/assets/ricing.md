@@ -1,8 +1,8 @@
-# Ricing Bellatrix: what you can edit, and how not to break it
+# Ricing RunaForma: what you can edit, and how not to break it
 
 This file lives at `/root/RICING.md`. Everything below is a plain file under `/root` (the guest's home). The launcher
 watches them: **save, and the change reaches the phone within about a second.** There is no restart, no second
-launcher and no mode switch: you change the views and files Bellatrix already uses.
+launcher and no mode switch: you change the views and files RunaForma already uses.
 
 Every file in this list that the launcher reads has a neighbour called `errors.txt` that says what was ignored and
 why. Read it after every edit.
@@ -66,7 +66,7 @@ is still unchanged, and never puts it back after you delete it.
    multi-line strings, dates, and deeper nesting such as `[[a.b.c]]`.
 9. **A `home/layout.toml` without any `[[page]]` is ignored** ("no [[page]]; home stays as it is"). Never leave it as
    only `version = 1` while you expect it to change something.
-10. **Do not add a second home, theme picker, drawer or mode switch.** Change the Bellatrix views that exist.
+10. **Do not add a second home, theme picker, drawer or mode switch.** Change the RunaForma views that exist.
 11. **The terminals have no systemd, cron, Docker or kernel modules.** Install packages with `xbps-install -S <name>`.
     Anything that needs a service manager will not run.
 12. **GUI changes you make on the phone win over the file** for things like a dragged tile's rectangle: the phone
@@ -122,7 +122,7 @@ A theme is a folder: `themes/<name>/colors.toml`.
   by file.
 - Pictures and videos for the theme go in `backgrounds/<name>/`, not in the theme folder. Pick one with
   `background = "file.png"` in `style.toml`. Still pictures become Android's own wallpaper; a video or an
-  animated image (`gif`, `webp`, `apng`, `heic`, `heif`, `avif`) is played by Bellatrix's live wallpaper, which Android
+  animated image (`gif`, `webp`, `apng`, `heic`, `heif`, `avif`) is played by RunaForma's live wallpaper, which Android
   asks the person to confirm once.
 
 To test a theme, set `theme = "<name>"` in `style.toml`. If no theme has that name, `style/errors.txt` says
@@ -149,10 +149,10 @@ backgrounds is reported the same way and the theme's first one is shown. Folder 
 - `look.toml` rules (`[[rule]]`) choose a `surface` (`home`, `taskbar`, `start-menu`, `action-center`, `settings`,
   `window`, `drawer`, `dialog`, or `all`) and a `match`: `id:<resource id>`, `class:<view class>`, `text:<exact text>`
   or `all`, where `*` is a wildcard. Later rules win. Unknown keys are reported and skipped. `[[window-rule]]` blocks
-  set where Bellatrix's own app windows open. Delete `look.toml` to get the stock look back.
+  set where RunaForma's own app windows open. Delete `look.toml` to get the stock look back.
 - `ui.lua` runs inside the launcher's one runtime through `nativeui`. Delete it to remove every Lua hook and rule.
 - `keys.toml` actions are `terminal`, `files`, `settings`, `linux-settings`, `coding-agents`, `voice` and `close`.
-  Modifiers are `super`/`meta`, `ctrl`/`control`, `alt`, `shift`. These are Bellatrix keys only: a key pressed in
+  Modifiers are `super`/`meta`, `ctrl`/`control`, `alt`, `shift`. These are RunaForma keys only: a key pressed in
   another app stays with that app. Nothing is bound on a fresh install, and deleting the file removes every binding.
   The file is `native-ui/keys.toml`, not directly under `~/.config/bellatrix/`.
 - `native-ui/README.md` lists every selector, property and API call. Use it; do not guess names.

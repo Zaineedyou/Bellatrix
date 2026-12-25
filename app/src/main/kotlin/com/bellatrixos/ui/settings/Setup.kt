@@ -172,7 +172,7 @@ private fun Wordmark() {
         }
     }
     Spacer(Modifier.height(20.dp))
-    BasicText("◆ bellatrix", style = Mono.copy(color = Palette.accent, fontSize = 28.sp, fontWeight = FontWeight.Bold))
+    BasicText("◆ runaforma", style = Mono.copy(color = Palette.accent, fontSize = 28.sp, fontWeight = FontWeight.Bold))
 }
 
 @Composable

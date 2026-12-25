@@ -12,5 +12,5 @@ The **widget store** installs reviewed widgets from https://github.com/SimonSchu
 - a higher `version` for each update
 - ideally a `preview.png` next to it: the one `owl-check` points to will do
 
-The repo's CI checks the rules and summarizes every command for the reviewer. Store installs add a tile to Bellatrix's
+The repo's CI checks the rules and summarizes every command for the reviewer. Store installs add a tile to RunaForma's
 one home page; `page:` and `order:` in the file only apply to widgets you add yourself.

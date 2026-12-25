@@ -256,7 +256,7 @@ widget "shell" {
 }
 ```
 
-- The tile is inert until tapped; Bellatrix has one home page, so there is no page to swipe to. Tapping it gives it
+- The tile is inert until tapped; RunaForma has one home page, so there is no page to swipe to. Tapping it gives it
   the keyboard and its touches (drag scrolls, hold-and-drag selects). A tap
   outside it or Back lets go. The ⌨ button toggles the soft keyboard,
   and a tap on the line with the terminal's cursor (its prompt) brings it back.

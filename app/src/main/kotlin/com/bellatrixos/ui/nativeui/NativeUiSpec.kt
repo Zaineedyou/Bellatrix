@@ -193,9 +193,9 @@ object NativeUiSpec {
 
     fun defaults(): String =
         """
-        # Bellatrix native UI overrides.
+        # RunaForma native UI overrides.
         #
-        # This shipped file is neutral: Bellatrix keeps its stock look until an
+        # This shipped file is neutral: RunaForma keeps its stock look until an
         # agent edits it. Every [[rule]] changes a real View already on screen,
         # not a replacement screen. README.md lists every surface, selector and
         # property; examples/ has rules for the taskbar and native Settings.

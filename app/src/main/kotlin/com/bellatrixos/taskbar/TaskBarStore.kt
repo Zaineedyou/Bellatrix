@@ -22,7 +22,7 @@ class TaskBarStore(
         const val GUEST_DIR = ".config/bellatrix/taskbar"
         private const val WRITTEN = "taskbar_layout_written"
         private const val HEADER =
-            "# Bellatrix taskbar layout. Edit pins to change the taskbar; errors.txt says what was ignored.\n" +
+            "# RunaForma taskbar layout. Edit pins to change the taskbar; errors.txt says what was ignored.\n" +
                 "# Names are taskbar keys: UIExplorer, UISettings, UITerminal, linux:<desktop id>, or an Android package.\n"
     }
 

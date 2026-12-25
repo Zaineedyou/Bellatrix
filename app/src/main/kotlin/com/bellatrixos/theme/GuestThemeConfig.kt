@@ -236,7 +236,7 @@ class GuestThemeConfig(
         val CLAUDE_JSON =
             """
             {
-              "name": "Bellatrix System",
+              "name": "RunaForma System",
               "colors": {
                 "primary_background": "{{background}}",
                 "primary_foreground": "{{foreground}}",
@@ -282,7 +282,7 @@ class GuestThemeConfig(
             """.trimIndent() + "\n"
 
         /** Small enough to sit above the info in a narrow terminal. */
-        const val ABOUT = "Bellatrix\n"
+        const val ABOUT = "RunaForma\n"
 
         val BASHRC =
             """

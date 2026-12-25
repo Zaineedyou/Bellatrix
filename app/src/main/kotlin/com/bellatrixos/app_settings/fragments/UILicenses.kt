@@ -48,7 +48,7 @@ class UILicenses : Fragment() {
                     "Copyright Mozilla Foundation and contributors. Firefox's engine, unmodified, version 150.0.20260511200624 " +
                         "from maven.mozilla.org. Licensed under the Mozilla Public License 2.0, whose text is at " +
                         "https://www.mozilla.org/MPL/2.0/. The source is Mozilla's Firefox 150.0 release source. " +
-                        "Mozilla and Firefox are trademarks of the Mozilla Foundation; Bellatrix is not affiliated with Mozilla.",
+                        "Mozilla and Firefox are trademarks of the Mozilla Foundation; RunaForma is not affiliated with Mozilla.",
                     "https://mozilla.github.io/geckoview/",
                     source = "https://ftp.mozilla.org/pub/firefox/releases/150.0/source/",
                 ),
@@ -57,7 +57,7 @@ class UILicenses : Fragment() {
                     R.string.licenses_use_fenix,
                     "mpl-2.0",
                     "Copyright Mozilla Foundation and contributors. No Firefox for Android source file is included: the new-tab home " +
-                        "and tab tray follow the layout, sizes and colors of Fenix's tab tray, written as Bellatrix's own code.",
+                        "and tab tray follow the layout, sizes and colors of Fenix's tab tray, written as RunaForma's own code.",
                     "https://www.mozilla.org/firefox/browsers/mobile/android/",
                     source = "https://searchfox.org/mozilla-central/source/mobile/android/fenix",
                 ),

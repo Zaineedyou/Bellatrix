@@ -68,7 +68,7 @@ object HomeFile {
 
     val HEADER =
         """
-        |# Bellatrix home has one or more pages of `columns` columns (home.columns in ../style/style.toml
+        |# RunaForma home has one or more pages of `columns` columns (home.columns in ../style/style.toml
         |# sets the grid). Pages are `[[page]]` blocks in left-to-right order; swipe home to change page.
         |# Moving things on the phone rewrites this file, and home follows edits to it.
         |# A tile is { widget = "file.owl" }, { face = "file.owl" }, { app = "…" } or { folder = "name", apps = [...] },

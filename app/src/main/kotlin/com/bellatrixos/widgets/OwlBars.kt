@@ -34,7 +34,7 @@ object OwlBars {
         // leave Bellatrix's icons and wallpaper alone, or set one to cover them with your own surface.
         // Flex flows modules into a row; Anchor and `anchor` pin them to the edges. Save to apply within a second.
         panel "home" {
-          meta { owl: 24; description: "OWL skin for Bellatrix home" }
+          meta { owl: 24; description: "OWL skin for RunaForma home" }
 
           source now = clock every 1s
           source bat = android.battery
@@ -48,7 +48,7 @@ object OwlBars {
 
               // Switch visible to true, or add your own nodes, to draw on the home surface.
               Flex { anchor: topStart; gap: 12; visible: false
-                Text { text: "Bellatrix"; style: title; color: accent }
+                Text { text: "RunaForma"; style: title; color: accent }
                 Text { text: fmtTime(now, "HH:mm"); style: small }
               }
 
@@ -70,7 +70,7 @@ object OwlBars {
         // visible Text's color tints native icons. Keep background transparent to leave Bellatrix's
         // shipped look untouched; save to apply.
         panel "taskbar" {
-          meta { owl: 24; description: "OWL skin for Bellatrix taskbar" }
+          meta { owl: 24; description: "OWL skin for RunaForma taskbar" }
 
           Box {
             fill: true

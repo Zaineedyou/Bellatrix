@@ -20,7 +20,7 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import kotlin.system.exitProcess
 
-private const val TAG = "BellatrixCrash"
+private const val TAG = "RunaFormaCrash"
 
 /**
  * Whether [processName] is the launcher's main process, the only one that owns the runtime. An unknown name counts as
@@ -97,7 +97,7 @@ class BellatrixApplication : App() {
 
         private fun buildLog(throwable: Throwable, thread: Thread): String {
             val sb = StringBuilder()
-            sb.append("Bellatrix crash | SDK ").append(Build.VERSION.SDK_INT)
+            sb.append("RunaForma crash | SDK ").append(Build.VERSION.SDK_INT)
                 .append(" | ").append(Build.MODEL)
                 .append(" | thread ").append(thread.name).append('\n')
             sb.append(Log.getStackTraceString(throwable)).append('\n')
@@ -124,8 +124,8 @@ class BellatrixApplication : App() {
         private fun saveCopy(text: String) {
             val publicDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
             val targets = arrayOf(
-                File(publicDir, "Bellatrix-crash.txt"),
-                File(app.filesDir, "Bellatrix-crash.txt")
+                File(publicDir, "RunaForma-crash.txt"),
+                File(app.filesDir, "RunaForma-crash.txt")
             )
             for (target in targets) {
                 try {
@@ -141,7 +141,7 @@ class BellatrixApplication : App() {
             val copy = Runnable {
                 try {
                     val manager = app.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                    manager?.setPrimaryClip(ClipData.newPlainText("Bellatrix crash log", text))
+                    manager?.setPrimaryClip(ClipData.newPlainText("RunaForma crash log", text))
                     Log.i(TAG, "Crash log copied to clipboard (${text.length} chars)")
                 } catch (e: Throwable) {
                     Log.w(TAG, "Failed to copy crash log", e)

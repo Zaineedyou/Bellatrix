@@ -20,7 +20,7 @@ their apps (a panel picked for swiping down that's broken opens nothing). Home's
 with "(has errors)". Compare `drawer.owl` with `.stock-drawer.owl` to see what changed in the stock drawer since. With
 nothing on swipe up, tapping the bar still opens the drawer.
 
-Two panel files are not swipe panels: `home.owl` and `taskbar.owl` draw over Bellatrix's real home
+Two panel files are not swipe panels: `home.owl` and `taskbar.owl` draw over RunaForma's real home
 and taskbar views. Edit them from the long-press home menu to skin those surfaces with `Flex`, `Box`,
 `Anchor` and `anchor` (owl 24): a transparent file keeps the native look, an opaque one covers it.
 See docs/home.md.

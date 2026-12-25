@@ -110,7 +110,7 @@ jobs:
           VERSION=$(grep -m1 'versionName' app/build.gradle.kts | sed -E 's/.*"([^"]+)".*/\1/')
           VERSION_CODE=$(grep -m1 'versionCode' app/build.gradle.kts | sed -E 's/[^0-9]//g')
           SHORT_SHA="${GITHUB_SHA::7}"
-          OUTPUT_NAME="Bellatrix-${VERSION}-${SHORT_SHA}.apk"
+          OUTPUT_NAME="RunaForma-${VERSION}-${SHORT_SHA}.apk"
           cp "$APK_PATH" "$OUTPUT_NAME"
           echo "path=$OUTPUT_NAME" >> "$GITHUB_OUTPUT"
           echo "name=$OUTPUT_NAME" >> "$GITHUB_OUTPUT"
@@ -151,7 +151,7 @@ jobs:
           SHA256=$(sha256sum "$APK_PATH" | awk '{print $1}')
 
           {
-            echo "# Bellatrix ${TAG}"
+            echo "# RunaForma ${TAG}"
             echo
             echo "## What's New / Changelog"
             echo
@@ -187,7 +187,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          name: Bellatrix ${{ github.ref_name }}
+          name: RunaForma ${{ github.ref_name }}
           body_path: release-body.md
           files: ${{ steps.apk.outputs.path }}
           generate_release_notes: false

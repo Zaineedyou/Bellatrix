@@ -42,9 +42,9 @@ object NativeKeysSpec {
 
     fun defaults(): String =
         """
-        # Bellatrix global keys.
+        # RunaForma global keys.
         #
-        # A chord belongs to the launcher on home and in Bellatrix windows;
+        # A chord belongs to the launcher on home and in RunaForma windows;
         # a bare key is left alone so typing never triggers an action.
         # Guest path: ~/.config/bellatrix/native-ui/keys.toml
         version = 1

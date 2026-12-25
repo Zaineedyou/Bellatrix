@@ -642,7 +642,7 @@ class Bootstrap(
         val theme = File(proot.home, ".local/state/bellatrix/current/theme/foot.ini")
         val font = File(proot.home, TerminalFont.PATH.removePrefix("~/"))
         theme.parentFile?.mkdirs()
-        if (!theme.isFile) theme.writeText("# Bellatrix: no Bellatrix theme is installed.\n")
+        if (!theme.isFile) theme.writeText("# RunaForma: no RunaForma theme is installed.\n")
         font.parentFile?.mkdirs()
         if (!font.isFile) font.writeText("[main]\nfont=JetBrains Mono:size=8.0\n")
     }
@@ -731,7 +731,7 @@ class Bootstrap(
         /** ALSA's default device is PulseAudio, which is where the audio bridge listens. */
         val ASOUND_CONF =
             """
-            # Written by Bellatrix: ALSA apps (such as Cliamp) play through the PulseAudio that feeds the phone.
+            # Written by RunaForma: ALSA apps (such as Cliamp) play through the PulseAudio that feeds the phone.
             pcm.!default {
                 type pulse
                 hint.description "Phone audio (PulseAudio)"

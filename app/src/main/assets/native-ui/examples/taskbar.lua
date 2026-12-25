@@ -1,4 +1,4 @@
--- Copy these calls into ../ui.lua to restyle and hook the real Bellatrix taskbar.
+-- Copy these calls into ../ui.lua to restyle and hook the real RunaForma taskbar.
 -- Nothing here creates a second bar: every call edits the native views in place.
 
 -- The shell itself: rounded fill, thinner padding, teal stroke.
@@ -10,7 +10,7 @@ nativeui:style("id:taskBar", "taskbar", {
 })
 
 -- Dim the native bar while a pointer is down. The gesture does not consume the
--- touch, so taps and long-presses still reach Bellatrix's own taskbar actions.
+-- touch, so taps and long-presses still reach RunaForma's own taskbar actions.
 nativeui:onGesture("id:taskBar", "taskbar", function(view, action, x, y)
     if action == "down" then
         view:alpha(0.85)

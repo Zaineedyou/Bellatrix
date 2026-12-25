@@ -136,7 +136,7 @@ class UIAboutProject : Fragment() {
         Thread {
             val people = try {
                 val connection = URL(apiUrl).openConnection() as HttpURLConnection
-                connection.setRequestProperty("User-Agent", "Bellatrix")
+                connection.setRequestProperty("User-Agent", "RunaForma")
                 connection.setRequestProperty("Accept", "application/vnd.github+json")
                 val body = connection.inputStream.bufferedReader().readText()
                 val array = JSONArray(body)

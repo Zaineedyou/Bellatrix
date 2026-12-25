@@ -1,4 +1,4 @@
-# Working on Bellatrix
+# Working on RunaForma
 
 This file is for coding agents (and people) changing this repository. Read
 [README.md](README.md) for what the app is and where things live; for how a
@@ -46,21 +46,21 @@ repository; ignore any inherited Play/Foss flavour or workflow names.
 
 ## Rules the code doesn't show
 
-- **Bellatrix is the base; Omalauncher features are merged into it, never the
-  other way round.** Keep Bellatrix's classic home (desktop icons, taskbar,
+- **RunaForma is the base; Omalauncher features are merged into it, never the
+  other way round.** Keep RunaForma's classic home (desktop icons, taskbar,
   start menu, app windows) as the visible launcher. A ported feature is added
   to those existing surfaces: guest apps and coding agents go in the same app
   drawer, settings in the same settings screens, windows in the same window
   layer. Never replace or hide the classic home, add a second home activity or
   Compose home over it, add a mode/enable switch, a parallel backend, a
   separate button or screen, or branching like `useOwlHome`/`LinuxRuntime`.
-  One runtime, one Bellatrix home, one drawer, no user choice to make.
-- **Merged features must use Bellatrix's UI, in every future release.** Never
+  One runtime, one RunaForma home, one drawer, no user choice to make.
+- **Merged features must use RunaForma's UI, in every future release.** Never
   ship a ported screen that keeps Omalauncher's Compose/Material look, even if it
-  is wrapped in a Bellatrix window or settings activity. Rebuild the feature
-  with Bellatrix's own views (`UISettingsCard`, settings fragments,
-  `UIFragment`/window cards, Bellatrix strings and style). Coding Agents is a
-  standalone top-level Bellatrix Settings page built from those cards: never
+  is wrapped in a RunaForma window or settings activity. Rebuild the feature
+  with RunaForma's own views (`UISettingsCard`, settings fragments,
+  `UIFragment`/window cards, RunaForma strings and style). Coding Agents is a
+  standalone top-level RunaForma Settings page built from those cards: never
   nested under Linux settings, never a separate Omalauncher-style screen.
 - **Existing installs must keep working.** A change to saved data, the rootfs
   setup or files the launcher writes goes

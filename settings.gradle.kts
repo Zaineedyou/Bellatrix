@@ -18,6 +18,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Bellatrix-Kotlin"
+rootProject.name = "RunaForma-Kotlin"
 include(":app")
 include(":owl")

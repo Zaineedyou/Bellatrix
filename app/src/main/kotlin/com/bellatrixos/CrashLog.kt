@@ -48,14 +48,14 @@ object CrashLog {
                 appendLine()
                 append(Log.getStackTraceString(error))
             }
-        val name = "bellatrix-crash-$stamp.txt"
+        val name = "runaforma-crash-$stamp.txt"
         val saved =
             runCatching {
                 val values =
                     ContentValues().apply {
                         put(MediaStore.Downloads.DISPLAY_NAME, name)
                         put(MediaStore.Downloads.MIME_TYPE, "text/plain")
-                        put(MediaStore.Downloads.RELATIVE_PATH, "Download/Bellatrix")
+                        put(MediaStore.Downloads.RELATIVE_PATH, "Download/RunaForma")
                     }
                 val uri = checkNotNull(context.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values))
                 context.contentResolver.openOutputStream(uri)!!.use { it.write(text.toByteArray()) }

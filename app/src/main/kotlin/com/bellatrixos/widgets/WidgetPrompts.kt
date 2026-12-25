@@ -30,7 +30,7 @@ fun editThemeCommand(agentBin: String) =
     "cd ~/.config/bellatrix/themes && " +
         agentInvocation(
             agentBin,
-            "Ask me what to change about my Bellatrix theme. A theme is a folder here with colors.toml " +
+            "Ask me what to change about my RunaForma theme. A theme is a folder here with colors.toml " +
                 "(background, foreground, accent, muted, and color0..color15) and an optional backgrounds/ folder. " +
                 "Read ~/.config/bellatrix/style/defaults.toml for the color names. Change or add folders directly; " +
                 "the launcher rescans them within a second. Then pick the theme in Settings → Style.",
@@ -40,13 +40,13 @@ fun editThemeCommand(agentBin: String) =
 private fun OwlKind.what() =
     when (this) {
         OwlKind.Widget -> "a home-screen widget (widget \"name\" { }, a tile on my home screen)"
-        OwlKind.Face -> "a face (face \"name\" { }: a tile on Bellatrix's one hard-coded home page, like a widget, as docs/faces.md says)"
+        OwlKind.Face -> "a face (face \"name\" { }: a tile on RunaForma's one hard-coded home page, like a widget, as docs/faces.md says)"
         OwlKind.App -> "an app (app \"name\" { }: it shows up in my app drawer and opens full screen; give it an icon: as docs/apps.md says)"
         OwlKind.Panel ->
             "a panel (panel \"name\" { }: swiping up on my home screen opens it as my app drawer, or swiping down opens it from the top, " +
                 "as docs/panels.md says). Ask me which swipe it's for, and once it works, pick it for that swipe by setting " +
                 "gestures.swipe-up or gestures.swipe-down to its file name in ~/${StyleStore.GUEST_DIR}/style.toml. " +
-                "Two names are NOT swipe panels: home.owl and taskbar.owl draw over Bellatrix's real home and taskbar views " +
+                "Two names are NOT swipe panels: home.owl and taskbar.owl draw over RunaForma's real home and taskbar views " +
                 "(transparent by default, so the native look stays; use Flex/Box/Anchor and an opaque background to skin them); " +
                 "if you mean one of those, edit that file in place rather than picking a gesture"
         OwlKind.Keybar ->
@@ -62,7 +62,7 @@ fun newOwlCommand(
 ) = agentCommand(
     agentBin,
     "Read README.md, then ask me what to create: ${kind.what()}. " +
-        "Bellatrix home has pages; put the tile on page ${page ?: 1} (see docs/home.md). " +
+        "RunaForma home has pages; put the tile on page ${page ?: 1} (see docs/home.md). " +
         "$DEPENDENCIES $CHECK",
 )
 

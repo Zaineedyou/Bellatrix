@@ -165,7 +165,7 @@ class LauncherUpdates(
                 val file =
                     withContext(Dispatchers.IO) {
                         val dir = File(targetContext.cacheDir, "updates").apply { mkdirs() }
-                        File(dir, "Bellatrix-${release.version}.apk").also { download(release.apk, it, onProgress) }
+                        File(dir, "RunaForma-${release.version}.apk").also { download(release.apk, it, onProgress) }
                     }
                 val uri = FileProvider.getUriForFile(targetContext, "${targetContext.packageName}.provider", file)
                 val intent =
@@ -225,7 +225,7 @@ class LauncherUpdates(
                             targetContext.getExternalFilesDir("updates")
                                 ?: File(targetContext.cacheDir, "updates").also { runCatching { it.setReadable(true, false) } }
                         dir.mkdirs()
-                        File(dir, "Bellatrix-${release.version}.apk").apply {
+                        File(dir, "RunaForma-${release.version}.apk").apply {
                             download(release.apk, this, onProgress)
                             runCatching { setReadable(true, false) }
                         }
@@ -305,7 +305,7 @@ class LauncherUpdates(
     private fun fetchReleases(): String {
         val connection = openHttp(RELEASES, 15_000, 30_000)
         try {
-            connection.setRequestProperty("User-Agent", "Bellatrix-Launcher")
+            connection.setRequestProperty("User-Agent", "RunaForma-Launcher")
             connection.setRequestProperty("Accept", "application/vnd.github+json")
             if (connection.responseCode != 200) throw IOException("HTTP ${connection.responseCode} for $RELEASES")
             return connection.inputStream.use { String(it.readBytes(), Charsets.UTF_8) }
@@ -348,7 +348,7 @@ class LauncherUpdates(
                             val name = asset.optString("name")
                             if (!name.endsWith(".apk", ignoreCase = true)) continue
                             apk = asset.optString("browser_download_url")
-                            if (name.startsWith("Bellatrix", ignoreCase = true)) break
+                            if ((name.startsWith("Bellatrix", ignoreCase = true) || name.startsWith("RunaForma", ignoreCase = true))) break
                         }
                     }
                     Info(

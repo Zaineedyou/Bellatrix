@@ -66,7 +66,7 @@
     <string name="app_music">UiMusic</string>
     <string name="app_music_title">Music</string>
     <string name="app_music_title_home">Home</string>
-    <string name="app_name">Bellatrix</string>
+    <string name="app_name">RunaForma</string>
     <string name="app_notepad">UiNotepad</string>
     <string name="app_notepad_title">Notepad</string>
     <string name="app_notepad_warning_file_lg">Large File</string>
@@ -76,7 +76,7 @@
     <string name="app_photos_gallery_permission_hint">Allow photo access to show pictures from this device.</string>
     <string name="app_photos_gallery_subtitle">Open photos to get started. All photos you open will appear here for quick and convenient access</string>
     <string name="app_photos_gallery_title">Gallery</string>
-    <string name="app_privacy_policy">"Welcome to project Bellatrix 
+    <string name="app_privacy_policy">"Welcome to project RunaForma 
 
 This project is not in any way affiliated with Microsoft and should not be confused with Microsoft's Operating System or Products. 
 
@@ -453,7 +453,7 @@ We will share more once you're back online."</string>
     <string name="s6">Allow Ad to create a calendar event?</string>
     <string name="s7">Test Ad</string>
     <string name="search_menu_title">Search</string>
-    <string name="settings_about_app_name">Bellatrix OS</string>
+    <string name="settings_about_app_name">RunaForma OS</string>
     <string name="settings_about_date_installed">Installed on</string>
     <string name="settings_about_device_brand">Device brand</string>
     <string name="settings_about_device_pid">Product ID</string>
@@ -475,7 +475,7 @@ We will share more once you're back online."</string>
     <string name="settings_about_pen_touch">Pen and touch</string>
     <string name="settings_about_pen_touch_yes">Pen and touch support</string>
     <string name="settings_about_pen_touch_no">No pen or touch input is available for this display</string>
-    <string name="settings_about_bellatrix_specs">Bellatrix specifications</string>
+    <string name="settings_about_bellatrix_specs">RunaForma specifications</string>
     <string name="settings_about_build">OS build</string>
     <string name="settings_accounts_account_privilege">Administrator</string>
     <string name="settings_accounts_account_type">Local Account</string>
@@ -559,7 +559,7 @@ We will share more once you're back online."</string>
     <string name="settings_home_choose_title">Choose as default</string>
     <string name="settings_home_enable_subtitle">Toggle to use as a launcher instead of a regular app</string>
     <string name="settings_home_enable_title">Enable as launcher</string>
-    <string name="settings_home_info">Enable Bellatrix to act as a launcher and then set it as the default.</string>
+    <string name="settings_home_info">Enable RunaForma to act as a launcher and then set it as the default.</string>
     <string name="settings_lang_region">Language &amp; region</string>
     <string name="settings_lang_region_subtitle">Display language, preferred regional formats</string>
     <string name="settings_mouse_click_double">Double click</string>
@@ -571,7 +571,7 @@ We will share more once you're back online."</string>
     <string name="settings_multitasking_chromium_subtitle">All installed web apps or bookmarks from Chromium-based browsers will open in freeform windows.</string>
     <string name="settings_multitasking_note">"Some native apps can't open in freeform mode due to Android limitations and API changes, but you can still use their web versions in freeform."</string>
     <string name="settings_multitasking_resizable">Resizable apps</string>
-    <string name="settings_multitasking_resizable_subtitle">All apps installed via Bellatrix support resizable and snap-enabled windows.</string>
+    <string name="settings_multitasking_resizable_subtitle">All apps installed via RunaForma support resizable and snap-enabled windows.</string>
     <string name="settings_nav_sub_item_typing">Typing</string>
     <string name="settings_personalize_background">Background</string>
     <string name="settings_personalize_background_subtitle">Background image, color, slideshow</string>
@@ -671,10 +671,10 @@ We will share more once you're back online."</string>
     <string name="adb_shell_title">Shell access</string>
     <string name="adb_shell_status_checking">Checking shell access…</string>
     <string name="adb_shell_status_unavailable">Shell access is not available yet.</string>
-    <string name="adb_shell_status_permission">Bellatrix needs Shizuku shell permission.</string>
+    <string name="adb_shell_status_permission">RunaForma needs Shizuku shell permission.</string>
     <string name="adb_shell_status_root">Shell access is ready (root).</string>
     <string name="adb_shell_status_adb">Shell access is ready (ADB shell).</string>
-    <string name="adb_shell_setup">Use Shizuku or Sui. On an unrooted phone, start it from USB debugging or Android 11+ wireless debugging, then grant Bellatrix the shell permission here.</string>
+    <string name="adb_shell_setup">Use Shizuku or Sui. On an unrooted phone, start it from USB debugging or Android 11+ wireless debugging, then grant RunaForma the shell permission here.</string>
     <string name="adb_shell_grant">Grant shell access</string>
     <string name="adb_shell_install">Install with shell</string>
     <string name="adb_shell_install_failed">Shell install failed. Use the GitHub download instead.</string>
@@ -692,7 +692,7 @@ We will share more once you're back online."</string>
     <string name="settings_update_more_options">More Options</string>
     <string name="settings_update_pending_updates">Pending…</string>
     <string name="settings_update_rate_us">Give the Repo a Star</string>
-    <string name="settings_update_rate_us_subtitle">Support Bellatrix by starring it on GitHub</string>
+    <string name="settings_update_rate_us_subtitle">Support RunaForma by starring it on GitHub</string>
     <string name="settings_update_share_app">Share this app</string>
     <string name="settings_update_share_app_subtitle">Share with friends to get it from GitHub</string>
     <string name="settings_update_title">Update center</string>

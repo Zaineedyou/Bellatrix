@@ -44,5 +44,5 @@ file only this phone runs, `owl: 12` is fine; for the store, a lower level reach
 - **22**: `onTouch`; 3D: Canvas `scene` and `model`, `cube`, `sphere`, `cylinder`, `cone`, `plane`, `terrain`, `mesh`, `parseObj`,
   `project`, `turn`, `dot`, `cross`, `norm` and `dist`; Shader image uniforms (`uniform shader`) and array uniforms
 - **23**: `media("seek", seconds)`, `media("speed", ...)` and `media("action", id)`; `android.media`'s `canSeek`, `speed` and `actions`; `haptic("light")`, `"medium"` and `"strong"`
-- **24**: `Flex` and `Anchor` layout nodes, and the `anchor` property on children of `Box` and `Anchor` (Waybar-style declarative layout on Bellatrix home)
-- **25**: `appAction("window", key)` opens an app from `android.drawer` in a window: a Bellatrix window for owl and Linux apps, a system freeform window for Android apps
+- **24**: `Flex` and `Anchor` layout nodes, and the `anchor` property on children of `Box` and `Anchor` (Waybar-style declarative layout on RunaForma home)
+- **25**: `appAction("window", key)` opens an app from `android.drawer` in a window: a RunaForma window for owl and Linux apps, a system freeform window for Android apps

@@ -30,7 +30,7 @@ object Printer {
         if (file == null) return
         val helper = PrintHelper(context).apply { scaleMode = PrintHelper.SCALE_MODE_FIT }
         try {
-            helper.printBitmap("Bellatrix Image", FileProvider.getUriForFile(context, "${context.packageName}.provider", file))
+            helper.printBitmap("RunaForma Image", FileProvider.getUriForFile(context, "${context.packageName}.provider", file))
         } catch (_: Exception) {
             Toast.makeText(context, R.string.toast_file_failed_print, Toast.LENGTH_SHORT).show()
         }

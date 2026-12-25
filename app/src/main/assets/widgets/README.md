@@ -27,19 +27,19 @@ can't see the phone. It's the running tile, so to see another state, set it and 
 you're done, since that's the tile on the user's home. Terminal and Browser tiles aren't previewed. Errors also
 go to `.errors/<file>.txt`, and the tile shows them.
 
-Bellatrix's home has workspaces: `[[page]]` blocks in ~/.config/bellatrix/home/layout.toml are pages,
+RunaForma's home has workspaces: `[[page]]` blocks in ~/.config/bellatrix/home/layout.toml are pages,
 left to right, and swiping on home moves between them. Widgets, faces and pinned apps sit on a native
-grid of roughly square cells (6 columns by default), bordered like Bellatrix windows and colored by the
-current Bellatrix theme. Users move and resize them on the phone; where everything is lives in that
+grid of roughly square cells (6 columns by default), bordered like RunaForma windows and colored by the
+current RunaForma theme. Users move and resize them on the phone; where everything is lives in that
 layout.toml, which you can edit too (see docs/home.md). A `page:` in an owl file names the page for a new
 tile, unless a page saved on the phone wins. If that page is full, the tile takes the least crowded spot.
 
 On the phone, long-pressing empty home offers **new widget file**,
-**edit home surface** and **edit taskbar surface**: those open `.owl` files in Bellatrix's own editor,
+**edit home surface** and **edit taskbar surface**: those open `.owl` files in RunaForma's own editor,
 no Linux or coding agent needed. A `widget` or `face` tile is drawn on the real native home area, clipped
 to the home area above the taskbar. Tap it to open its OWL screen; drag it to move it freely, or start
 the drag on an edge or corner to resize it freely in pixels. Hold a tile and release without dragging to
-open Bellatrix's native popup with **edit** and **remove** — there is no always-visible dropdown button.
+open RunaForma's native popup with **edit** and **remove** — there is no always-visible dropdown button.
 The empty home invite makes a tile directly. `home.owl` draws over the real desktop; `taskbar.owl` restyles
 the real native taskbar views — no second taskbar is created. Its root `Box` reads `background`, `radius`,
 `border`, `borderColor` and `padding`; a visible `Flex`/`Row`/`Column` `gap` spaces task buttons,
@@ -49,7 +49,7 @@ Waybar-style; see docs/home.md for the starter and the exact paths.
 
 ```owl
 widget "memory" {
-  page: 1                 // ignored: Bellatrix home is one hard-coded page
+  page: 1                 // ignored: RunaForma home is one hard-coded page
   order: 2                // placement order on that page when first placed (lower = first)
   size: 3x4               // size in grid cells when first placed: columns x rows
   minSize: 2x3            // users can't shrink it below this
@@ -120,7 +120,7 @@ declarations.md, nodes.md, expressions.md and handlers.md; a face, an app, a pan
 | docs/browser.md | a web page in a tile: `Browser`, and `web` to steer it |
 | docs/panels.md | panels a swipe opens, the app drawer among them |
 | docs/keybar.md | the terminal key bar over the keyboard |
-| docs/home.md | home's layout.toml, creating widgets on Bellatrix home, and reaching a running widget from scripts with `owl-send` |
+| docs/home.md | home's layout.toml, creating widgets on RunaForma home, and reaching a running widget from scripts with `owl-send` |
 | docs/store.md | the widget store and what a widget needs to be in it |
 | docs/versions.md | what each owl version added |
 

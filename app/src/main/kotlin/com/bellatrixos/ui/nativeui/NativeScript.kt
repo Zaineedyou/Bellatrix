@@ -15,9 +15,9 @@ object NativeScript {
     /** Neutral on first install: no rule or hook is active until an agent edits this file. */
     fun defaults(): String =
         """
-        -- Bellatrix native UI script.
+        -- RunaForma native UI script.
         --
-        -- This runs inside Bellatrix's one App.runtime. It only touches native
+        -- This runs inside RunaForma's one App.runtime. It only touches native
         -- Views already on screen; it does not start another launcher, Activity,
         -- home, drawer or Settings window. look.toml owns declarative style,
         -- this file owns behaviour hooks and actions. README.md lists the API.

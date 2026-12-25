@@ -157,20 +157,20 @@ class Style(
         /** How blurred the wallpaper is behind panels and the drawer: soft, so what it shows is still known. */
         const val BLUR = 0.30
 
-        val THEME = Setting.Name("theme", "The Bellatrix theme, by its directory name in ~/.local/share/bellatrix/themes or ~/.config/bellatrix/themes (yours win).")
+        val THEME = Setting.Name("theme", "The RunaForma theme, by its directory name in ~/.local/share/bellatrix/themes or ~/.config/bellatrix/themes (yours win).")
         val BACKGROUND = Setting.Name("background", "A file name from the theme's backgrounds/ or ~/.config/bellatrix/backgrounds/<theme>/. Unset: the theme's first.")
 
         val APP_TILES = Setting.Flag("home.app-tiles", true, "Apps on home in a tile like a widget; false draws bare icons on the wallpaper.")
         val RECENT_APPS = Setting.Flag("home.recent-apps", true, "The strip of recently used apps above the prompt bar.")
-        val EMPTY_PAGE_LEFT = Setting.Flag("home.empty-page-left", false, "Deprecated: Bellatrix home is hard-coded to one page; kept so old style.toml files still read.")
-        val EMPTY_PAGE_RIGHT = Setting.Flag("home.empty-page-right", false, "Deprecated: Bellatrix home is hard-coded to one page; kept so old style.toml files still read.")
-        val HOME_PAGE = Setting.Count("home.home-page", 1, -99..99, "Deprecated: Bellatrix home is hard-coded to one page; kept so old style.toml files still read.")
+        val EMPTY_PAGE_LEFT = Setting.Flag("home.empty-page-left", false, "Deprecated: RunaForma home is hard-coded to one page; kept so old style.toml files still read.")
+        val EMPTY_PAGE_RIGHT = Setting.Flag("home.empty-page-right", false, "Deprecated: RunaForma home is hard-coded to one page; kept so old style.toml files still read.")
+        val HOME_PAGE = Setting.Count("home.home-page", 1, -99..99, "Deprecated: RunaForma home is hard-coded to one page; kept so old style.toml files still read.")
         val COLUMNS = Setting.Count("home.columns", 6, 4..9, "Columns of home's grid. Fewer make bigger cells, and apps show their names under their icons once a cell is tall enough.")
         val FORCE_SINGLE_PAGE =
             Setting.Flag(
                 "home.single-page",
                 false,
-                "Deprecated: Bellatrix home is hard-coded to one page; kept so old style.toml files still read.",
+                "Deprecated: RunaForma home is hard-coded to one page; kept so old style.toml files still read.",
             )
         val COVER_SCREEN =
             Setting.Flag(
@@ -182,7 +182,7 @@ class Style(
             Setting.Flag(
                 "home.unfolded-layout",
                 false,
-                "Deprecated: Bellatrix home is one page on every screen; kept so old style.toml files still read.",
+                "Deprecated: RunaForma home is one page on every screen; kept so old style.toml files still read.",
             )
         val UNFOLDED_COLUMNS = Setting.Count("home.unfolded-columns", 12, 6..12, "Columns of the one home page on a foldable's unfolded inner screen.")
 
@@ -228,10 +228,10 @@ class Style(
         val DRAWER_BORDER = Setting.Color("drawer.border", "The line around the app drawer's list: \"theme\" is the theme's border color, \"none\" draws none.", noneAllowed = true)
         val DRAWER_BORDER_WIDTH = Setting.Number("drawer.border-width", 1.0, 0.0..8.0, "How thick the line around the app drawer's list is, in dp.")
 
-        val MONOCHROME_ICONS = Setting.Flag("icons.monochrome", false, "App icons as silhouettes in the accent color, as on Bellatrix, rather than in their own colors.")
+        val MONOCHROME_ICONS = Setting.Flag("icons.monochrome", false, "App icons as silhouettes in the accent color, as on RunaForma, rather than in their own colors.")
         val ICON_PACK = Setting.Name("icons.pack", "An installed icon pack's package name (Arcticons: \"com.donnnno.arcticons\") whose icons Android apps take; apps it doesn't cover keep their own. Unset: apps' own icons. Works with icons.monochrome.")
 
-        val CORNER_SCALE = Setting.Number("corners.scale", 1.0, 0.0..2.0, "Multiplies every frame's corner radius: 0 square (Bellatrix), 0.5 soft, 1 round like stock Android and liquid glass.")
+        val CORNER_SCALE = Setting.Number("corners.scale", 1.0, 0.0..2.0, "Multiplies every frame's corner radius: 0 square (RunaForma), 0.5 soft, 1 round like stock Android and liquid glass.")
 
         val STATUS_BAR = Bar("status-bar", "Android's status bar at the top of home")
         val STATUS_BAR_SHOWN = Setting.Flag("status-bar.shown", true, "Android's status bar on home; false hides it until a swipe down from the top edge.")

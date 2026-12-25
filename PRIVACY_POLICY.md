@@ -1,20 +1,20 @@
-# Bellatrix Privacy Policy
+# RunaForma Privacy Policy
 
 Last updated: 2026-12-12
 
-Bellatrix is a free, open-source (GPL-3.0) Android launcher. This policy
-describes what data Bellatrix itself handles, where it goes, and where it
+RunaForma is a free, open-source (GPL-3.0) Android launcher. This policy
+describes what data RunaForma itself handles, where it goes, and where it
 does not. The short version is in the [README](README.md#privacy); this
 file is the full statement, and the Settings → Privacy screen in the app
 links here.
 
 ## The short version
 
-- There is **no Bellatrix account, no Bellatrix server, and no telemetry
+- There is **no RunaForma account, no RunaForma server, and no telemetry
   or analytics SDK** in the app.
 - Microphone, screen and system-audio capture for Linux guest apps only
   happen through Android's own consent prompts, stay on the phone in
-  local FIFO pipes, and are never stored or uploaded by Bellatrix.
+  local FIFO pipes, and are never stored or uploaded by RunaForma.
 - There is **no advertising and no analytics/telemetry SDK** in the app:
   the former Start Menu ad slot and the Google Mobile Ads / User
   Messaging Platform libraries (and the advertising-ID permissions) were
@@ -25,21 +25,21 @@ links here.
 
 Linux guest apps (for example the Discord client
 [Altair](https://github.com/Zaineedyou/RustCord-arm64), built for
-Bellatrix phones) access the microphone and screen only through
-Bellatrix:
+RunaForma phones) access the microphone and screen only through
+RunaForma:
 
 - **Microphone.** The microphone opens only while something in Linux is
   recording (a voice call, a recorder). Samples travel through a local
-  FIFO (`mic.fifo`) in Bellatrix's private runtime directory and go to
-  the guest app. Bellatrix keeps no copy and has no network path for
+  FIFO (`mic.fifo`) in RunaForma's private runtime directory and go to
+  the guest app. RunaForma keeps no copy and has no network path for
   them. The Linux session service declares the microphone
   foreground-service type while your recording permission is granted, so
   Android keeps delivering audio during a call in the background; the
   recorder itself opens only for an actual recording.
-- **Screen sharing.** A guest asks by writing a request file; Bellatrix
+- **Screen sharing.** A guest asks by writing a request file; RunaForma
   then shows Android's recording prompt. Nothing is captured unless you
   approve it. On approval (Android 9 / API 29 and newer),
-  Bellatrix encodes the screen with a hardware H.264 encoder and writes
+  RunaForma encodes the screen with a hardware H.264 encoder and writes
   the packets to a local FIFO (`screen.fifo`) that the guest reads. The
   same applies to optional system audio (`screen-audio.fifo`, only with
   the microphone permission granted). Capture stops when the guest
@@ -48,13 +48,13 @@ Bellatrix:
   ongoing notification is shown whenever capture runs. While a request
   file exists the prompt may be shown again at most once a minute after
   a refusal; a failed start suppresses it for a minute.
-- **Limits, stated honestly.** Bellatrix cannot verify *which* guest app
+- **Limits, stated honestly.** RunaForma cannot verify *which* guest app
   wrote a request — any app running inside Linux under your user can ask
   the same way — and the capture FIFOs are readable by any Linux process
   in the shared guest runtime directory. Treat guest apps as code you
   trust, as on a desktop Linux. What a guest app does with samples it
   receives (for example Altair sending them to Discord) is that app's
-  behaviour, described in its own repository, not Bellatrix sending data
+  behaviour, described in its own repository, not RunaForma sending data
   anywhere.
 
 Widget audio level meters (`android.audio`) keep only computed levels in
@@ -65,8 +65,8 @@ text reaches the widget.
 
 ## Permissions
 
-Android shows Bellatrix's switches under Settings → Permissions, and
-Android keeps the final say on each one. Bellatrix declares:
+Android shows RunaForma's switches under Settings → Permissions, and
+Android keeps the final say on each one. RunaForma declares:
 
 | Permission | Purpose |
 |---|---|
@@ -98,24 +98,24 @@ default:
   (a shell used only for "Install with shell" in PC Update; root is
   recognised as UID 0 through that binder, with no direct `su` path).
 
-Bellatrix sets `allowBackup` but declares no backup includes, so app
+RunaForma sets `allowBackup` but declares no backup includes, so app
 data is not configured for Android cloud backup. Cleartext HTTP is
 allowed app-wide because the Browser, widgets and local services use
 plain `http`; do not enter secrets into cleartext pages.
 
 ## Advertising and analytics
 
-None. Bellatrix contains no advertising SDK and no analytics/telemetry
+None. RunaForma contains no advertising SDK and no analytics/telemetry
 SDK. The Start Menu's former native-ad slot, the Google Mobile Ads and
 User Messaging Platform libraries, and the `AD_ID` / `ACCESS_ADSERVICES_*`
-permissions were removed; nothing in Bellatrix profiles you for ads or
+permissions were removed; nothing in RunaForma profiles you for ads or
 usage measurement. The one Google library still linked is Play In-App
 Updates (`app-update-ktx`, listed in [THIRD_PARTY.md](THIRD_PARTY.md));
 PC Update itself reads this repository's GitHub releases.
 
-## Network traffic Bellatrix originates
+## Network traffic RunaForma originates
 
-Apart from the ad slot above and the guest apps you run, Bellatrix
+Apart from the ad slot above and the guest apps you run, RunaForma
 itself contacts:
 
 - **GitHub** — the update check and downloads read this repository's
@@ -126,14 +126,14 @@ itself contacts:
 - **Package repositories** (Void Linux and others) only when you install
   Linux software.
 
-Nothing goes to a Bellatrix server, because there isn't one.
+Nothing goes to a RunaForma server, because there isn't one.
 
 ## Crash reports
 
-On an uncaught exception Bellatrix writes a report (device details,
+On an uncaught exception RunaForma writes a report (device details,
 stack trace, recent logcat) to your clipboard and to
-`Download/Bellatrix-crash.txt` (plus a timestamped copy under
-`Download/Bellatrix/`), falling back to private storage if Downloads is
+`Download/RunaForma-crash.txt` (plus a timestamped copy under
+`Download/RunaForma/`), falling back to private storage if Downloads is
 unavailable. It is never sent anywhere automatically; sharing it is your
 choice.
 

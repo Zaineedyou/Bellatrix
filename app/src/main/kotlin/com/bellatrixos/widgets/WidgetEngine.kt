@@ -1189,7 +1189,7 @@ class WidgetEngine(
         const val GUEST_DIR = ".config/bellatrix/widgets"
 
         private const val AGENT_POINTER =
-            "# bellatrix\n\nThis Void Linux system runs inside an Android launcher, bellatrix; its source is at " +
+            "# runaforma\n\nThis Void Linux system runs inside an Android launcher, RunaForma; its source is at " +
                 "https://github.com/Zaineedyou/Bellatrix, should you need to understand how the launcher works. RICING.md next to this file " +
                 "maps every file you can edit to change the launcher's look and what keeps an edit from breaking it: read it first.\n\n" +
                 "It's Void Linux (glibc, aarch64) under proot, not a booted system: you are root already (no sudo needed), and there is " +
@@ -1208,7 +1208,7 @@ class WidgetEngine(
                 "Likewise keybar.owl (`keybar \"name\" { }`) is the terminal key bar over the soft keyboard while typing in a terminal, " +
                 "and .stock-keybar.owl the bar as shipped. " +
                 "The home and taskbar are skinned with two more declarative files here: home.owl and taskbar.owl, both `panel \"name\" { }` files. " +
-                "They draw over Bellatrix's real home and taskbar views rather than swiping open: they start transparent, so the native look stays, " +
+                "They draw over RunaForma's real home and taskbar views rather than swiping open: they start transparent, so the native look stays, " +
                 "and an opaque background or anchored nodes change those surfaces. Lay modules out with Flex, Box and Anchor and the `anchor` property " +
                 "(owl 24) like a Waybar. Saved files show up on the phone within seconds. After saving, run `owl-check <file>`: it prints the errors " +
                 "and the path of a PNG of the tile or view, drawn with live data; look at it to check the layout. " +
@@ -1217,7 +1217,7 @@ class WidgetEngine(
                 "The launcher's look (theme, background, tile spacing and borders, corners, the system bars' colors, the " +
                 "terminals' font) is ~/${StyleStore.GUEST_DIR}/${StyleStore.FILE}; ${StyleStore.DEFAULTS} next to it lists every " +
                 "setting with its default and range. Changes show within a second; ${StyleStore.ERRORS} there says what was ignored and why.\n\n" +
-                "To change the native Bellatrix views themselves — taskbar, start menu, action center, Settings cards, " +
+                "To change the native RunaForma views themselves — taskbar, start menu, action center, Settings cards, " +
                 "window toolbars and home tiles — edit ~/${NativeUiSpec.GUEST_DIR}/${NativeUiSpec.FILE} for declarative style and " +
                 "~/${NativeUiSpec.GUEST_DIR}/${NativeScript.FILE} for behaviour. look.toml contains `[[rule]]` blocks that find real " +
                 "native views by resource id or class and change their size, padding, background, border, text and icons in place. " +
@@ -1227,7 +1227,7 @@ class WidgetEngine(
                 "${NativeUiSpec.README} next to them lists every surface, selector, property and API call; examples/ has active " +
                 "taskbar and Settings scripts. Both files are watched: a save reaches the open views within a second, and " +
                 "errors.txt there names anything ignored. Do not add a theme picker or a parallel UI to do this.\n\n" +
-                "Everything on Bellatrix's one hard-coded home page (faces as tiles, widgets, pinned apps and folders, each tile's cell) is " +
+                "Everything on RunaForma's one hard-coded home page (faces as tiles, widgets, pinned apps and folders, each tile's cell) is " +
                 "~/${HomeStore.GUEST_DIR}/${HomeStore.FILE}; edit it to move, resize or pin things. There are no extra pages to reorder; " +
                 "a `page:` in an owl file is ignored and the tile lands on that one page. docs/home.md in the widgets folder explains it.\n\n" +
                 "The phone's approximate location, its calendar, the AirPods connected to it and its battery are `bellatrix location`, " +

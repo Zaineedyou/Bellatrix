@@ -4,7 +4,7 @@ Part of the widget docs: README.md, one folder up, comes first, and paths here a
 
 ## Home's layout
 
-Bellatrix home has workspaces: one or more pages of tiles. Each `[[page]]` in
+RunaForma home has workspaces: one or more pages of tiles. Each `[[page]]` in
 `~/.config/bellatrix/home/layout.toml` is a page, left to right; swipe sideways on home to move between
 them, and a dot row shows where you are. `face "name" { }` files can be ordinary tiles or fill a page on
 their own. A `page:` in an owl file places its tile on that page unless a page saved on the phone wins.
@@ -44,15 +44,15 @@ tiles = [
 - What couldn't be read is in `errors.txt` next to it, and on the phone's home.
   A file that doesn't parse changes nothing, and isn't saved over until it's fixed.
 
-## Create and modify widgets on Bellatrix home
+## Create and modify widgets on RunaForma home
 
 On the phone, long-press an empty part of home and use **new widget file**,
-**edit home surface** or **edit taskbar surface**: they open those `.owl` files in Bellatrix's own
+**edit home surface** or **edit taskbar surface**: they open those `.owl` files in RunaForma's own
 text editor, with no Linux or coding agent needed. Save, and the file appears on the real native
 home within a second. Coding agents work too (the prompts point them at these same files), as does
 any other writer of files.
 
-Hold a widget tile and release without dragging to open Bellatrix's own native popup window: **remove**
+Hold a widget tile and release without dragging to open RunaForma's own native popup window: **remove**
 moves the `.owl` file to `.removed/` and takes the tile off home, **edit** starts a Coding Agent
 session for that file (or opens the standalone Coding Agents page when no agent is installed), and
 **lock widget** pins its pixel rectangle so it cannot be moved or resized — the same item becomes
@@ -62,21 +62,21 @@ A quick swipe never moves a tile: hold it first, then drag the body to move it. 
 area is invisible: pressing that corner starts resizing immediately and follows left/right/up/down in pixels,
 with no hold and no drawn box. A locked tile has no such area. Tiles may overlap, and the home area is clipped without a visible border.
 The empty home invite creates a widget or face tile directly when Linux isn't installed. There is no
-second launcher screen — the files below are the ones Bellatrix home reads.
+second launcher screen — the files below are the ones RunaForma home reads.
 
 That is the Linux-style rice: each widget is a plain `.owl` file, not a database row or a Compose
 theme. Write it with the native editor, a coding agent, `adb`, or anything else that can write a file,
-save, and Bellatrix's one runtime redraws the tile. Use `owl-check <file>` for errors and a PNG made
+save, and RunaForma's one runtime redraws the tile. Use `owl-check <file>` for errors and a PNG made
 with live data, and `owl-send <file> set <state> <value>` or `owl-send <file> refresh` to drive a live
-tile. The shipped Bellatrix shell stays authoritative; only these files change how its native home and
+tile. The shipped RunaForma shell stays authoritative; only these files change how its native home and
 taskbar look.
 
-`home.owl` is an ordinary OWL `panel` drawn **over the Bellatrix desktop view you already see**, above
+`home.owl` is an ordinary OWL `panel` drawn **over the RunaForma desktop view you already see**, above
 the taskbar and below app windows. Its tiles are clipped to that area, so they never escape the home
 border. `taskbar.owl` does **not** create another taskbar: its compiled root `Box` properties
 `background`, `radius`, `border`, `borderColor` and `padding` are applied to the real native
 taskbar views; a visible `Flex`/`Row`/`Column` `gap` spaces task buttons, and a visible `Text` color
-tints native icons. A transparent file restores Bellatrix's
+tints native icons. A transparent file restores RunaForma's
 shipped look. Native desktop icons, app windows, the start menu, search and task buttons stay in place.
 They are seeded from Flex/Box/Anchor starters on the first install:
 
@@ -91,7 +91,7 @@ They are seeded from Flex/Box/Anchor starters on the first install:
    the path of a PNG drawn with live data; open that PNG to check the layout.
    `home.owl` and `taskbar.owl` are previewed at the real desktop and taskbar
    sizes; a transparent surface gives a transparent PNG, which is how it leaves
-   Bellatrix's native look visible. Add nodes or an opaque `background` if you
+   RunaForma's native look visible. Add nodes or an opaque `background` if you
    want something to see in the preview.
 3. Give it a starting rectangle with `width:`/`height:`/`size:`, `fill:`, `offset: [x, y]` and
    `anchor:` on its root `Box`/`Flex`/`Anchor`, or drag it on the phone. `layout.toml` keeps the

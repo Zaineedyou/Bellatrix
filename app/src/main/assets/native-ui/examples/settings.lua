@@ -1,4 +1,4 @@
--- Copy these calls into ../ui.lua to change native Bellatrix Settings.
+-- Copy these calls into ../ui.lua to change native RunaForma Settings.
 -- UISettingsCard is the launcher's own card view; no Settings screen is replaced.
 
 -- Denser cards with a teal stroke and a two-value padding (vertical, horizontal).
@@ -14,7 +14,7 @@ nativeui:style("class:UISettingsCard", "settings", {
 nativeui:setBackground("id:settings_content", "settings", "#FF0F1216", 0)
 nativeui:setPadding("id:settings_content", "settings", 8, 8, 8, 8)
 
--- A long-press on a Settings card reports it. Bellatrix's own card click still runs.
+-- A long-press on a Settings card reports it. RunaForma's own card click still runs.
 nativeui:onLongClick("class:UISettingsCard", "settings", function(view, action, x, y)
     nativeui:log("settings card held: " .. view:id())
 end)

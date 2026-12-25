@@ -1,8 +1,8 @@
 # Third-party notices
 
-Bellatrix is licensed under the **GNU General Public License, version 3** (see [`LICENSE`](LICENSE)).
+RunaForma is licensed under the **GNU General Public License, version 3** (see [`LICENSE`](LICENSE)).
 It builds on, bundles, or downloads the third-party software listed here. Each component keeps its
-own license; nothing in Bellatrix's license changes that. The short form of this list is in
+own license; nothing in RunaForma's license changes that. The short form of this list is in
 [`NOTICE`](NOTICE). The app's own **Settings → Licenses** screen shows the main components
 (bundled native code, engines, fonts and the larger libraries) with their license texts; this
 file is the complete list, including the Google SDKs and the smaller Gradle dependencies the
@@ -25,9 +25,9 @@ written; check them before redistributing a modified build.
 | Source | <https://ftp.mozilla.org/pub/firefox/releases/150.0/source/> (the Firefox 150.0 release) |
 
 The Browser renders pages with GeckoView. It is used **unmodified**, as built and published by Mozilla
-on <https://maven.mozilla.org/>; Bellatrix contains no changes to Mozilla's source files. Under MPL 2.0
+on <https://maven.mozilla.org/>; RunaForma contains no changes to Mozilla's source files. Under MPL 2.0
 section 3, the source of the engine is available from Mozilla at the address above, and the license
-text at <https://www.mozilla.org/MPL/2.0/>. Bellatrix's own files are not covered by the MPL: they are
+text at <https://www.mozilla.org/MPL/2.0/>. RunaForma's own files are not covered by the MPL: they are
 a separate work under the GPL 3.0, which the MPL 2.0 allows (sections 3.3 and 1.12).
 
 ### Firefox for Android (Fenix) — design reference
@@ -41,13 +41,13 @@ a separate work under the GPL 3.0, which the MPL 2.0 allows (sections 3.3 and 1.
 The Browser's new-tab home and tab tray follow the layout, sizes and colors of Firefox for Android:
 the tab card of Fenix's `TabGridItem` (202 dp cards, 1 dp outline, 8 dp corners, a 4 dp violet outline
 for the selected tab, 16 dp icon, 24 dp close button) and its dark and light palettes. **No Fenix source
-file is included**: Bellatrix's implementation is its own code written with Android's view classes.
+file is included**: RunaForma's implementation is its own code written with Android's view classes.
 
 ### Trademarks
 
 *Mozilla*, *Firefox* and the Firefox logo are trademarks of the Mozilla Foundation. The MPL 2.0 grants
-no trademark rights (section 2.3). Bellatrix is not affiliated with, endorsed by or sponsored by
-Mozilla, and its Browser is not Mozilla Firefox. Anyone who redistributes a modified Bellatrix should
+no trademark rights (section 2.3). RunaForma is not affiliated with, endorsed by or sponsored by
+Mozilla, and its Browser is not Mozilla Firefox. Anyone who redistributes a modified RunaForma should
 follow Mozilla's trademark policy: <https://www.mozilla.org/foundation/trademarks/policy/>.
 
 ## Linux subsystem (bundled in the APK)
@@ -59,7 +59,7 @@ follow Mozilla's trademark policy: <https://www.mozilla.org/foundation/trademark
 | [libandroid-shmem](https://github.com/termux/libandroid-shmem) | BSD-3-Clause | v0.7. Copyright (c) Sergii Pylypenko, Fredrik Fornwall |
 | [Mesa](https://mesa3d.org) (zink) | MIT, and the permissive licenses in Mesa's `licenses/` | 26.2.4, shipped as `assets/mesa-zink/mesa-zink.tar.xz` |
 | [wayland-protocols](https://gitlab.freedesktop.org/wayland/wayland-protocols) | MIT | Copyright Kristian Høgsberg, Intel, Collabora, Red Hat and others |
-| `patches/proot/fastpath/fastpath.c` | GPL-3.0 | Bellatrix's own code |
+| `patches/proot/fastpath/fastpath.c` | GPL-3.0 | RunaForma's own code |
 
 ## Libraries (Gradle dependencies)
 
@@ -91,7 +91,7 @@ Google's advertising SDKs (Mobile Ads and User Messaging Platform) are **not** l
 Start Menu ad slot was removed, and there is no advertising or analytics SDK in the app.
 
 These are consumed as binaries from Google's Maven repository and are **not** covered by the GPL
-licence that covers Bellatrix's own code.
+licence that covers RunaForma's own code.
 
 ## Fonts, icons and build tools
 
@@ -110,7 +110,7 @@ Full texts of Apache-2.0, BSD-2-Clause, BSD-3-Clause, GPL-2.0, GPL-3.0, LGPL-3.0
 ## Downloaded at run time (not in the APK)
 
 The optional Linux system fetches these on the person's request. Each is under its own license; they
-are not part of Bellatrix.
+are not part of RunaForma.
 
 | Component | Source | License |
 |---|---|---|
@@ -125,5 +125,5 @@ are not part of Bellatrix.
 
 Firefox and Mozilla (Mozilla Foundation), Chrome and Google (Google LLC), Windows (Microsoft) and the
 names and logos of the coding agents shown in `assets/icons/` belong to their owners. They appear only
-to name or identify those products. Bellatrix is not affiliated with, endorsed by or sponsored by any
+to name or identify those products. RunaForma is not affiliated with, endorsed by or sponsored by any
 of them, and is not Microsoft Windows or Windows 365.
