@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_title">Acerca de</string>
+    <string name="about_description">Bellatrix convierte un dispositivo Android en un escritorio con ventanas flotantes, barra de tareas, menú de inicio, centro de actividades y apps integradas. Las apps de Linux y los agentes de programación se abren en las mismas ventanas.</string>
+    <string name="about_section_repo">Repositorio</string>
+    <string name="about_repository">Código fuente</string>
+    <string name="about_repository_subtitle">Ver el proyecto en GitHub</string>
+    <string name="about_changelog">Registro de cambios</string>
+    <string name="about_changelog_subtitle">Qué cambió en cada versión</string>
+    <string name="about_issues">Informar de un problema</string>
+    <string name="about_issues_subtitle">Abrir el seguimiento de incidencias</string>
+    <string name="about_license">Licencia</string>
+    <string name="about_license_subtitle">GNU GPL 3.0</string>
+    <string name="about_section_people">Personas</string>
+    <string name="about_creator">Creador</string>
+    <string name="about_contributors">Colaboradores</string>
+    <string name="about_contributors_subtitle">Todas las personas que han colaborado, en GitHub</string>
+</resources>

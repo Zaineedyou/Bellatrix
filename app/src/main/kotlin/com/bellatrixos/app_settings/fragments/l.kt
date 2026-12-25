@@ -6,7 +6,8 @@ import com.bellatrixos.AppExecutors
 import com.bellatrixos.R
 import com.bellatrixos.app_settings.adapters.ColorPickerAdapter
 import com.bellatrixos.database.SharedPrefs
-import com.bellatrixos.n
+import com.bellatrixos.theme.ColorMode
+import com.bellatrixos.widgets.cards.UISettingsCardSpinner
 import com.bellatrixos.windows.config.Themes
 
 /**
@@ -35,8 +36,10 @@ class l(colors: UIColors, mode: Int) : Runnable {
                     if (!colors.isAdded || colors.view == null) return@post
 
                     colors.B0?.setArray(R.array.settings_colors_current_scheme)
-                    colors.B0?.setSelection(prefs.getInt("system_color_scheme", 2))
-                    colors.B0?.setItemSelectListener(n(3))
+                    colors.B0?.setSelection(ColorMode.current())
+                    colors.B0?.setItemSelectListener(object : UISettingsCardSpinner.SpinnerCallback {
+                        override fun c(i2: Int) = colors.selectMode(i2)
+                    })
 
                     colors.C0?.setSwitchChecked(blur)
                     colors.C0?.setOnSwitchCheckedChangeListener { _, isChecked ->

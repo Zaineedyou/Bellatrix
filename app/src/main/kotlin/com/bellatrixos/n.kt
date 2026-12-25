@@ -3,9 +3,7 @@ package com.bellatrixos
 import android.database.Cursor
 import android.graphics.Bitmap
 import android.os.Build
-import android.os.Handler
 import android.util.Log
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.util.Supplier
 import androidx.cursoradapter.widget.SimpleCursorAdapter
 import com.bellatrixos.database.SharedPrefs
@@ -66,16 +64,6 @@ class n(@JvmField val u: Int) :
     override fun c(i2: Int) {
         when (u) {
             2 -> SharedPrefs.f4755a?.edit()?.putInt("wallpaper_quality", i2)?.apply()
-            else -> {
-                SharedPrefs.f4755a?.edit()?.putInt("system_color_scheme", i2)?.apply()
-                Handler().postDelayed({
-                    when (i2) {
-                        0 -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
-                        1 -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-                        2 -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
-                    }
-                }, 500L)
-            }
         }
     }
 

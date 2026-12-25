@@ -67,7 +67,8 @@ object CustomAccent {
 
     @JvmStatic
     fun get(): Int? =
-        SharedPrefs.f4755a?.getString(PREF_COLOR, null)?.let(::parseHex)
+        if (!ColorMode.isCustom()) null
+        else SharedPrefs.f4755a?.getString(PREF_COLOR, null)?.let(::parseHex)
 
     @JvmStatic
     fun save(color: Int) {

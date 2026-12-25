@@ -49,7 +49,6 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.app.ActivityCompat
@@ -102,6 +101,7 @@ import com.bellatrixos.taskbar.center_widgets.callbacks.WidgetBindCallback
 import com.bellatrixos.taskbar.utils.HorizontalDragCallback
 import com.bellatrixos.taskbar.utils.ObservableList
 import com.bellatrixos.theme.AccentTheme
+import com.bellatrixos.theme.ColorMode
 import com.bellatrixos.theme.CustomAccent
 import com.bellatrixos.ui.BrowserPages
 import com.bellatrixos.ui.WidgetAsks
@@ -638,7 +638,6 @@ class MainActivity : AppCompatActivity(), MainActivityIn, OnVolumeChangeListener
             SharedPrefs.f4755a = context.applicationContext.getSharedPreferences("SettingsPrefs", 0)
         }
         val sharedPreferences = SharedPrefs.f4755a
-        val i3 = sharedPreferences?.getInt("system_color_scheme", 2) ?: 2
         val string = sharedPreferences?.getString("language_code", "default") ?: "default"
         val i4 = sharedPreferences?.getInt("system_display_orientation", 1) ?: 1
         if (i4 == 1) {
@@ -650,11 +649,7 @@ class MainActivity : AppCompatActivity(), MainActivityIn, OnVolumeChangeListener
         }
         val configuration = Configuration(context.resources.configuration)
         configuration.orientation = i2
-        if (i3 == 0) {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
-        } else if (i3 == 1) {
-            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-        }
+        ColorMode.applyNightMode()
         if (string != "default" || Global.f4841i) {
             Global.f4841i = false
             val locale: Locale = if (string.contains("-")) {

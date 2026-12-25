@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.widget.RelativeLayout
 import androidx.fragment.app.Fragment
 import com.bellatrixos.app_settings.fragments.UIAbout
+import com.bellatrixos.app_settings.fragments.UIAboutProject
 import com.bellatrixos.app_settings.fragments.UIAccounts
 import com.bellatrixos.app_settings.fragments.UICodingAgents
 import com.bellatrixos.app_settings.fragments.UIApps
@@ -57,6 +58,7 @@ class UINavigator {
         @JvmField var g: String? = null
         @JvmField var f4710h: String? = null
         @JvmField var f4711i: String? = null
+        @JvmField var aboutTitle: String? = null
         @JvmField var linuxTitle: String? = null
         @JvmField var codingAgentsTitle: String? = null
         @JvmField var licensesTitle: String? = null
@@ -83,6 +85,7 @@ class UINavigator {
         fun a(i2: Int, relativeLayout: RelativeLayout?): Fragment? {
             // Bellatrix-native pages for the ported features: never the old Compose/Material screens.
             if (i2 == 17) return UILicenses()
+            if (i2 == 18) return UIAboutProject()
             if (i2 == 71) return UIPermissions()
             if (i2 == 91) return UIPackages()
             if (i2 == 21) return UIMouse()
@@ -127,6 +130,7 @@ class UINavigator {
         fun b(i2: Int): String? {
             val sb: StringBuilder
             val str: String?
+            if (i2 == 18) return aboutTitle
             if (i2 == 21) {
                 sb = StringBuilder()
                 sb.append(c)

@@ -29,6 +29,7 @@ import com.bellatrixos.app_settings.views.HueSliderView
 import com.bellatrixos.app_settings.views.SatValPickerView
 import com.bellatrixos.interfaces.MainActivityIn
 import com.bellatrixos.theme.AccentTheme
+import com.bellatrixos.theme.ColorMode
 import com.bellatrixos.theme.CustomAccent
 import com.bellatrixos.widgets.cards.UISettingsCardSpinner
 import com.bellatrixos.widgets.cards.UISettingsCardSwitch
@@ -77,6 +78,7 @@ class UIColors : Fragment() {
         z0?.clipToOutline = true
         z0?.setImageBitmap(x0?.G())
         AccentTheme.applyCardTree(view)
+        showPickerFor(view, ColorMode.current())
 
         val context = s0 ?: view.context
         selectedColor = AccentTheme.resolveAccent(context)
@@ -109,6 +111,28 @@ class UIColors : Fragment() {
         satValPicker = view.findViewById(R.id.color_sv_picker)
         hueSlider = view.findViewById(R.id.color_hue_slider)
         return view
+    }
+
+    /** The picker and its switch only exist in Custom mode; the other modes have fixed colors. */
+    private fun showPickerFor(view: View, mode: Int) {
+        val visibility = if (mode == ColorMode.CUSTOM) View.VISIBLE else View.GONE
+        val root = view as? ViewGroup ?: return
+        for (i in 0 until root.childCount) {
+            val child = root.getChildAt(i)
+            if (child.tag == "accent_card" || child.id == R.id.switch_ui_accent) child.visibility = visibility
+        }
+    }
+
+    fun selectMode(mode: Int) {
+        if (mode == ColorMode.current()) return
+        val context = s0 ?: return
+        ColorMode.select(mode)
+        if (mode == ColorMode.CUSTOM && CustomAccent.get() == null) {
+            CustomAccent.save(AccentTheme.resolveAccent(context))
+        }
+        view?.let { showPickerFor(it, mode) }
+        ColorMode.applyNightMode()
+        x0?.n()
     }
 
     private fun bindPicker(context: Context) {
@@ -261,6 +285,7 @@ class UIColors : Fragment() {
 
     private fun commitColor(context: Context, color: Int) {
         CustomAccent.save(color)
+        ColorMode.applyNightMode()
         renderRecentSwatches(context)
         x0?.n()
     }

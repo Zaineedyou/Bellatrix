@@ -2,6 +2,7 @@ package com.bellatrixos.theme
 
 import android.content.Context
 import android.content.res.Configuration
+import android.graphics.Color
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.LayerDrawable
@@ -36,7 +37,7 @@ object AccentTheme {
     )
 
     @JvmStatic
-    fun isEnabled(): Boolean = SharedPrefs.f4755a != null && SharedPrefs.b()
+    fun isEnabled(): Boolean = SharedPrefs.f4755a != null && ColorMode.isCustom() && SharedPrefs.b()
 
     @JvmStatic
     fun isDark(context: Context): Boolean =
@@ -60,49 +61,20 @@ object AccentTheme {
     @JvmOverloads
     fun palette(context: Context, accentOverride: Int? = null): Palette {
         val accent = accentOverride ?: resolveAccent(context)
-        return if (isDark(context)) {
-            Palette(
-                accent = accent,
-                surface = ColorUtils.blendARGB(0xFF181818.toInt(), accent, 0.22f),
-                drawer = ColorUtils.blendARGB(0xFF1A1A1A.toInt(), accent, 0.26f),
-                drawerBar = ColorUtils.setAlphaComponent(
-                    ColorUtils.blendARGB(0xFF121212.toInt(), accent, 0.24f),
-                    0xCC,
-                ),
-                taskbar = ColorUtils.blendARGB(0xFF141414.toInt(), accent, 0.28f),
-                popup = ColorUtils.blendARGB(0xFF1C1C1C.toInt(), accent, 0.26f),
-                card = ColorUtils.setAlphaComponent(
-                    ColorUtils.blendARGB(0xFF262626.toInt(), accent, 0.20f),
-                    0xCC,
-                ),
-                border = ColorUtils.blendARGB(0xFF3A3A3A.toInt(), accent, 0.45f),
-                navBg = ColorUtils.setAlphaComponent(
-                    ColorUtils.blendARGB(0xFF121212.toInt(), accent, 0.20f),
-                    0xE6,
-                ),
-            )
-        } else {
-            Palette(
-                accent = accent,
-                surface = ColorUtils.blendARGB(0xFFF6F6F6.toInt(), accent, 0.14f),
-                drawer = ColorUtils.blendARGB(0xFFF3F3F3.toInt(), accent, 0.16f),
-                drawerBar = ColorUtils.setAlphaComponent(
-                    ColorUtils.blendARGB(0xFFECECEC.toInt(), accent, 0.18f),
-                    0xCC,
-                ),
-                taskbar = ColorUtils.blendARGB(0xFFEEEEEE.toInt(), accent, 0.20f),
-                popup = ColorUtils.blendARGB(0xFFF7F7F7.toInt(), accent, 0.16f),
-                card = ColorUtils.setAlphaComponent(
-                    ColorUtils.blendARGB(0xFFFFFFFF.toInt(), accent, 0.10f),
-                    0xCC,
-                ),
-                border = ColorUtils.blendARGB(0xFFCFCFCF.toInt(), accent, 0.38f),
-                navBg = ColorUtils.setAlphaComponent(
-                    ColorUtils.blendARGB(0xFFEEEEEE.toInt(), accent, 0.15f),
-                    0xE6,
-                ),
-            )
-        }
+        // Every surface is exactly the picked color: no dark or light mixing, no alpha.
+        val text = if (ColorMode.isDarkColor(accent)) Color.WHITE else Color.BLACK
+        return Palette(
+            accent = accent,
+            surface = accent,
+            drawer = accent,
+            drawerBar = accent,
+            taskbar = accent,
+            popup = accent,
+            card = accent,
+            // Only the outline differs, so cards stay visible on the same color.
+            border = ColorUtils.blendARGB(accent, text, 0.3f),
+            navBg = accent,
+        )
     }
 
     /** Translucent tint for legacy `Global.c` consumers. */

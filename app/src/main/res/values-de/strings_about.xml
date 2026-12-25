@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_title">über</string>
+    <string name="about_description">bellatrix macht aus einem android-gerät einen desktop mit schwebenden fenstern, taskleiste, startmenü, info-center und eingebauten apps. linux-apps und coding-agenten öffnen sich in denselben fenstern.</string>
+    <string name="about_section_repo">repository</string>
+    <string name="about_repository">quellcode</string>
+    <string name="about_repository_subtitle">sieh dir das projekt auf github an</string>
+    <string name="about_changelog">änderungsprotokoll</string>
+    <string name="about_changelog_subtitle">was sich in jeder version geändert hat</string>
+    <string name="about_issues">problem melden</string>
+    <string name="about_issues_subtitle">öffne den issue-tracker</string>
+    <string name="about_license">lizenz</string>
+    <string name="about_license_subtitle">GNU GPL 3.0</string>
+    <string name="about_section_people">personen</string>
+    <string name="about_creator">ersteller</string>
+    <string name="about_contributors">mitwirkende</string>
+    <string name="about_contributors_subtitle">alle, die mitgewirkt haben, auf github</string>
+</resources>

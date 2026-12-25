@@ -104,6 +104,7 @@ class UISettings : UIFragment(), UINavigator.BreadcrumbCallback, BackPressHandle
         val navItems = context.resources.getStringArray(R.array.settings_nav_items)
         val navSub = context.resources.getStringArray(R.array.settings_nav_sub_items)
         UINavigator.b = navItems[0]
+        UINavigator.aboutTitle = navItems[10]
         UINavigator.linuxTitle = navItems[1]
         UINavigator.codingAgentsTitle = navItems[2]
         UINavigator.c = navItems[3]
@@ -291,9 +292,10 @@ class UISettings : UIFragment(), UINavigator.BreadcrumbCallback, BackPressHandle
             scroll.findViewById(R.id.nav_accounts),
             scroll.findViewById(R.id.nav_time_lang),
             scroll.findViewById(R.id.nav_privacy),
-            scroll.findViewById(R.id.nav_updates)
+            scroll.findViewById(R.id.nav_updates),
+            scroll.findViewById(R.id.nav_about)
         )
-        val pageIds = intArrayOf(1, 9, 10, 2, 3, 4, 5, 6, 7, 8)
+        val pageIds = intArrayOf(1, 9, 10, 2, 3, 4, 5, 6, 7, 8, 18)
         val navItems = context.resources.getStringArray(R.array.settings_nav_items)
         val handler = NavClickHandler()
         for (i in UINavigation.f4705a!!.indices) {

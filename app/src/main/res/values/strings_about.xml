@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_title">About</string>
+    <string name="about_description">Bellatrix turns an Android device into a desktop workspace with floating windows, a taskbar, a start menu, an action center and built-in apps. Guest Linux apps and coding agents open in the same windows.</string>
+    <string name="about_section_repo">Repository</string>
+    <string name="about_repository">Source code</string>
+    <string name="about_repository_subtitle">View the project on GitHub</string>
+    <string name="about_changelog">Changelog</string>
+    <string name="about_changelog_subtitle">What changed in each release</string>
+    <string name="about_issues">Report a problem</string>
+    <string name="about_issues_subtitle">Open the issue tracker</string>
+    <string name="about_license">License</string>
+    <string name="about_license_subtitle">GNU GPL 3.0</string>
+    <string name="about_section_people">People</string>
+    <string name="about_creator">Creator</string>
+    <string name="about_contributors">Contributors</string>
+    <string name="about_contributors_subtitle">Everyone who has contributed, on GitHub</string>
+    <string name="app_about_name" translatable="false">Bellatrix</string>
+    <string name="about_creator_name" translatable="false">Zaineedyou</string>
+</resources>

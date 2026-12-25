@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_title">Tentang</string>
+    <string name="about_description">Bellatrix mengubah perangkat Android menjadi ruang kerja desktop dengan jendela mengambang, taskbar, menu mulai, pusat tindakan, dan aplikasi bawaan. Aplikasi Linux dan agen coding terbuka di jendela yang sama.</string>
+    <string name="about_section_repo">Repositori</string>
+    <string name="about_repository">Kode sumber</string>
+    <string name="about_repository_subtitle">Lihat proyek di GitHub</string>
+    <string name="about_changelog">Catatan perubahan</string>
+    <string name="about_changelog_subtitle">Perubahan di setiap rilis</string>
+    <string name="about_issues">Laporkan masalah</string>
+    <string name="about_issues_subtitle">Buka pelacak masalah</string>
+    <string name="about_license">Lisensi</string>
+    <string name="about_license_subtitle">GNU GPL 3.0</string>
+    <string name="about_section_people">Orang</string>
+    <string name="about_creator">Pencipta</string>
+    <string name="about_contributors">Kontributor</string>
+    <string name="about_contributors_subtitle">Semua yang pernah berkontribusi, di GitHub</string>
+</resources>

@@ -37,6 +37,10 @@ class UINavigation {
                 f4705a?.getOrNull(1)?.isChecked = true // Linux
                 return
             }
+            if (abs == 18) {
+                f4705a?.getOrNull(10)?.isChecked = true // About
+                return
+            }
             val page =
                 if (abs.toString().startsWith("10")) {
                     10
