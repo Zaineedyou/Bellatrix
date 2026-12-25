@@ -16,6 +16,7 @@ import com.bellatrixos.app_settings.adapters.InstalledAppsAdapter
 import com.bellatrixos.context_menu.UIContextMenu
 import com.bellatrixos.context_menu.UIMenuItem
 import com.bellatrixos.database.SharedPrefs
+import com.bellatrixos.theme.CustomAccent
 import com.bellatrixos.variables.Global
 import com.bellatrixos.windows.config.Languages
 import com.bellatrixos.windows.drivers.network.Network
@@ -123,6 +124,7 @@ class C0054c(@JvmField val u: Int, @JvmField val v: Fragment) :
         }
         if (name != null) {
             try {
+                CustomAccent.clear()
                 SharedPrefs.f4755a?.edit()?.putString("system_primary_color", name)?.apply()
             } catch (_: Exception) {
             } finally {

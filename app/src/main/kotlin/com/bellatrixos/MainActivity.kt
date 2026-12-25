@@ -102,6 +102,7 @@ import com.bellatrixos.taskbar.center_widgets.callbacks.WidgetBindCallback
 import com.bellatrixos.taskbar.utils.HorizontalDragCallback
 import com.bellatrixos.taskbar.utils.ObservableList
 import com.bellatrixos.theme.AccentTheme
+import com.bellatrixos.theme.CustomAccent
 import com.bellatrixos.ui.BrowserPages
 import com.bellatrixos.ui.WidgetAsks
 import com.bellatrixos.ui.nativeui.GlobalKeys
@@ -1074,9 +1075,12 @@ class MainActivity : AppCompatActivity(), MainActivityIn, OnVolumeChangeListener
             }
         }
         val theme = theme
+        val customAccent = CustomAccent.get()
         val strColor = Themes.f4891a
         var i5 = R.style.ThemeColorDefault
-        if (strColor != null) {
+        if (customAccent != null) {
+            i5 = CustomAccent.nearestThemeStyle(customAccent)
+        } else if (strColor != null) {
             when (strColor) {
                 "Red0" -> bByte = 0
                 "Red1" -> bByte = 1

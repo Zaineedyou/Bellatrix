@@ -4,6 +4,7 @@ import android.app.Dialog
 import com.bellatrixos.AppExecutors
 import com.bellatrixos.R
 import com.bellatrixos.database.SharedPrefs
+import com.bellatrixos.theme.CustomAccent
 import com.bellatrixos.wallpaper.Default
 import com.bellatrixos.widgets.UIToast
 import java.io.File
@@ -42,6 +43,7 @@ class A(
                     "theme2" -> "Blue0"
                     else -> "Blue2"
                 }
+                CustomAccent.clear()
                 SharedPrefs.f4755a?.edit()?.putString("system_primary_color", color)?.apply()
                 if (dialog?.isShowing == true) dialog.dismiss()
                 personalize.w0?.b()

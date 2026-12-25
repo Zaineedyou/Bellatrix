@@ -24,6 +24,7 @@ import androidx.appcompat.widget.SwitchCompat
 import androidx.core.content.ContextCompat
 import com.bellatrixos.R
 import com.bellatrixos.theme.AccentTheme
+import com.bellatrixos.theme.CustomAccent
 import com.bellatrixos.widgets.UISpinnerAdapter
 
 /** Kartu pengaturan dasar. Layout asli masih dipakai supaya tampilan tidak berubah. */
@@ -697,6 +698,7 @@ class UISettingsCardSwitch @JvmOverloads constructor(c: Context, a: AttributeSet
         w = findViewById(R.id.title_ui_card)
         x = findViewById(R.id.subtitle_ui_card)
         v = findViewById(R.id.switch_ui_card)
+        CustomAccent.applySwitchTint(v)
         val array = c.obtainStyledAttributes(a, R.styleable.f4635k)
         try {
             val icon = array.getResourceId(2, 0)
@@ -812,6 +814,7 @@ class UISettingsCardSwitchCompact @JvmOverloads constructor(c: Context, a: Attri
             array.recycle()
         }
         AccentTheme.applyCard(w)
+        CustomAccent.applySwitchTint(u)
     }
 
     override fun setActivated(z2: Boolean) {

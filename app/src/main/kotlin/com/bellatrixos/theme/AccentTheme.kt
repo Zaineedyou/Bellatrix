@@ -10,6 +10,7 @@ import android.os.Build
 import android.util.TypedValue
 import android.view.View
 import android.view.ViewGroup
+import androidx.appcompat.widget.SwitchCompat
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import com.bellatrixos.R
@@ -43,6 +44,7 @@ object AccentTheme {
 
     @JvmStatic
     fun resolveAccent(context: Context): Int {
+        CustomAccent.get()?.let { return it }
         val typed = TypedValue()
         if (context.theme.resolveAttribute(androidx.appcompat.R.attr.colorPrimary, typed, true)) {
             if (typed.resourceId != 0) {
@@ -55,8 +57,9 @@ object AccentTheme {
     }
 
     @JvmStatic
-    fun palette(context: Context): Palette {
-        val accent = resolveAccent(context)
+    @JvmOverloads
+    fun palette(context: Context, accentOverride: Int? = null): Palette {
+        val accent = accentOverride ?: resolveAccent(context)
         return if (isDark(context)) {
             Palette(
                 accent = accent,
@@ -109,14 +112,14 @@ object AccentTheme {
 
     @JvmStatic
     @JvmOverloads
-    fun applyTaskbar(view: View?, enabled: Boolean = isEnabled()) {
+    fun applyTaskbar(view: View?, enabled: Boolean = isEnabled(), accentOverride: Int? = null) {
         val bar = view ?: return
         bar.backgroundTintList = null
         if (!enabled) {
             bar.background = ContextCompat.getDrawable(bar.context, R.drawable.ui_taskbar_bg_portrait)
             return
         }
-        val p = palette(bar.context)
+        val p = palette(bar.context, accentOverride)
         val bg = bar.background?.mutate() ?: ContextCompat.getDrawable(bar.context, R.drawable.ui_taskbar_bg_portrait)?.mutate()
         tintLayerFill(bg, 0, p.taskbar, null, 0)
         bar.background = bg
@@ -129,6 +132,7 @@ object AccentTheme {
         header: View? = null,
         footer: View? = null,
         enabled: Boolean = isEnabled(),
+        accentOverride: Int? = null,
     ) {
         val drawer = root ?: return
         val ctx = drawer.context
@@ -140,7 +144,7 @@ object AccentTheme {
             footer?.background = ContextCompat.getDrawable(ctx, R.drawable.app_startmenu_dialog_bg_footer)
             return
         }
-        val p = palette(ctx)
+        val p = palette(ctx, accentOverride)
         val stroke = strokePx(ctx)
         val bg = drawer.background?.mutate() ?: ContextCompat.getDrawable(ctx, R.drawable.app_startmenu_dialog_bg)?.mutate()
         tintGradient(bg, p.drawer, p.border, stroke)
@@ -204,7 +208,7 @@ object AccentTheme {
 
     @JvmStatic
     @JvmOverloads
-    fun applyWindow(layout: FloatingLayout, enabled: Boolean = isEnabled()) {
+    fun applyWindow(layout: FloatingLayout, enabled: Boolean = isEnabled(), accentOverride: Int? = null) {
         val ctx = layout.context
         if (!enabled) {
             val fill = ContextCompat.getColor(ctx, R.color.app_dialog_bg)
@@ -212,20 +216,20 @@ object AccentTheme {
             layout.applyThemeColors(fill, border)
             return
         }
-        val p = palette(ctx)
+        val p = palette(ctx, accentOverride)
         layout.applyThemeColors(p.surface, p.border)
     }
 
     @JvmStatic
     @JvmOverloads
-    fun applySettingsNav(view: View?, enabled: Boolean = isEnabled()) {
+    fun applySettingsNav(view: View?, enabled: Boolean = isEnabled(), accentOverride: Int? = null) {
         val nav = view ?: return
         val ctx = nav.context
         if (!enabled) {
             nav.background = ContextCompat.getDrawable(ctx, R.drawable.ui_settings_nav_dialog_bg)
             return
         }
-        val p = palette(ctx)
+        val p = palette(ctx, accentOverride)
         val bg = nav.background?.mutate() ?: ContextCompat.getDrawable(ctx, R.drawable.ui_settings_nav_dialog_bg)?.mutate()
         tintGradient(bg, p.navBg, null, 0)
         nav.background = bg
@@ -233,7 +237,7 @@ object AccentTheme {
 
     @JvmStatic
     @JvmOverloads
-    fun applyCard(view: View?, enabled: Boolean = isEnabled()) {
+    fun applyCard(view: View?, enabled: Boolean = isEnabled(), accentOverride: Int? = null) {
         val card = view ?: return
         val bg = card.background?.mutate() ?: return
         if (!enabled) {
@@ -243,39 +247,44 @@ object AccentTheme {
             card.background = bg
             return
         }
-        val p = palette(card.context)
+        val p = palette(card.context, accentOverride)
         tintCardDrawable(bg, p.card, p.border, strokePx(card.context))
         card.background = bg
     }
 
     @JvmStatic
     @JvmOverloads
-    fun applyOpenWindows(container: ViewGroup?, enabled: Boolean = isEnabled()) {
+    fun applyOpenWindows(container: ViewGroup?, enabled: Boolean = isEnabled(), accentOverride: Int? = null) {
         val root = container ?: return
         for (i in 0 until root.childCount) {
             val child = root.getChildAt(i)
             when (child) {
                 is FloatingLayout -> {
-                    applyWindow(child, enabled)
-                    child.findViewById<View>(R.id.settings_navigation)?.let { applySettingsNav(it, enabled) }
-                    applyCardTree(child, enabled)
+                    applyWindow(child, enabled, accentOverride)
+                    child.findViewById<View>(R.id.settings_navigation)?.let {
+                        applySettingsNav(it, enabled, accentOverride)
+                    }
+                    applyCardTree(child, enabled, accentOverride)
                 }
-                is ViewGroup -> applyOpenWindows(child, enabled)
+                is ViewGroup -> applyOpenWindows(child, enabled, accentOverride)
             }
         }
     }
 
     @JvmStatic
     @JvmOverloads
-    fun applyCardTree(root: View?, enabled: Boolean = isEnabled()) {
+    fun applyCardTree(root: View?, enabled: Boolean = isEnabled(), accentOverride: Int? = null) {
         val view = root ?: return
-        if (view.id == R.id.btn_ui_card || view.tag == "accent_card") {
-            applyCard(view, enabled)
+        if (view is SwitchCompat && accentOverride != null) {
+            CustomAccent.applySwitchTint(view, accentOverride)
             return
+        }
+        if (view.id == R.id.btn_ui_card || view.tag == "accent_card") {
+            applyCard(view, enabled, accentOverride)
         }
         if (view is ViewGroup) {
             for (i in 0 until view.childCount) {
-                applyCardTree(view.getChildAt(i), enabled)
+                applyCardTree(view.getChildAt(i), enabled, accentOverride)
             }
         }
     }

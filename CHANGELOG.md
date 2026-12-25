@@ -9,6 +9,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Bel
 
 ## [Unreleased]
 
+## [3.4.31] - 2026-12-25
+
+### Added
+- Free custom color picker in **Settings > Personalize > Colors** replacing the fixed 48-swatch grid: includes a rounded `#rrggbb` hex input with an **Apply** button, a 6-swatch recent/preset row with contrast-aware checkmark, a 2D Saturation/Value gradient square, and a rainbow Hue slider (`ColorPickerView.kt`, `CustomAccent.kt`).
+- Dragging the picker live-previews the full Color Theme (taskbar, app drawer, Settings window, sidebar, cards, and switch tracks) before committing on release, swatch tap, Apply, or keyboard Done.
+- Arbitrary custom hex colors are mapped to the nearest built-in `ThemeColor*` style for XML `?colorPrimary` resources, while `AccentTheme` and `CustomAccent.applySwitchTint` apply the exact chosen hex across themed surfaces and switch tracks.
+
 ## [3.4.30] - 2026-12-25
 
 ### Fixed

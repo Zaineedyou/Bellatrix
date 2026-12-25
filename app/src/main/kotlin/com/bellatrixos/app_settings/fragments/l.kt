@@ -31,23 +31,8 @@ class l(colors: UIColors, mode: Int) : Runnable {
                 val context = colors.s0 ?: return
                 colors.u0 = AnimationUtils.loadAnimation(context, R.anim.settings_page_enter_to_top)
 
-                var theme = Themes.f4891a
-                if (theme == null) {
-                    theme = prefs.getString("system_primary_color", null)
-                    Themes.f4891a = theme
-                }
-                val currentHex = NAME_TO_HEX[theme] ?: "#0078D4"
-                val spanCount = colors.resources.getInteger(R.integer.settings_color_palette_num_col)
-                colors.A0 = GridLayoutManager(context, spanCount)
-                val list = colors.v0 ?: return
-                colors.y0 = ColorPickerAdapter(context, list, currentHex)
-
                 AppExecutors.c().post {
                     if (!colors.isAdded || colors.view == null) return@post
-                    colors.w0?.layoutManager = colors.A0
-                    colors.w0?.adapter = colors.y0
-                    colors.y0?.A = C0054c(3, colors)
-                    colors.w0?.startAnimation(colors.u0)
 
                     colors.B0?.setArray(R.array.settings_colors_current_scheme)
                     colors.B0?.setSelection(prefs.getInt("system_color_scheme", 2))
